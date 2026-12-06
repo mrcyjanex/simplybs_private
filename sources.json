@@ -2120,7 +2120,8 @@
         },
         "https://github.com/MrCyjaneK/ndk-assemble.git": {
             "refs": [
-                "8f829878fec2d221398563e9f550c8c1b030b197"
+                "8f829878fec2d221398563e9f550c8c1b030b197",
+                "e094ea0fdbb0db61eb42c16c0d825859f04207ce"
             ]
         },
         "https://github.com/MrCyjaneK/osxcross.git": {
