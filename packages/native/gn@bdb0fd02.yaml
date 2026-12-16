@@ -1,0 +1,27 @@
+package: native/gn@bdb0fd02
+version: 2018.10.26
+type: native
+download:
+    - kind: git
+      sha256: bdb0fd02324b120cacde634a9235405061c8ea06
+      url: https://gn.googlesource.com/gn.git
+dependencies:
+    - '*:*:native/_/_'
+    - '*:*:native/ninja'
+    - '*:*:native/python@2.7'
+build:
+    env:
+        - '*:*:A_=GN as pinned by Dart 2.1.1 .. 2.8.0-dev.0.0 (gn_revision). Also reads the 1.24.3 and 2.0.0 build files.'
+        - '*:*:B_=Modern GN rejects parts of those older Dart build files; its gen.py is Python 2.'
+        - '*:*:CXXFLAGS=$CXXFLAGS -w -Wno-error'
+        - darwin_*:*:C_=Current macOS SDKs define SecKeyRef and friends as struct __SecKey and so on; the 2018 forward declarations conflict, and clang 21 rejects its forward-declared NS enum by default.
+        - darwin_*:*:CXXFLAGS=$CXXFLAGS -Wno-elaborated-enum-base
+    steps:
+        - darwin_*:*:sed -i.bak '/^typedef struct OpaqueSecTrustRef\* SecACLRef;/,/^#endif/d' base/mac/foundation_util.h
+        - '*:*:python2 build/gen.py --no-sysroot --no-last-commit-position'
+        - '*:*:printf ''#ifndef OUT_LAST_COMMIT_POSITION_H_\n#define OUT_LAST_COMMIT_POSITION_H_\n#define LAST_COMMIT_POSITION "bdb0fd02"\n#endif\n'' > out/last_commit_position.h'
+        - darwin_*:*:ln -sf $(which llvm-libtool-darwin) $NATIVEPREFIX/bin/libtool
+        - '*:*:ninja -C out gn'
+        - '*:*:mkdir -p $STAGING_DIR$NATIVEPREFIX/bin'
+        - '*:*:cp out/gn $STAGING_DIR$NATIVEPREFIX/bin/gn'
+        - '*:*:$STAGING_DIR$NATIVEPREFIX/bin/gn --version'

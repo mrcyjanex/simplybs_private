@@ -139,13 +139,12 @@ by. Build that package from the recipe above it, move the prebuilt to
 its compiler, then rebuild the two newer packages so the new SDK still
 bootstraps them. Stop on a hop that will not build.
 
-The prebuilt is now `native/dart-bin@2.16.2`. It builds
-`native/dart@2.16.2`, which builds `native/dart@2.17.0`, which builds
-`native/dart@2.18.0`.
-
-`2.16.2`'s `DEPS` names `2.15.1`. The compiler used here is the
-`2.16.2` prebuilt. Clang 21 needs
-`-Wno-missing-designated-field-initializers` for this SDK.
+This walk has reached the bottom: `native/dart@2.16.2` is now built by
+`native/dart@2.15.1`, the compiler its `DEPS` names, and the chain under
+it goes from source down to `native/dart@1.24.3` (see "From source,
+1.24.3 to 2.15.1" below). `native/dart-bin@2.16.2` stays in the tree but
+nothing depends on it. Clang 21 needs
+`-Wno-missing-designated-field-initializers` for `2.16.2`.
 
 This SDK's clang toolchains live in `buildtools/linux-x64` and
 `buildtools/mac-x64`, including the arm64 ones. The recipe installs
@@ -165,3 +164,76 @@ Mac as a cross compile; they learned it is a native host in the
 `2.15.0-268.1.beta` cherry-pick. If a 2.14 build assumes a cross compile,
 that is a script stand-in of the same kind as `find_sdk.py`, not a VM port.
 Linux hosts do not have that seam.
+
+## From source, 1.24.3 to 2.15.1
+
+`native/dart@1.24.3` is the root. It builds from C++ alone:
+`dart_bootstrap` parses the core libraries from source, so no Dart
+binary goes in. The patches in `patches/native/dart@1.24.3/` teach its
+VM enough Dart 2 (parser, core library API) to run the `2.0.0` front
+end, and fix its build files for clang 21. Each package after it is
+built by the one before, at the `sdk_tag` its `DEPS` names. One of
+them, `2.10.0-0.2-preview`, is an untagged preview SDK that
+`f88ce7aef5f8` pins; it is rebuilt from its parent `a3815b65` with
+`version-2.10.patch`, which raises the current language version to
+2.10. The 37 recipes `1.24.3` to `2.15.1` are
+generated from the SDK git history, so a new hop starts there, not by
+hand.
+
+Packages that only this chain needs:
+
+- `native/python@2.7`: the build scripts before `2.14` are Python 2.
+- `native/gn@bdb0fd02`, `native/gn@239533d2`, `native/gn@1e3fd10c`: the
+  GN revisions the old build files parse (up to `2.8.0-dev.0.0`, up to
+  `2.10.0-0.0.dev`, up to `2.13.1`). `2.14` on use `native/gn`.
+- `native/libc++` from `2.6.0-dev.3.0` on Linux, and on macOS from
+  `2.8.0-dev.18.0`, where `build/config/mac/BUILD.gn` links the bundled
+  clang's static `libc++.a` by path (the dir it looks in is
+  `mac-arm64` up to `2.15.0`, `mac-x64` from `2.15.1`, as
+  `build/config/clang/clang.gni` says).
+
+From `2.5.0` to `2.12.0-0.0.dev`, `sdk/BUILD.gn` copies cipd prebuilts
+into x64 SDKs only: `libtensorflowlite_c` and, before `2.10.0-79`, the
+trained completion model; `sdk_nnbd/BUILD.gn` repeats them from
+`2.6.0-dev.3.0` to `2.9.0-16.0.dev`. On `linux_amd64` a `sed` turns the
+`target_cpu == "x64"` blocks off in both files, so x64 SDKs match the
+arm64 ones.
+ML completion in the analysis server is opt-in and falls back without
+them.
+
+Scripts in `patches/native/dart/`, run from the sdk root, each a no-op
+where the SDK does not need it:
+
+- `raw_object_this.py` (before `2.10`): `RawObject` pointers are tagged,
+  and clang 21 folds tag tests on `this` to constants.
+- `arm64_deopt_r15.py` (`1.24` to `2.3`): the arm64 deoptimization stub
+  stores x15 through a writeback address based on x15, which ARMv8
+  leaves unpredictable and Apple cores reject with SIGILL. It copies R15
+  to IP0 first, as `2.5` does.
+- `no_concurrent_mark.py` (`2.1.1` to `2.15`): concurrent marking loses
+  live objects on arm64 Linux and the front end crashes at random. These
+  SDKs are only bootstrap compilers, so every host marks with the mutator
+  stopped instead.
+- `macos_arm64.py`: see below.
+
+## Native arm64 macOS before 2.16
+
+None of these SDKs knew arm64 Macs. `macos_arm64.py` adds the host and
+fixes the VM where macOS on Apple silicon differs; it works out what an
+SDK already has, so one script serves every version:
+
+- Build files: a `mac:clang_arm64` toolchain and `host_toolchain` for
+  it; no Cortex-A53 linker flag with `ld64.lld`; Chromium zlib without
+  its ARM crc32 code (it only detects that on Linux and Android), and
+  zlib's `TARGET_OS_MAC` guard limited to `MACOS` as zlib 1.2.12 does.
+- Instruction cache: `FlushICache` calls `sys_icache_invalidate`
+  (upstream has this from `2.12`).
+- Snapshots: macOS refuses executable file mappings and the page size is
+  16K, so `File::Map` reads executable or unaligned sections into
+  anonymous memory and `mprotect`s them.
+- `2.1.0-dev.6.0` and `2.2.0-dev.0.0` default `write_protect_code` to
+  false, which asks for RWX heap pages; macOS refuses them without
+  `MAP_JIT`, so it stays true there.
+
+The recipes run it as a `darwin_arm64` step, so Linux recipes and
+hashes are untouched.

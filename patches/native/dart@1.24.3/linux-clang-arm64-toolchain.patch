@@ -1,0 +1,44 @@
+From 381d104388eb84937d55402a2299f73186691ea5 Mon Sep 17 00:00:00 2001
+From: Robert Malikowski <malikowskirobert@gmail.com>
+Date: Mon, 14 Dec 2026 13:54:22 +0100
+Subject: [PATCH] Add a clang_arm64 Linux toolchain
+
+1.24.3 only defines clang toolchains for x86 and x64 on Linux; an arm64
+host with is_clang = true needs one too.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ build/toolchain/linux/BUILD.gn | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/build/toolchain/linux/BUILD.gn b/build/toolchain/linux/BUILD.gn
+index 79313f34b25..dcf95af9dc5 100644
+--- a/build/toolchain/linux/BUILD.gn
++++ b/build/toolchain/linux/BUILD.gn
+@@ -62,6 +62,23 @@ gcc_toolchain("arm64") {
+   is_clang = false
+ }
+ 
++gcc_toolchain("clang_arm64") {
++  prefix = rebase_path("//buildtools/toolchain/clang+llvm-x86_64-linux/bin",
++                       root_build_dir)
++  cc = "${compiler_prefix}${prefix}/clang"
++  cxx = "${compiler_prefix}${prefix}/clang++"
++
++  readelf = "readelf"
++  nm = "${prefix}/llvm-nm"
++  ar = "${prefix}/llvm-ar"
++  ld = cxx
++  strip = "${prefix}/strip"
++
++  toolchain_cpu = "arm64"
++  toolchain_os = "linux"
++  is_clang = true
++}
++
+ gcc_toolchain("clang_x86") {
+   prefix = rebase_path("//buildtools/toolchain/clang+llvm-x86_64-linux/bin",
+                        root_build_dir)
+-- 
+2.54.0 (Apple Git-157)
+

@@ -1,0 +1,424 @@
+package: native/dart@2.6.0-dev.4.0
+version: 2.6.0-dev.4.0
+type: native
+download:
+    - kind: git
+      sha256: 345c4b6bd833e431ab2d5f41e45dcd3b14ad3d39
+      url: https://dart.googlesource.com/sdk.git
+    - kind: git
+      path: buildtools/clang_format/script
+      sha256: c09c8deeac31f05bd801995c475e7c8070f9ecda
+      url: https://chromium.googlesource.com/chromium/llvm-project/cfe/tools/clang-format.git
+    - kind: git
+      path: third_party/WebCore
+      sha256: fb11e887f77919450e497344da570d780e078bc8
+      url: https://dart.googlesource.com/webcore.git
+    - kind: git
+      path: third_party/boringssl
+      sha256: bbf52f18f425e29b1185f2f6753bec02ed8c5880
+      url: https://dart.googlesource.com/boringssl_gen.git
+    - kind: git
+      path: third_party/boringssl/src
+      sha256: 702e2b6d3831486535e958f262a05c75a5cb312e
+      url: https://boringssl.googlesource.com/boringssl.git
+    - kind: git
+      path: third_party/icu
+      sha256: c56c671998902fcc4fc9ace88c83daa99f980793
+      url: https://chromium.googlesource.com/chromium/deps/icu.git
+    - kind: git
+      path: third_party/jinja2
+      sha256: 2222b31554f03e62600cd7e383376a7c187967a1
+      url: https://chromium.googlesource.com/chromium/src/third_party/jinja2.git
+    - kind: git
+      path: third_party/markupsafe
+      sha256: 8f45f5cfa0009d2a70589bcda0349b8cb2b72783
+      url: https://chromium.googlesource.com/chromium/src/third_party/markupsafe.git
+    - kind: git
+      path: third_party/observatory_pub_packages
+      sha256: 0894122173b0f98eb08863a7712e78407d4477bc
+      url: https://dart.googlesource.com/observatory_pub_packages.git
+    - kind: git
+      path: third_party/pkg/args
+      sha256: 1928c78c601cc63ad4c9ed7162718144abf2bb39
+      url: https://dart.googlesource.com/args.git
+    - kind: git
+      path: third_party/pkg/async
+      sha256: 5f9558defb75f3cf7f78cb20b5f424a0981eb6d9
+      url: https://dart.googlesource.com/async.git
+    - kind: git
+      path: third_party/pkg/bazel_worker
+      sha256: 372d04fcadf1c356102fb3ba02c2c2e84f519fca
+      url: https://dart.googlesource.com/bazel_worker.git
+    - kind: git
+      path: third_party/pkg/benchmark_harness
+      sha256: 81641290dea44c34138a109a37e215482f405f81
+      url: https://dart.googlesource.com/benchmark_harness.git
+    - kind: git
+      path: third_party/pkg/boolean_selector
+      sha256: 6010304b7c20f4069d2b34436a4c653f2587421e
+      url: https://dart.googlesource.com/boolean_selector.git
+    - kind: git
+      path: third_party/pkg/charcode
+      sha256: be6cc5249171263c133abd5d937dae282bd7a475
+      url: https://dart.googlesource.com/charcode.git
+    - kind: git
+      path: third_party/pkg/cli_util
+      sha256: 4ad7ccbe3195fd2583b30f86a86697ef61e80f41
+      url: https://dart.googlesource.com/cli_util.git
+    - kind: git
+      path: third_party/pkg/collection
+      sha256: 7e9f730511b124d1173ea7b9c609a0c683c8f8e9
+      url: https://dart.googlesource.com/collection.git
+    - kind: git
+      path: third_party/pkg/convert
+      sha256: ffc0545fc15fc028246d8224b621dd97be0909b0
+      url: https://dart.googlesource.com/convert.git
+    - kind: git
+      path: third_party/pkg/crypto
+      sha256: 3deb080db938a9dcd3fa2be635813f4bc7c0f5c9
+      url: https://dart.googlesource.com/crypto.git
+    - kind: git
+      path: third_party/pkg/csslib
+      sha256: c6ae3a8bb0e684e767b8ff37992735b3e34e1e12
+      url: https://dart.googlesource.com/csslib.git
+    - kind: git
+      path: third_party/pkg/dart2js_info
+      sha256: b971da70464d93e1eef3e2f48674c9e76deae480
+      url: https://dart.googlesource.com/dart2js_info.git
+    - kind: git
+      path: third_party/pkg/dartdoc
+      sha256: 900137bcd6c018e213d36033b55703e67f0928ef
+      url: https://dart.googlesource.com/dartdoc.git
+    - kind: git
+      path: third_party/pkg/fixnum
+      sha256: 06c55b8301df0f3e45e11363c4bb0ac46f11213c
+      url: https://dart.googlesource.com/fixnum.git
+    - kind: git
+      path: third_party/pkg/glob
+      sha256: 523f48cce1041475b9885b0862b2d9cb5c4be8fd
+      url: https://dart.googlesource.com/glob.git
+    - kind: git
+      path: third_party/pkg/html
+      sha256: e0622ba6722f729df69d8cf1e8604915c08989d5
+      url: https://dart.googlesource.com/html.git
+    - kind: git
+      path: third_party/pkg/http
+      sha256: 19eed19bc393ca9618896de3f00608238a6010dc
+      url: https://dart.googlesource.com/http.git
+    - kind: git
+      path: third_party/pkg/http_multi_server
+      sha256: 674319375d555c04cd026ebb56b20a5f365dac5b
+      url: https://dart.googlesource.com/http_multi_server.git
+    - kind: git
+      path: third_party/pkg/http_parser
+      sha256: 7eaeaae9b2fd82dcbfbb348f58a4a33ea4bf7202
+      url: https://dart.googlesource.com/http_parser.git
+    - kind: git
+      path: third_party/pkg/http_retry
+      sha256: 405395b1eb9398966ac784301b6fa5a382bb88c9
+      url: https://dart.googlesource.com/http_retry.git
+    - kind: git
+      path: third_party/pkg/http_throttle
+      sha256: d12e94521b0e88927cb31fa3a10b068ec45d8809
+      url: https://chromium.googlesource.com/external/github.com/dart-lang/http_throttle
+    - kind: git
+      path: third_party/pkg/intl
+      sha256: ccdd1d8cad64d70c4768980d28a45c462648470f
+      url: https://dart.googlesource.com/intl.git
+    - kind: git
+      path: third_party/pkg/json_rpc_2
+      sha256: d54cc3e6540ecdb44727114a9562afceeb2cf3d6
+      url: https://chromium.googlesource.com/external/github.com/dart-lang/json_rpc_2
+    - kind: git
+      path: third_party/pkg/linter
+      sha256: 58fe0b9c6813f1a6334b15163fcbd8ecffd3e7ea
+      url: https://dart.googlesource.com/linter.git
+    - kind: git
+      path: third_party/pkg/logging
+      sha256: 79978e5a668b4809d6cb1d34449d9425b7258ecd
+      url: https://dart.googlesource.com/logging.git
+    - kind: git
+      path: third_party/pkg/markdown
+      sha256: 384a4f637e159403efaacc14d382cf96f39d3ea8
+      url: https://dart.googlesource.com/markdown.git
+    - kind: git
+      path: third_party/pkg/matcher
+      sha256: 8a8521a251b69f6dbb5ed31d7fc0a4bea43b9763
+      url: https://dart.googlesource.com/matcher.git
+    - kind: git
+      path: third_party/pkg/mime
+      sha256: d53cb048f2100cc717f814ba3fac8b885d61ac4c
+      url: https://dart.googlesource.com/mime.git
+    - kind: git
+      path: third_party/pkg/mockito
+      sha256: d39ac507483b9891165e422ec98d9fb480037c8b
+      url: https://dart.googlesource.com/mockito.git
+    - kind: git
+      path: third_party/pkg/mustache
+      sha256: 5e81b12215566dbe2473b2afd01a8a8aedd56ad9
+      url: https://dart.googlesource.com/external/github.com/xxgreg/mustache
+    - kind: git
+      path: third_party/pkg/oauth2
+      sha256: 1a537bd08d9384753a1b53b1aa8fdc32fb68ebfc
+      url: https://dart.googlesource.com/oauth2.git
+    - kind: git
+      path: third_party/pkg/path
+      sha256: f1ed1dbae10ac3ce25d035694d7d2318ffa6d79c
+      url: https://dart.googlesource.com/path.git
+    - kind: git
+      path: third_party/pkg/pedantic
+      sha256: 70ad31d2f97cce1b6f7eedae40b769387ac7f924
+      url: https://dart.googlesource.com/pedantic.git
+    - kind: git
+      path: third_party/pkg/pool
+      sha256: 97861d1e695ac0f37c472b8bc7f10359e4212cee
+      url: https://dart.googlesource.com/pool.git
+    - kind: git
+      path: third_party/pkg/protobuf
+      sha256: 7d34c9e4e552a4f66acce32e4344ae27756a1949
+      url: https://dart.googlesource.com/protobuf.git
+    - kind: git
+      path: third_party/pkg/pub
+      sha256: df0f72daaa724e29ed6075e0fb5549a6d6dc5daf
+      url: https://dart.googlesource.com/pub.git
+    - kind: git
+      path: third_party/pkg/pub_semver
+      sha256: 21bb5c60e660a253d6ca9d4a9db35ad203a3f45e
+      url: https://dart.googlesource.com/pub_semver.git
+    - kind: git
+      path: third_party/pkg/quiver
+      sha256: a0a2ddc25273d3f19c8805b1f078e2ae7d2b4a6c
+      url: https://chromium.googlesource.com/external/github.com/google/quiver-dart.git
+    - kind: git
+      path: third_party/pkg/resource
+      sha256: f8e37558a1c4f54550aa463b88a6a831e3e33cd6
+      url: https://dart.googlesource.com/resource.git
+    - kind: git
+      path: third_party/pkg/shelf
+      sha256: b505d89b95205f6a444f41bea33f99a7ca7046db
+      url: https://dart.googlesource.com/shelf.git
+    - kind: git
+      path: third_party/pkg/shelf_packages_handler
+      sha256: 50cc47523fe589d5e9bfdb0d8202fe32a26cd5fc
+      url: https://dart.googlesource.com/shelf_packages_handler.git
+    - kind: git
+      path: third_party/pkg/shelf_static
+      sha256: fb4506e7485e4ff7a3b97dfae3f6e02215e64782
+      url: https://dart.googlesource.com/shelf_static.git
+    - kind: git
+      path: third_party/pkg/shelf_web_socket
+      sha256: 56338f7ce79c99d118ffaa12a6c27b5b0a507416
+      url: https://dart.googlesource.com/shelf_web_socket.git
+    - kind: git
+      path: third_party/pkg/source_map_stack_trace
+      sha256: e96caa695d0405b1caa003caa1682166b6cd71ad
+      url: https://dart.googlesource.com/source_map_stack_trace.git
+    - kind: git
+      path: third_party/pkg/source_maps
+      sha256: 8af7cc1a1c3a193c1fba5993ce22a546a319c40e
+      url: https://dart.googlesource.com/source_maps.git
+    - kind: git
+      path: third_party/pkg/source_span
+      sha256: 9e498b0f3632e54fd5db6b394ccbc21ffa9a76c0
+      url: https://dart.googlesource.com/source_span.git
+    - kind: git
+      path: third_party/pkg/stack_trace
+      sha256: 4e2c2a34b50f689fd9c4fcdc3fbbd5366fd85de0
+      url: https://dart.googlesource.com/stack_trace.git
+    - kind: git
+      path: third_party/pkg/stream_channel
+      sha256: 5de8c93b03630797c71cfabbc02d228a96b49798
+      url: https://dart.googlesource.com/stream_channel.git
+    - kind: git
+      path: third_party/pkg/string_scanner
+      sha256: 9166ca0ae61c1e49c9a41f6042e717269e69e4ad
+      url: https://dart.googlesource.com/string_scanner.git
+    - kind: git
+      path: third_party/pkg/term_glyph
+      sha256: ff0503f09016aa92e326463e4ac70ff4acd05f99
+      url: https://dart.googlesource.com/term_glyph.git
+    - kind: git
+      path: third_party/pkg/test
+      sha256: 27de981fab4049fdf89b7a9c5df078483419c9cd
+      url: https://dart.googlesource.com/test.git
+    - kind: git
+      path: third_party/pkg/test_descriptor
+      sha256: 75af36716d85e552eec1944d3a399bb0e3bebcf3
+      url: https://dart.googlesource.com/test_descriptor.git
+    - kind: git
+      path: third_party/pkg/test_process
+      sha256: 9e89438ab7319f91c00803eb5c2d91e066622a15
+      url: https://dart.googlesource.com/test_process.git
+    - kind: git
+      path: third_party/pkg/test_reflective_loader
+      sha256: f940644630bb8482b31dfd9e0e0ba459fedbd1d6
+      url: https://dart.googlesource.com/test_reflective_loader.git
+    - kind: git
+      path: third_party/pkg/tflite_native
+      sha256: 06e533a9747306d1114c53427cc67eda080f51f9
+      url: https://github.com/dart-lang/tflite_native.git
+    - kind: git
+      path: third_party/pkg/typed_data
+      sha256: b6cbc7391399f184a12a05ef49c7f85a686c124e
+      url: https://dart.googlesource.com/typed_data.git
+    - kind: git
+      path: third_party/pkg/unittest
+      sha256: 2b8375bc98bb9dc81c539c91aaea6adce12e1072
+      url: https://chromium.googlesource.com/external/github.com/dart-lang/test.git
+    - kind: git
+      path: third_party/pkg/usage
+      sha256: 5d29895633c256beb122e20f22ef876c48bd9fde
+      url: https://dart.googlesource.com/usage.git
+    - kind: git
+      path: third_party/pkg/watcher
+      sha256: 7f8a378b57bcd723bb2cbde9f8be73a80a71c57c
+      url: https://dart.googlesource.com/watcher.git
+    - kind: git
+      path: third_party/pkg/web_components
+      sha256: 8f57dac273412a7172c8ade6f361b407e2e4ed02
+      url: https://dart.googlesource.com/web-components.git
+    - kind: git
+      path: third_party/pkg/web_socket_channel
+      sha256: 58403a118312e60123a562cf8f0863c0c44a2f6f
+      url: https://dart.googlesource.com/web_socket_channel.git
+    - kind: git
+      path: third_party/pkg/yaml
+      sha256: b0067c40f8ad8fe4f6ef93deed8246e52490187c
+      url: https://dart.googlesource.com/yaml.git
+    - kind: git
+      path: third_party/pkg_tested/dart_style
+      sha256: e8f8e9142b15851db107244a8ec2e231995796c5
+      url: https://dart.googlesource.com/dart_style.git
+    - kind: git
+      path: third_party/pkg_tested/http_io
+      sha256: 2fa188caf7937e313026557713f7feffedd4978b
+      url: https://dart.googlesource.com/http_io.git
+    - kind: git
+      path: third_party/pkg_tested/package_config
+      sha256: 2453cd2e78c2db56ee2669ced17ce70dd00bf576
+      url: https://dart.googlesource.com/package_config.git
+    - kind: git
+      path: third_party/pkg_tested/package_resolver
+      sha256: c61d7cfeed4d61b21924e5998c73c9a3c605a3e9
+      url: https://dart.googlesource.com/package_resolver.git
+    - kind: git
+      path: third_party/ply
+      sha256: 604b32590ffad5cbb82e4afef1d305512d06ae93
+      url: https://chromium.googlesource.com/chromium/src/third_party/ply.git
+    - kind: git
+      path: third_party/root_certificates
+      sha256: 16ef64be64c7dfdff2b9f4b910726e635ccc519e
+      url: https://dart.googlesource.com/root_certificates.git
+    - kind: git
+      path: third_party/tcmalloc/gperftools
+      sha256: e9ab4c53041ac62feefbbb076d326e9a77dd1567
+      url: https://chromium.googlesource.com/external/github.com/gperftools/gperftools.git
+    - kind: git
+      path: third_party/zlib
+      sha256: c44fb7248079cc3d5563b14b3f758aee60d6b415
+      url: https://chromium.googlesource.com/chromium/src/third_party/zlib.git
+    - kind: git
+      path: tools/idl_parser
+      sha256: 5fb1ebf49d235b5a70c9f49047e83b0654031eb7
+      url: https://chromium.googlesource.com/chromium/src/tools/idl_parser.git
+dependencies:
+    - '*:*:native/_/_'
+    - '*:*:native/dart@2.6.0-dev.3.0'
+    - '*:*:native/bash'
+    - '*:*:native/git'
+    - '*:*:native/gn@bdb0fd02'
+    - '*:*:native/ninja'
+    - '*:*:native/python@2.7'
+    - linux_*:*:native/libc++
+build:
+    env:
+        - '*:*:A_=Built by native/dart@2.6.0-dev.3.0 (DEPS sdk_tag).'
+        - linux_amd64:*:DART_ARCH=x64
+        - linux_arm64:*:DART_ARCH=arm64
+        - darwin_arm64:*:DART_ARCH=arm64
+        - '*:*:WARNFLAGS=-w -Wno-error -Wno-c++11-narrowing -Wno-unused-command-line-argument -fno-delete-null-pointer-checks -fwrapv -fno-strict-aliasing'
+        - '*_arm64:*:WARNFLAGS=$WARNFLAGS -march=armv8-a+crypto'
+        - linux_*:*:C_=Upstream builds 2.6+ with a clang that defaults to a static libc++. libc++ (headers, libc++abi, libunwind) comes from native/libc++.
+        - linux_*:*:D_=-lclang_rt.builtins is satisfied by the toolchain default runtime library, libgcc, which provides the same compiler builtins.
+        - darwin_arm64:*:E_=This SDK predates native arm64 Mac hosts. macos_arm64.py adds the build files and the few VM changes; see native/DART.md.
+        - linux_amd64:*:F_=x64 SDKs of this era bundle prebuilt TensorFlow Lite blobs (libtensorflowlite_c and the completion model, cipd). They are left out, as in the arm64 SDKs; ML code completion in the analysis server is opt-in and falls back without them.
+    steps:
+        - '*:*:ln -sf $(which python2) $NATIVEPREFIX/bin/python'
+        - '*:*:python $PATCH_DIR/native/dart/raw_object_this.py'
+        - '*:*:python $PATCH_DIR/native/dart/no_concurrent_mark.py'
+        - darwin_arm64:*:python $PATCH_DIR/native/dart/macos_arm64.py
+        - darwin_*:*:printf 'print("%s")\nprint("26.1")\n' "$NATIVEPREFIX/_/SDK/MacOSX26.1.sdk" > build/mac/find_sdk.py
+        - linux_*:*:mkdir -p buildtools/linux-x64/clang/bin buildtools/linux-x64/clang/.versions
+        - darwin_*:*:mkdir -p buildtools/mac-x64/clang/bin buildtools/mac-x64/clang/.versions
+        - 'linux_*:*:echo ''{"instance_id": "simplybs"}'' > buildtools/linux-x64/clang/.versions/clang.cipd_version'
+        - 'darwin_*:*:echo ''{"instance_id": "simplybs"}'' > buildtools/mac-x64/clang/.versions/clang.cipd_version'
+        - linux_*:*:mkdir -p buildtools/linux-x64/clang/lib
+        - linux_*:*:for l in libc++ libc++abi libunwind; do ln -s $NATIVEPREFIX/lib/$l.a buildtools/linux-x64/clang/lib/$l.a; done
+        - linux_*:*:ln -s $($CC -print-libgcc-file-name) buildtools/linux-x64/clang/lib/libclang_rt.builtins.a
+        - linux_*:*:printf '#!/bin/sh\nexec %s "$@" %s\n' "$CC" "$WARNFLAGS -L$(pwd)/buildtools/linux-x64/clang/lib" > buildtools/linux-x64/clang/bin/clang
+        - darwin_*:*:printf '#!/bin/sh\nexec %s "$@" %s\n' "$CC" "$WARNFLAGS" > buildtools/mac-x64/clang/bin/clang
+        - linux_*:*:printf '#!/bin/sh\nexec %s "$@" %s\n' "$CXX" "$WARNFLAGS -L$(pwd)/buildtools/linux-x64/clang/lib -nostdinc++ -isystem $NATIVEPREFIX/include/c++/v1 -nostdlib++ -lc++ -lc++abi -lunwind" > buildtools/linux-x64/clang/bin/clang++
+        - darwin_*:*:printf '#!/bin/sh\nexec %s "$@" %s\n' "$CXX" "$WARNFLAGS" > buildtools/mac-x64/clang/bin/clang++
+        - linux_*:*:chmod +x buildtools/linux-x64/clang/bin/clang buildtools/linux-x64/clang/bin/clang++
+        - darwin_*:*:chmod +x buildtools/mac-x64/clang/bin/clang buildtools/mac-x64/clang/bin/clang++
+        - linux_*:*:for t in llvm-ar llvm-nm llvm-readelf llvm-objcopy llvm-strip ld.lld; do ln -s $(which $t) buildtools/linux-x64/clang/bin/$t; done
+        - darwin_*:*:for t in llvm-ar llvm-nm llvm-strip; do ln -s $(which $t) buildtools/mac-x64/clang/bin/$t; done
+        - linux_*:*:ln -s $(which ld.lld) buildtools/linux-x64/clang/bin/ld
+        - '*:*:ln -sf $(which gn) buildtools/gn'
+        - '*:*:mkdir -p tools/sdks'
+        - '*:*:rm -rf tools/sdks/dart-sdk && ln -s $NATIVEPREFIX tools/sdks/dart-sdk'
+        - '*:*:echo build_devtools_from_sources = false > build/config/gclient_args.gni'
+        - linux_amd64:*:sed -i 's/if (target_cpu == "x64") {/if (false) {/' sdk/BUILD.gn sdk_nnbd/BUILD.gn
+        - '*:*:mkdir -p out/Release'
+        - |-
+          linux_*:*:cat > out/Release/args.gn <<EOS
+          target_os = "linux"
+          host_cpu = "$DART_ARCH"
+          target_cpu = "$DART_ARCH"
+          dart_target_arch = "$DART_ARCH"
+          is_debug = false
+          is_release = true
+          is_product = false
+          dart_debug = false
+          dart_runtime_mode = "develop"
+          is_clang = true
+          use_goma = false
+          dart_use_tcmalloc = false
+          dart_use_fallback_root_certificates = true
+          dart_use_wheezy_sysroot = false
+          dart_use_debian_sysroot = false
+          dart_snapshot_kind = "app-jit"
+          dart_platform_sdk = false
+          exclude_kernel_service = false
+          EOS
+        - |-
+          darwin_*:*:cat > out/Release/args.gn <<EOS
+          target_os = "mac"
+          host_cpu = "$DART_ARCH"
+          target_cpu = "$DART_ARCH"
+          dart_target_arch = "$DART_ARCH"
+          is_debug = false
+          is_release = true
+          is_product = false
+          dart_debug = false
+          dart_runtime_mode = "develop"
+          is_clang = true
+          use_goma = false
+          dart_use_tcmalloc = false
+          dart_use_fallback_root_certificates = true
+          dart_use_wheezy_sysroot = false
+          dart_use_debian_sysroot = false
+          dart_snapshot_kind = "app-jit"
+          dart_platform_sdk = false
+          exclude_kernel_service = false
+          mac_sdk_min = "13.0"
+          EOS
+        - '*:*:[ ! -f runtime/bin/zlib/BUILD.gn ] || echo dart_zlib_path = \"//runtime/bin/zlib\" >> out/Release/args.gn'
+        - '*:*:gn gen out/Release'
+        - '*:*:ninja -C out/Release -j$NUM_CORES create_sdk'
+        - '*:*:mkdir -p $STAGING_DIR$NATIVEPREFIX'
+        - '*:*:cp -a out/Release/dart-sdk/bin $STAGING_DIR$NATIVEPREFIX/'
+        - '*:*:cp -a out/Release/dart-sdk/include $STAGING_DIR$NATIVEPREFIX/'
+        - '*:*:cp -a out/Release/dart-sdk/lib $STAGING_DIR$NATIVEPREFIX/'
+        - '*:*:cp out/Release/dart-sdk/version $STAGING_DIR$NATIVEPREFIX/version'
+        - '*:*:$STAGING_DIR$NATIVEPREFIX/bin/dart --version'

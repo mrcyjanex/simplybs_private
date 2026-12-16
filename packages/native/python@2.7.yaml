@@ -1,0 +1,36 @@
+package: native/python@2.7
+version: 2.7.18
+type: native
+download:
+    - kind: tar.xz
+      sha256: b62c0e7937551d0cc02b8fd5cb0f544f9405bafc9a54d3808ed4594812edef43
+      url: https://www.python.org/ftp/python/2.7.18/Python-2.7.18.tar.xz
+dependencies:
+    - '*:*:native/_/_'
+    - '*:*:native/bash'
+    - '*:*:native/make'
+    - '*:*:native/zlib'
+build:
+    env:
+        - '*:*:A_=Python 2 for the build scripts of Dart 1.24.3 .. 2.13 (GN exec_script, tools/*.py).'
+        - '*:*:B_=Only python2 / python2.7 are installed, so python@3.x keeps owning python / python3.'
+        - '*:*:config_opts=--prefix=$NATIVEPREFIX'
+        - '*:*:config_opts=$config_opts --without-ensurepip'
+        - '*:*:CFLAGS=$CFLAGS -Wno-error -Wno-implicit-function-declaration -Wno-incompatible-pointer-types -Wno-int-conversion'
+        - '*:*:MACOSX_DEPLOYMENT_TARGET=13.0'
+        - darwin_arm64:*:C_=Python 2.7.18 predates Apple silicon, so configure rejects any arch output but i386 and ppc.
+    steps:
+        - |-
+          *:*:sed -i.bak '/^#ifndef DATE/i\
+          \/* Deterministic date and time.  *\/\
+          #define DATE "Jan  1 1970"\
+          #define TIME "00:00:01"\
+          ' Modules/getbuildinfo.c
+        - darwin_arm64:*:sed -i.bak '/\/usr\/bin\/arch/,/esac/s/^\([[:space:]]*\)ppc)$/\1arm64) MACOSX_DEFAULT_ARCH="arm64" ;;\n\1ppc)/' configure
+        - '*:*:bash ./configure $config_opts'
+        - '*:*:make -j$NUM_CORES'
+        - '*:*:make DESTDIR=$STAGING_DIR install'
+        - '*:*:cd $STAGING_DIR$NATIVEPREFIX/bin && rm -f python python-config 2to3 pydoc idle smtpd.py'
+        - '*:*:rm -f $STAGING_DIR$NATIVEPREFIX/lib/pkgconfig/python.pc'
+        - '*:*:rm -rf $STAGING_DIR$NATIVEPREFIX/share'
+        - '*:*:PYTHONHOME=$STAGING_DIR$NATIVEPREFIX $STAGING_DIR$NATIVEPREFIX/bin/python2.7 -c "import zlib, hashlib, json, subprocess; print(1)"'
