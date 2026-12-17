@@ -1,0 +1,23 @@
+package: native/gn@1e3fd10c
+version: 2020.07.16
+type: native
+download:
+    - kind: git
+      sha256: 1e3fd10c5df6b704fc764ee388149e4f32862823
+      url: https://gn.googlesource.com/gn.git
+dependencies:
+    - '*:*:native/_/_'
+    - '*:*:native/ninja'
+    - '*:*:native/python@2.7'
+build:
+    env:
+        - '*:*:A_=GN as pinned by Dart 2.10.0-3.0.dev .. 2.13.1 (gn_revision).'
+        - '*:*:B_=Their build files use set_sources_assignment_filter, which GN removed in October 2020.'
+        - '*:*:CXXFLAGS=$CXXFLAGS -w -Wno-error'
+    steps:
+        - '*:*:python2 build/gen.py --no-last-commit-position'
+        - '*:*:printf ''#ifndef OUT_LAST_COMMIT_POSITION_H_\n#define OUT_LAST_COMMIT_POSITION_H_\n#define LAST_COMMIT_POSITION_NUM 1808\n#define LAST_COMMIT_POSITION "1808 (1e3fd10c)"\n#endif\n'' > out/last_commit_position.h'
+        - '*:*:ninja -C out gn'
+        - '*:*:mkdir -p $STAGING_DIR$NATIVEPREFIX/bin'
+        - '*:*:cp out/gn $STAGING_DIR$NATIVEPREFIX/bin/gn'
+        - '*:*:$STAGING_DIR$NATIVEPREFIX/bin/gn --version'

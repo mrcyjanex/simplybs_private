@@ -1,0 +1,49 @@
+diff --git a/pkg/analyzer/lib/src/dart/analysis/experiments.g.dart b/pkg/analyzer/lib/src/dart/analysis/experiments.g.dart
+index 134d6b88c85..085bacbb5df 100644
+--- a/pkg/analyzer/lib/src/dart/analysis/experiments.g.dart
++++ b/pkg/analyzer/lib/src/dart/analysis/experiments.g.dart
+@@ -8,7 +8,7 @@ part of 'experiments.dart';
+ 
+ /// The current version of the Dart language (or, for non-stable releases, the
+ /// version of the language currently in the process of being developed).
+-const _currentVersion = '2.9.0';
++const _currentVersion = '2.10.0';
+ 
+ /// A map containing information about all known experimental flags.
+ const _knownFeatures = <String, ExperimentalFeature>{
+diff --git a/pkg/kernel/lib/default_language_version.dart b/pkg/kernel/lib/default_language_version.dart
+index cd5308ed9af..6b7b18c9d36 100644
+--- a/pkg/kernel/lib/default_language_version.dart
++++ b/pkg/kernel/lib/default_language_version.dart
+@@ -9,4 +9,4 @@
+ 
+ import "ast.dart";
+ 
+-Version defaultLanguageVersion = const Version(2, 9);
++Version defaultLanguageVersion = const Version(2, 10);
+diff --git a/tools/VERSION b/tools/VERSION
+index 332045f12ef..346e376cb30 100644
+--- a/tools/VERSION
++++ b/tools/VERSION
+@@ -31,7 +31,7 @@
+ #
+ CHANNEL be
+ MAJOR 2
+-MINOR 9
++MINOR 10
+ PATCH 0
+ PRERELEASE 0
+ PRERELEASE_PATCH 0
+diff --git a/tools/experimental_features.yaml b/tools/experimental_features.yaml
+index a680662ea0f..7a9a03f061e 100644
+--- a/tools/experimental_features.yaml
++++ b/tools/experimental_features.yaml
+@@ -85,7 +85,7 @@
+ # default 'language' "category" with code generated for both CFE and Analyzer,
+ # while other categories can be tailored more specifically.
+ 
+-current-version: 2.9
++current-version: '2.10.0'
+ 
+ features:
+   non-nullable:

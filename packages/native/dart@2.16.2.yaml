@@ -352,7 +352,7 @@ download:
 dependencies:
     - '*:*:native/_/_'
     - darwin_*:*:native/sysctl
-    - '*:*:native/dart-bin@2.16.2'
+    - '*:*:native/dart@2.15.1'
     - '*:*:native/git'
     - '*:*:native/gn'
     - '*:*:native/libc++'

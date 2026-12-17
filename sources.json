@@ -227,10 +227,14 @@
             "refs": [
                 "02f0d8776ecd83a1c663db2eaba6283aa72cc5b8",
                 "04aa32f96f3094994a2971d703f7489b75b94f84",
+                "1607f54fed72c6589d560254626909a64124f091",
+                "189270cd190267f5bd60cfe8f8ce7a61d07ba6f4",
                 "2db0eb3f96a5756298dcd7f9319e56a98585bd10",
                 "40e035a9e5d721b3b7c15c46259d782ffe7d9e96",
+                "4dfd5af70191b068aebe567b8e29ce108cee85ce",
                 "567289e4bb1958153f428bba52d953f3c080b4d7",
                 "5e73d0302c50cc38324686f937a75233d13ae4f0",
+                "702e2b6d3831486535e958f262a05c75a5cb312e",
                 "706742e482d89214f13a642ccfcdad596a24a32f",
                 "739613d2e62bd6ab3e7378bf70a5767b50e3c4bf",
                 "74646566e93de7551bfdfc5f49de7462f13d1d05",
@@ -243,6 +247,7 @@
                 "be5be0a4f5ebf00da151a06860deb11a0ffb609f",
                 "c7eb007fd10627f1abb41a3e368b85e24cd20af9",
                 "d24a38200fef19150eef00cad35b138936c08767",
+                "d519bf6be0b447fb80fbc539d4bff4479b5482a2",
                 "d5440dd2c2c500ac2d3bba4afec47a054b4d99ae",
                 "ef839bf397fb4ecdb66ef2679a08ac7b3563c50b"
             ]
@@ -251,13 +256,17 @@
             "refs": [
                 "1b2e3e8a421efae36141a7b932b41e315b089af8",
                 "43953f57b037778a1b8005564afabe214834f7bd",
+                "5005010d694e16571b8dfbf07d70817841f80a69",
+                "79326efe26e5440f530963704c3c0ff965b3a4ac",
                 "81d656878ec611cb0b42d52c82e9dae93920d9ba",
-                "a86a32e67b8d1384b33f8fa48c83a6079b86f8cd"
+                "a86a32e67b8d1384b33f8fa48c83a6079b86f8cd",
+                "c56c671998902fcc4fc9ace88c83daa99f980793"
             ]
         },
         "https://chromium.googlesource.com/chromium/llvm-project/cfe/tools/clang-format.git": {
             "refs": [
-                "bb994c6f067340c1135eb43eed84f4b33cfa7397"
+                "bb994c6f067340c1135eb43eed84f4b33cfa7397",
+                "c09c8deeac31f05bd801995c475e7c8070f9ecda"
             ]
         },
         "https://chromium.googlesource.com/chromium/src/third_party/jinja2.git": {
@@ -283,7 +292,15 @@
                 "3008c4b3a06bd65392c31db8846000a21e3d03c5",
                 "470d3a2ee4ef721688ce6961bc865a99fcb64070",
                 "bf44340d1b6be1af8950bbdf664fec0cf5a831cc",
+                "c3d0a6190f2f8c924a05ab6cc97b8f975bddd33f",
+                "c44fb7248079cc3d5563b14b3f758aee60d6b415",
                 "faff052b6b6edcd6dd548513fe44ac0941427bf0"
+            ]
+        },
+        "https://chromium.googlesource.com/chromium/src/tools/idl_parser.git": {
+            "refs": [
+                "5fb1ebf49d235b5a70c9f49047e83b0654031eb7",
+                "7fbe68cab90c38147dee4f48c30ad0d496c17915"
             ]
         },
         "https://chromium.googlesource.com/external/github.com/WebAssembly/binaryen.git": {
@@ -309,6 +326,389 @@
                 "ec53f4b2d5b0d52ae703c5b696ecf052ad5fffbb"
             ]
         },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/args.git": {
+            "refs": [
+                "72a6cff9fc349a2835e627ae0f05525e7af49ff2"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/async.git": {
+            "refs": [
+                "daf66909019d2aaec1721fc39d94ea648a9fdc1d"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/barback.git": {
+            "refs": [
+                "cb1aa4577bf6159886e8b979e913b54009b1f1b1"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/bazel_worker.git": {
+            "refs": [
+                "d28530dc87df34ba485e02efe1e3800a04e8ce37"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/boolean_selector.git": {
+            "refs": [
+                "aafab4c111f9bdad3b5ae3b1771da2d97b5f57a1"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/boringssl_gen.git": {
+            "refs": [
+                "753224969dbe43dad29343146529727b5066c0f3"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/charcode.git": {
+            "refs": [
+                "eececbc1ac454c7ab056f37de613d37350f454d2"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/cli_util.git": {
+            "refs": [
+                "c05f47ed1c09067afa06bc164fa024280c696d30"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/code_transformers.git": {
+            "refs": [
+                "4ea2aaae3ccd244ef9c10f270536756e66b8c1c0"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/collection.git": {
+            "refs": [
+                "81cdb8f38e4017e71edccab6c9d9fa16f0da3ea4"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/convert.git": {
+            "refs": [
+                "df4ca16c9fbdc61abbed059772a4e25d24f80ecd"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/crypto.git": {
+            "refs": [
+                "383db7c16a067d67202826064497f193478c78b3"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/csslib.git": {
+            "refs": [
+                "72ca9c27b54f3bd4621d6e98c2b6e23ba610e6d1"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/dart-services.git": {
+            "refs": [
+                "7aea2574e6f3924bf409a80afb8ad52aa2be4f97"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/dart2js_info.git": {
+            "refs": [
+                "bd163f42701460132c67f65830aff3d0c084cbcf"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/dart_style.git": {
+            "refs": [
+                "fdf9d12aa0e36531873b40f22d440ee93d66ee76"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/dartdoc.git": {
+            "refs": [
+                "b1f60db4e0d1550487d622dd62d8225c96682dc7"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/fixnum.git": {
+            "refs": [
+                "2d95f7d21690be6f077128f6bd5c29d875f71fee"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/func.git": {
+            "refs": [
+                "f1cea9c582a55561e1fb262c49d9f1b147bb6ab6"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/glob.git": {
+            "refs": [
+                "5f5015300328566887bf4118f6ae5cec57c4aaac"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/html.git": {
+            "refs": [
+                "4501cf18ad82e959464a44ce498ea5357c41c045"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/http.git": {
+            "refs": [
+                "eb11c61e7bc14553e3256acafdb4d0096df18c27"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/http_multi_server.git": {
+            "refs": [
+                "40d45aba1fa2f1ec82de822f71933540b3302034"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/http_parser.git": {
+            "refs": [
+                "d0b3ea0b9b58d1fb1aa3e5d255855294d4b9b9d8"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/http_throttle": {
+            "refs": [
+                "d12e94521b0e88927cb31fa3a10b068ec45d8809"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/http_throttle.git": {
+            "refs": [
+                "284344cd357e435c6c8ff9a4a21f02b9e384a541",
+                "d12e94521b0e88927cb31fa3a10b068ec45d8809"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/initialize.git": {
+            "refs": [
+                "ad9c7393f4ad63a3b27a60cb0b2bdacba53acf7c"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/intl.git": {
+            "refs": [
+                "8906a806c52cee4eb80f6a1eaffd2e97506caaf8"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/isolate.git": {
+            "refs": [
+                "373a11c63754bfdb9e2e5ed27087b6adc783eb6b"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/json_rpc_2": {
+            "refs": [
+                "15e4a10d73502961b9ffb9fa3ca375c09d5fbbe3",
+                "d54cc3e6540ecdb44727114a9562afceeb2cf3d6"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/json_rpc_2.git": {
+            "refs": [
+                "15e4a10d73502961b9ffb9fa3ca375c09d5fbbe3",
+                "b54f22a59f69880802faf108856f28f1cdf832ed",
+                "d54cc3e6540ecdb44727114a9562afceeb2cf3d6"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/linter.git": {
+            "refs": [
+                "26cc4d92bc3330eecb655c7f39a543832740617f"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/logging.git": {
+            "refs": [
+                "c2c77654bbc2cab7097e74a04e111a8aae2ab491"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/markdown.git": {
+            "refs": [
+                "54c85678753b9c62d30e075fae00b7a1daf44f55"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/matcher.git": {
+            "refs": [
+                "f00447338218b70aa90153be899bbea027c66a9e"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/metatest.git": {
+            "refs": [
+                "78c9e419ac7cf91e6c4aba19b46e38a28d964b6b"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/mime.git": {
+            "refs": [
+                "75890811d4af5af080351ba8a2853ad4c8df98dd"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/oauth2.git": {
+            "refs": [
+                "ba4189ee3acc773c6612415f77e73c504ee0ddb3"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/observable.git": {
+            "refs": [
+                "d296efa9bc8f29bb7c1d9109813b188ecd7e5912"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/observatory_pub_packages.git": {
+            "refs": [
+                "26aad88f1c1915d39bbcbff3cad589e2402fdcf1"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/observe.git": {
+            "refs": [
+                "f7076c21a1f2a449718f261719772d5e27bb5e1c"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/package_config.git": {
+            "refs": [
+                "d5dc4c9d4ac5f4177a64c1774d9e9a0d11ba192e"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/package_resolver.git": {
+            "refs": [
+                "2dc21b927f1dcb30b0bde45ad90980437362c7a2"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/path.git": {
+            "refs": [
+                "0bb73f1ce388f780b3bc0d12c09c3ee2375539ed"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/plugin.git": {
+            "refs": [
+                "1f7910ce8fa5c0fede2ab2ff44935dccdbb85de6"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/pool.git": {
+            "refs": [
+                "b107b82c8562cb4dc9e15f8e436212b1f3989533"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/pub.git": {
+            "refs": [
+                "0713718a83054fcc1c0a4b163e036f7c39ea4790"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/pub_semver.git": {
+            "refs": [
+                "961775fa046796531e980bb4a5b397ff92814289"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/resource.git": {
+            "refs": [
+                "a49101ba2deb29c728acba6fb86000a8f730f4b1"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/root_certificates.git": {
+            "refs": [
+                "a4c7c6f23a664a37bc1b6f15a819e3f2a292791a"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/sample-sunflower.git": {
+            "refs": [
+                "879b704933413414679396b129f5dfa96f7a0b1e"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/scheduled_test.git": {
+            "refs": [
+                "13e3658bc7aa4d97168cd88a6b3f175a622195c6"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/shelf.git": {
+            "refs": [
+                "28640c5aa41ae183fb780d54fef8a223139b00a9"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/shelf_packages_handler.git": {
+            "refs": [
+                "4dd6a3ec92a3f0342bb44cf674b4c5c5d87dcc80"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/shelf_static.git": {
+            "refs": [
+                "733790903ec8b9c18b611d3e5a0e39ff0f591cb6"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/shelf_web_socket.git": {
+            "refs": [
+                "b8dde807dc75ab5f93ced5f1e0f48d976b86143a"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/smoke.git": {
+            "refs": [
+                "4a5bb664929f7d7430f9c50ab97b591fbcda70b1"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/source_map_stack_trace.git": {
+            "refs": [
+                "f4bbbda4b32fb704d7eeec1d43b1948c8ebeed26"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/source_maps.git": {
+            "refs": [
+                "af4e7091d54534dc63601d5a2182796591336aa9"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/source_span.git": {
+            "refs": [
+                "a2ad0b8aa09e56c87ff3e55268a9c645098a5346"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/stack_trace.git": {
+            "refs": [
+                "d87e3eb50f04e34694c11da8829044f2ea8410a2"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/stream_channel.git": {
+            "refs": [
+                "7e551639f5f7149e5e2791e0247b85e5f0173f71"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/string_scanner.git": {
+            "refs": [
+                "50d0424b331cb7dca4cc30a99ad975a505148d0e"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/test.git": {
+            "refs": [
+                "2b8375bc98bb9dc81c539c91aaea6adce12e1072",
+                "8a71f5c535ecd784b00a5b1fed80b9941ba0306c"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/test_reflective_loader.git": {
+            "refs": [
+                "6a5faf3d5cabda480cb679ffd228f6931b7cc6ca"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/typed_data.git": {
+            "refs": [
+                "52440c839001f81bd255027ab37b579af7edc7b8"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/usage.git": {
+            "refs": [
+                "e9560531116eba41ae19b2bbca436d3412f1b694"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/utf": {
+            "refs": [
+                "332bafd1a8044a2fdf8e202727107adab4873299",
+                "dc030c818041817d0a5ecc153d78da47d6723d9c"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/utf.git": {
+            "refs": [
+                "22f98c413135f6ac36c1410692ce389e74fcb259",
+                "332bafd1a8044a2fdf8e202727107adab4873299",
+                "dc030c818041817d0a5ecc153d78da47d6723d9c"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/watcher.git": {
+            "refs": [
+                "17c47d6f1faa150bbb711e7bf8852230333f2bec"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/web-components.git": {
+            "refs": [
+                "6349e09f9118dce7ae1b309af5763745e25a9d61"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/web_socket_channel.git": {
+            "refs": [
+                "74e66e1b6f9ce17b3b3f521142a428fb2730e051"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/when.git": {
+            "refs": [
+                "b7680861f6db1f393a4a56dd45ca56fbfd56ee91"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/which.git": {
+            "refs": [
+                "23f5ad9b17f320204e8f48a9aa62d6d61e578a67"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/dart-lang/yaml.git": {
+            "refs": [
+                "1eeed0988616633acaf18337530cda1ff339ff9b"
+            ]
+        },
         "https://chromium.googlesource.com/external/github.com/google/cpu_features.git": {
             "refs": [
                 "936b9ab5515dead115606559502e3864958f7f6e"
@@ -319,15 +719,38 @@
                 "13ce0c9e13b0940d2476cd0cff2301708a9a2e2b"
             ]
         },
+        "https://chromium.googlesource.com/external/github.com/google/quiver-dart.git": {
+            "refs": [
+                "246e754fe45cecb6aa5f3f13b4ed61037ff0d784",
+                "a0a2ddc25273d3f19c8805b1f078e2ae7d2b4a6c",
+                "b8f362f1c023c4a5b47fd94d96c38248aeb585f5",
+                "cf0e98cf01f5db1a50d455ad7d5942709ab31bc3",
+                "fa2a78e992d8c88c614514968015362aac93f3d1"
+            ]
+        },
         "https://chromium.googlesource.com/external/github.com/gperftools/gperftools.git": {
             "refs": [
+                "02eeed29df112728564a5dde6417fa4622b57a06",
                 "180bfa10d7cb38e8b3784d60943d50e8fcef0dcb",
-                "bf8b714bf5075d0a6f2f28504b43095e2b1e11c5"
+                "9608fa3bcf8020d35f59fbf70cd3cbe4b015b972",
+                "bf8b714bf5075d0a6f2f28504b43095e2b1e11c5",
+                "e9ab4c53041ac62feefbbb076d326e9a77dd1567"
             ]
         },
         "https://chromium.googlesource.com/external/github.com/mdn/browser-compat-data": {
             "refs": [
                 "ac8cae697014da1ff7124fba33b0b4245cc6cd1b"
+            ]
+        },
+        "https://chromium.googlesource.com/external/github.com/valotas/mustache4dart.git": {
+            "refs": [
+                "5724cfd85151e5b6b53ddcd3380daf188fe47f92",
+                "83aee1f216725902a1667c71b017a6ec7e0c8c42"
+            ]
+        },
+        "https://chromium.googlesource.com/external/gyp.git": {
+            "refs": [
+                "6ee91ad8659871916f9aa840d42e1513befdf638"
             ]
         },
         "https://dart.googlesource.com/ai.git": {
@@ -346,17 +769,26 @@
             "refs": [
                 "03386ba1cc338086af46f1c742ef944c6a402862",
                 "09c0fca1785c9df39288a48f767994eed80bed40",
+                "139140125126661fac88c9aa5882165936d01c91",
+                "1928c78c601cc63ad4c9ed7162718144abf2bb39",
+                "2c6a221f45e4e0ef447b5d09101bf8a52e1ccd36",
+                "37a622324bf51ed3f24cea80d18b865ff09c34e9",
                 "3b3f55766af13d895d2020ec001a28e8dc147f91",
+                "4609cb3974f9dd9b8482facc2a644489439a4123",
                 "46d5033377d277d70bc6ec68504730b9384b1db1",
                 "5a4e16f1e4c08b01498a9dce8aeda1a60161cd52",
                 "5ac2ba1d93f037c7aee2975703bf071f88597a76",
                 "6a5a2e6b1f0020b873c7ffbdd36a784c4f9ee300",
                 "73e8d3b55cbedc9765f8e266f3422d8914f8e62a",
+                "79c1f3d5b3f4dd8b97071c18be2faa8d22ddb15f",
                 "7a5e3b07c882d300a570031df8a45f8a0b067053",
                 "7dc7fe0430709229ccc87c3eaae729aeffe10c56",
                 "9305d5a2ca817a065a1ded3734655d99cd717f2c",
                 "a23ea85cfd5c467c8671aef2ef9dfe45759ff974",
                 "aaf671c1462108d62b1dba0e4a74f98ed233d939",
+                "bf4c8796881b62fd5d3f6d86ab43014f9651eb20",
+                "d3c8800dc0abab0d304b9478f642617794fa30fd",
+                "d8fea36c10ef96797be02e3d132d572445cd86f4",
                 "da037acc018a8dd267d109eb634454490b7ff759",
                 "da56b18ebcb600e050bf57b9c1103b1d2a9fb2ff",
                 "f0f6cd22d29f15f86b3d2caab053bae029d30c9a"
@@ -365,12 +797,22 @@
         "https://dart.googlesource.com/async.git": {
             "refs": [
                 "012781315e0f4659bc8d7806352e350e8fff8048",
+                "128c461a97dbdbd9336ba000ba5a5c02e79b8651",
                 "1556660ca5159d84bf28239825a25dca58f1fde3",
                 "18a780efd914c3d848ddc1af5f6c83903a8b2d2d",
+                "1be9432bff40f18818469d0f32808a690ecf604a",
+                "25a7e2ec39c03622b86918cb9ce3e7d00dd283d1",
+                "376d418b1b535030fbe3369938d2ffdbb0340a77",
+                "38ace5fa83697928d5f29911e346e6311dd00857",
                 "3f58c326bd4928fca9ddc10c72b19cb7ac659256",
                 "5f70a996f673d625e3502597084653686c3e754c",
+                "5f9558defb75f3cf7f78cb20b5f424a0981eb6d9",
+                "695b3ac280f107c84adf7488743abfdfaaeea68f",
+                "6b90f4557f330e1ead021f501ee7f1d8b0e77815",
+                "6d2de25f208b011d79d056115256d3840229723b",
                 "75efa6cc08b2fc906fac4b6fdfdbcf6da7d0a2da",
                 "80886150a5e6c58006c8ae5a6c2aa7108638e2a9",
+                "8193eac211905cf33ae1f514022fdbd843836be5",
                 "96c29d0af81436443a3a24683915d39202172cde",
                 "992457079da78dede35a56257d698288c467dc91",
                 "a00437017231ebb6c3e3e8ecdfc9dd03522ab828",
@@ -378,19 +820,28 @@
                 "c0d81f8699682d01d657a9bf827107d11904a247",
                 "c59c7c51cc2a1b1fc49a2d853d413bd3a92126e9",
                 "d7c0cd5a458308ab5e5a0d0deebdce32c4391ec6",
+                "e0c41e0c1fb70ba606dc81335c981af7c00987c6",
                 "e83d054b3ea0ff6cb25e5849c5408cd7c4fc1d3f",
+                "ecb3835c5b746f7762327d5f57bdc92e0a2e0450",
                 "f3ed5f690e2ec9dbe1bfc5184705575b4f6480e5",
                 "f454380c2691728530e0b2421af7676a9621481b",
-                "f700e9aa61148b00a6cc27bb2bae0a0fed77be71"
+                "f700e9aa61148b00a6cc27bb2bae0a0fed77be71",
+                "f708371eff958ed0e12cfba3958001375522f581"
             ]
         },
         "https://dart.googlesource.com/bazel_worker.git": {
             "refs": [
                 "03717ca4c2bbf1d74f26c89673426e076288242a",
+                "060c55a933d39798681a4f533b161b81dc48d77e",
+                "0885637b037979afbf5bcd05fd748b309fd669c0",
                 "159e67182044b2d5edd89d12a873487d1d1343c1",
+                "26680d5e249b249c7216ab2fed0ac8ed4ee285c5",
+                "372d04fcadf1c356102fb3ba02c2c2e84f519fca",
                 "3d9cd5823fc96872b7275fe99a4fabc4dcfe57c8",
                 "53871c5fe36438b734a0f75c91055e75111a7210",
+                "672c152541263ef4b986a91e2cc7eb6dc4f8ab34",
                 "8619b92baa9959e55b9fc49d2afcd6dda2ec1c10",
+                "942c3e280b4da6af0aa9fae2b102dd0da72c1081",
                 "9710de6c9c70b1b583183db9d9721ba64e5a16fe",
                 "9f21e1de12d1f7e7450e70b314c81631526c22d0",
                 "aa3cc9e826350b960e0c5a67e6065bcedba8b0ac",
@@ -399,7 +850,8 @@
                 "c76d7c86381a6ed594641ba03b55c65b84ee11a6",
                 "ceeba0982d4ff40d32371c9d35f3d2dc1868de20",
                 "d5f88375b41def124aa65be1d4da8a2c9e82e076",
-                "d9b389f30848253d3310f931a9b8d39ca07102b1"
+                "d9b389f30848253d3310f931a9b8d39ca07102b1",
+                "fed792f99858c9c52719cb840dd7988e47fbbc70"
             ]
         },
         "https://dart.googlesource.com/benchmark_harness.git": {
@@ -410,12 +862,15 @@
                 "725534a08c321536a805049e27a32e2b5e6ce1af",
                 "76881df31f4b76ff7bc50e3389d540b7fb2a69e6",
                 "7d0d28e7946702db34ae121543774f60bf8cf03c",
+                "81641290dea44c34138a109a37e215482f405f81",
                 "a62e4169c120ac04b1f5bfdf8f14346459529781",
                 "a6a0891e5430ce10518d19a52b6fa6c4ad18a6f2",
+                "a9d5fe44b1cb5527101fb4597b38b3c8b7c04ea8",
                 "c546dbd9f639f75cd2f75de8df2eb9f8ea15e8e7",
                 "c8a0c8b1883dc16c7558a43cee1c3f4f9a163418",
                 "e591ec4111be03bd80f890a07d1da50bf248efe4",
                 "e717ad41a2c7f9b14e197a1ffdf598f2470b5eda",
+                "ec6b646f5443faa871e126ac1ba248c94ca06257",
                 "ee7a253fe11922791379d3849310f0cbcb199d8a",
                 "f6ef33dc88d7cbc9e4a8a087f1e652eb0d6cc254",
                 "fde73cb8810b1f8efed41e1994bc7b8327047379"
@@ -423,6 +878,7 @@
         },
         "https://dart.googlesource.com/boolean_selector.git": {
             "refs": [
+                "1309eabed510cc3b7536fd4367d39b97ebee3d69",
                 "16e6ad3c8000e08a7f1c213aef2a692d872a16c7",
                 "1d3565e2651d16566bb556955b96ea75018cbd0c",
                 "28dc03d893e5ac4141b48d8e7ef80eacb04de071",
@@ -430,8 +886,10 @@
                 "3a1c982002f580b835b4380f44d9f8e5bc37fc4f",
                 "437e7f06c7e416bed91e16ae1df453555897e945",
                 "5082b3debf97421c071be957063763d98412b2e2",
+                "6010304b7c20f4069d2b34436a4c653f2587421e",
                 "62f82f6a333b419b457e62cadc17b7a9c0545873",
                 "665e6921ab246569420376f827bff4585dff0b14",
+                "83b690b7a4df4e6202b834e677da80947ad94dab",
                 "ba7d86b66382aa808576cd55840d4c34f0225066",
                 "be88351e521648d381b96350bfe62c34abacee6d",
                 "c5468f44fd9ca0ea3435e1a0a84ff9b6fac38261",
@@ -443,15 +901,21 @@
         },
         "https://dart.googlesource.com/boringssl_gen.git": {
             "refs": [
+                "429ccb1877f7987a6f3988228bc2440e61293499",
                 "7322fc15cc065d8d2957fccce6b62a509dc4d641",
                 "9c7294fd58261a79794f5afaa26598cf1442ad20",
                 "a468ba9fec3f59edf46a7db98caaca893e1e4d96",
+                "aaac86738c4f2d1bdf00f54d197f50f247ffee04",
+                "b9e27cff1ff0803e97ab1f88764a83be4aa94a6d",
+                "bbf52f18f425e29b1185f2f6753bec02ed8c5880",
                 "ced85ef0a00bbca77ce5a91261a5f2ae61b1e62f",
+                "fc47eaa1a245d858bae462cd64d4155605b850ea",
                 "fef055e8d2749b82c79c8f043be1cbe5e8e4b40c"
             ]
         },
         "https://dart.googlesource.com/browser_launcher.git": {
             "refs": [
+                "12ab9f351a44ac803de9bc17bb2180bb312a9dd7",
                 "1f69393d63a2f8d36d00b86cdd20df70c347af82",
                 "27ec600af41b0d0ebe9a3db6ad36e9ed11976b84",
                 "40e431543840cbe7fc05b95a2f851d9f1bd3bc14",
@@ -483,23 +947,37 @@
         },
         "https://dart.googlesource.com/charcode.git": {
             "refs": [
-                "84ea427711e24abf3b832923959caa7dd9a8514b"
+                "4a685faba42d86ebd9d661eadd1e79d0a1c34c43",
+                "84ea427711e24abf3b832923959caa7dd9a8514b",
+                "9085e6b6127f084d66c0a94810a808121459012a",
+                "af1e2d59a9c383da94f99ea51dac4b93fb0626c4",
+                "bcd8a12c315b7a83390e4865ad847ecd9344cba2",
+                "be6cc5249171263c133abd5d937dae282bd7a475",
+                "eececbc1ac454c7ab056f37de613d37350f454d2"
             ]
         },
         "https://dart.googlesource.com/cli_util.git": {
             "refs": [
                 "32bc0779a604c1bde1bb0782789c99cac222e651",
+                "335ed165887d0ec97c2a09173ebf22dcf56a6c4e",
                 "44118e35e55c75f84fbc5ead051424ee1e73e406",
+                "4ad7ccbe3195fd2583b30f86a86697ef61e80f41",
+                "50cc840b146615899e97b892578848401b2028d5",
                 "5a499478ff0df4766f89eac7ca2033f2a7a9c7bc",
                 "64192706344d0598784bebe1abc4a9bfc2608de0",
                 "6c318c29c4ad0efcbe2e847dd5cebac1e379c8f5",
+                "8c504de5deb08fe32ecf51f9662bb37d8c708e57",
                 "91747f7dd9bdf2457f081d3cf035de5672dd4a02",
+                "94889b7e13a24fdf4cff1ab38647d72c3c9a5f7c",
                 "9b7ce784c2889d62be0d6f66022331cb1e53b5b6",
+                "a4d9ff3cc186a5d2138aafc63657087f83882202",
                 "b0adbba89442b2ea6fef39c7a82fe79cb31e1168",
                 "c36b3941e38092d6d6f87ac27d9e88f153d3ac38",
                 "c37d5e14f50e72a268c1ad86149cecfa4b58c494",
                 "e5b38ac76887e6eefaf417f5222c317929eed278",
                 "edcf1c357dfc92f760ea0f1bbdb94f9b72d26b71",
+                "fb5ee65ab72f6b4dd99a53efd992979ebdaf10df",
+                "fd1b716e8a350a454e01ae56df540293d31ff6c8",
                 "ffeb5d2869b44b28d1b9035b540d164af44f3f1c"
             ]
         },
@@ -569,15 +1047,24 @@
                 "0d0e184a5f70ca4e23dab23df686127ec40bfb11",
                 "2d57a82ad079fe2d127f5a9b188170de2f5cdedc",
                 "414ffa1bc8ba18bd608bbf916d95715311d89ac1",
+                "52e219581f72a3eac013d6f5550c580962677425",
+                "583693680fc067e34ca5b72503df25e8b80579f9",
+                "5c01f4e80c7eb531e4768de135e95e1dda92b398",
+                "75a7a5510979a3cd70143af85bcc1667ee233674",
+                "7be42e03d427cc19571cd7f9fc628a5913a6b757",
+                "7e9f730511b124d1173ea7b9c609a0c683c8f8e9",
+                "80f5b6de8a8d8d584732a71bb59912da3e44883b",
                 "887b826b50f48d6a9cd2c0684aa353e8e3a0fad0",
                 "91afde43f488eef618454b896301c6ff59af72e0",
                 "9354f386de3c57f5486b01ab4dfa1a2f033307d9",
+                "9967dcd3d7645db6de48d5abfab3018bb0c84236",
                 "9db854d03529ccf8d0d665868ded65a4c1403c0f",
                 "a37bd51c63b7720799869e3448eafbc19c88bfa6",
                 "a4c941ab94044d118b2086a3f261c30377604127",
                 "a566328f793cd26c52f3fa4010fe331bb8700383",
                 "db343da9fa9653882951c64a05df2eba63a02e21",
                 "e1407da23b9f17400b3a905aafe2b8fa10db3d86",
+                "e4bb038ce2d8e66fb15818aa40685c68d53692ab",
                 "efd709fc1760a595f8575f4137a1847de1b49d76",
                 "fc616ff8fd7b732c07b2b19e31b6601e59900ccf"
             ]
@@ -586,18 +1073,26 @@
             "refs": [
                 "0c9eab7d4656be97329c4970659afd53a78910e6",
                 "20d136c2fa4edc229fc3d7684bbeb8df5105580b",
+                "413f591577419d8a8b95d445094a82c926650bd1",
+                "49bde5b371eb5c2c8e721557cf762f17c75e49fc",
                 "4feeb10d2f26d22eab461469da0739a57d001edf",
+                "6513985a1b1ea8a0b987fbef699250ce2cdc3cca",
                 "7145da14f9cd730e80fb4c6a10108fcfd205e8e7",
                 "79ee174280149817f9925db0613983aadb46eeca",
                 "83886e3fd895211a98e49b7595a92796fa216641",
                 "8812e4034235bf90e89eea7635e10512a35d62e6",
                 "9035cafefc1da4315f26058734d0c2a19d5ab56a",
                 "9a387f0554381537afc61212c58df3beaabbbce1",
+                "a60156c6efd653657c8926b5788219ed609917d7",
                 "c058c8f4ebfdc09a5122db7988acd9e117a7da48",
+                "c1b01f832835d3d8a06b0b246a361c0eaab35d3c",
                 "d361833e117cb2438d2a2a6d0b0acb28ff0910fb",
                 "d4d6368cffb8f4f25522875ef8e1d5f7d158bbad",
+                "dd3bd28f63be7cb8ab961f38bc73229e4473b555",
+                "df4ca16c9fbdc61abbed059772a4e25d24f80ecd",
                 "e063fdca4bebffecbb5e6aa5525995120982d9ce",
-                "f8a72d67a10805bca358be8d7e189a62f79d86b9"
+                "f8a72d67a10805bca358be8d7e189a62f79d86b9",
+                "ffc0545fc15fc028246d8224b621dd97be0909b0"
             ]
         },
         "https://dart.googlesource.com/core.git": {
@@ -617,33 +1112,46 @@
         },
         "https://dart.googlesource.com/crypto.git": {
             "refs": [
+                "01b919073be26b2743494ea62ad1bef41b7f5845",
                 "1216790ba704a0ab194f9cd0da2d65e1767f3342",
+                "1c8ccc07b83b100216dc6dede767371043385648",
                 "1e26879c8f166850288e8722c590a465b4461f1f",
                 "216931ae7dce946e41adb3904d3b33095dfaf51a",
                 "223e0a62c0f762fd2b510f753861445b52e14fc3",
                 "3d26ef4cf22d4b218ba30e616544ad3cf52f64a1",
+                "3deb080db938a9dcd3fa2be635813f4bc7c0f5c9",
+                "7422fb2f6584fe1839eb30bc4ca56e9f9760b801",
                 "7cf89d35b3d90786d9f7f75211b3b3cd7e4d173f",
                 "813e35e913d12e16de67ac57523cd0ff4b07c012",
                 "8a03816370b2f856ab52bf302472a7bf1286094d",
                 "8b704c601f4843050624cd334e3b74f6c17315a4",
                 "9efb888e9b06489bd7c861b1d01f4c4eebb05b60",
+                "a5ec902dda5a635a35c6b363ec64458cf84c5872",
                 "b5024e4de2b1c474dd558bef593ddbf0bfade152",
                 "bf0c33b42eb7e5991ee98429318884695e576c2b",
+                "c89a5be0375875fe7ff71625fa2b79f5a421f06d",
                 "f059196bae4718187c9f421565f9cd1f8fb43898",
                 "f2efb981b461dcae43d0cf18a3a970142abfee35",
+                "f7c48b334b1386bc5ab0f706fbcd6df8496a87fc",
                 "f854f2fa730acb107aa41ebe431403081f7161e4"
             ]
         },
         "https://dart.googlesource.com/csslib.git": {
             "refs": [
                 "158bfa94eed08c12c07a8ee0a3fded0ebdcd1fcb",
+                "166d3e07eabc8283c6137cfde17fb25b8bb40080",
                 "192d720f121792ab05ca157ea280edc7e0410e9c",
                 "1ad2d1ec461fb1836180e917220a5a48fd641897",
                 "23c314bb6b247a71348cfb0987ba0eb29574abb6",
                 "34203c09f073ed8267f5d6e333daddb02e6ff609",
+                "451448a9ac03f87a8d0377fc0b411d8c388a6cb4",
+                "4a0a09ba0a0cd2e1d5a5a7e324c58b616e43f067",
                 "518761b166974537f334dbf264e7f56cb157a96a",
                 "5836863a4e73da8fb88b9a65901eb653339b1196",
                 "62ae85e84590f61169fddbca650e91a57544834b",
+                "681a6603f86bbbe64e8af42d722aef63b028d241",
+                "6f35da3d93eb56eb25925779d235858d4090ce6f",
+                "6f77b3dcee957d3e2d5083f666221a220e9ed1f1",
                 "7054945b62bd83c4c7a0fab693fa73c3f137c202",
                 "7e91228c2c2428455e5bc63bbf89c7bf0f3401b0",
                 "a3700b05bbcc42782e8a7024790dbf019d89c249",
@@ -652,74 +1160,136 @@
                 "b70fef222c8a98abca39c3f729ec34632089697e",
                 "ba2eb2d80530eedefadaade338a09c2dd60410f3",
                 "bd30a1a773ec66d3e435dfc53fc140f1967716da",
+                "bf372d4fdc6dfa232ad93f77a0a3de0891edd04c",
+                "c6ae3a8bb0e684e767b8ff37992735b3e34e1e12",
                 "d32bdd49026e66c139b37244e0eb2f098ae4cc22",
-                "ec86ee57c89f683352e66c55542bcc1daa425c13"
+                "e411d862fd8cc50415c1badf2632e017373b3f47",
+                "ec86ee57c89f683352e66c55542bcc1daa425c13",
+                "f72a86f8ac3ee46c5646d35678b17903d305c311"
+            ]
+        },
+        "https://dart.googlesource.com/dart2js_info.git": {
+            "refs": [
+                "0632a623b08e1f601c7eba99e0186a581ae799e9",
+                "78f180ba881fa63fbef24c1f8a1a1cee22cbe762",
+                "85689be911d4bcb004a46ee992886888dbe76bff",
+                "aa5cee59203b71c737b29af9ba4b8b16fea9e0eb",
+                "b971da70464d93e1eef3e2f48674c9e76deae480",
+                "e0acfeb5affdf94c53067e68bd836adf589628fd"
             ]
         },
         "https://dart.googlesource.com/dart_style.git": {
             "refs": [
+                "04e179c85093ab8549ce14a3fac6f04927284fcd",
+                "06bfd19593ed84dd288f67e02c6a753e6516288a",
                 "08b0294d0a500d5c02168ef57dcb8868d0c3cb48",
+                "0fe592042eda5d9eea6fc240a8ee0fe531bb0794",
                 "100db45075abdd66fd8788b205243e90ff0595df",
+                "14d9b6fd58cc4744676c12be3cc5eee2a779db82",
+                "1dd019e865fe8b2b2ed4b1e629025a53ecb60153",
                 "1de89eb3bd340315f9ff5f2afc319cc1d6131b8d",
                 "20ab21773a526f480ca5948f32cf8c77e37d0dc9",
                 "21de99ec0ff8ace4d946a746fb427fffd6afa535",
+                "247d79b1235585a02d3ccbbd80f11d3a888d75b0",
                 "2956b1a705953f880a5dae9d3a0969df0fc45e99",
+                "29715344c78e4f2d52567fa28e0f6de2568185c5",
                 "39edc2d946a5d7bd1caf6f1695f366b00f7b873c",
+                "3c206cb16fef1ee8bed2fce98f806202af741145",
                 "44e8cfe7ba5a873ef81b6b39c07d50171eccf021",
+                "483f2e68895d1e73087ff7b8399eca45b7a86271",
                 "568333db2650e77c0f96ebc77969c9469cf514f0",
+                "577eeaacae365d9052c9bb294a4976eca399295d",
                 "5d35f4d829ffb8532d345d95d3e9504ae6cd839e",
                 "633b01cba68f4b42ddc2985c3d521c22149d5ce3",
                 "6c9bc10cf2dc6496b2ce863c8d614aa0781abf90",
+                "6f3efd209ff1828835936397b64be79265cc0c19",
+                "7860e92a3fc1d3747a7dd19430ab25c506a8446f",
                 "8b1f24a8475a0116757172cd9acca4acbf87d973",
+                "8d5848a84f5670919f2ee1821477d71defe6a845",
+                "95dd408a2fb6aa1fa0b376a3258cbdf3a7b34b99",
                 "9b302dd20b4b38979352f21cf515b44617d344ce",
+                "a35db09ca2040e3e9a42effcd10e20d7be11e3d6",
                 "a36eb2030765592701ec0f54b4085c0932c39991",
                 "a3f1b041f3c5045d1fee7f1129075d0ad6a4a96e",
                 "a6ad7693555a9add6f98ad6fd94de80d35c89415",
                 "a6b10dcc3db33597d058cdd602c6059137550b9b",
+                "c3e59a8afec2a72c632254ce77ef2f5b2ba99037",
                 "c9975c66895011079bb3a98dc2271f4e038d45e8",
+                "c99cfa70dd0ae2fc4f3e6a9e4ee3fd5504906815",
                 "ca019b0498692ad78f5f0f0f6208a1258e17fc90",
                 "d0c6b1da52c9f80679a7aaa05e5935ef5c6bb52f",
                 "d7b73536a8079331c888b7da539b80e6825270ea",
                 "e8190bf2242654daee7ebf21fd6d8c8046989822",
+                "e8f8e9142b15851db107244a8ec2e231995796c5",
+                "f17c23e0eea9a870601c19d904e2a9c1a7c81470",
                 "f1d10e1e052116aeb3851f90ace55e5447b3bc21",
-                "f79a9828ad07e50d6e8352ac154cc16eb4d78d5c"
+                "f79a9828ad07e50d6e8352ac154cc16eb4d78d5c",
+                "f9917dffc6fe5c2d8de7ef9ab9891da2b9781489"
             ]
         },
         "https://dart.googlesource.com/dartdoc.git": {
             "refs": [
+                "065ab606df823fbcf32315e855aed1875771be83",
                 "0746cdae534decbf3763ca460024f392a079d1c2",
                 "11c4b3c9723bfa7155efcf0fef02329233a6381d",
+                "13e8396ed1c25312fbb783d56b10066b58b6ac06",
                 "14d33d3a120ad3ce621bbcf0a545dc3adeccd7e7",
                 "179ada02c1bf8e0d69c3255c49742c7513e33f6f",
+                "18fdf4a6e5530bc466bf43fbddfbda7dd53630cf",
+                "19134e5434c004575575617f65b6bb44453764f8",
                 "1a7952b13858ed307185a28f9b4ea861c0abb1c5",
                 "1d56f263955f329b6701d8f84f069eb0aef353a4",
                 "1f4221632777d21a7c0d0a0266fe6a495f5170ce",
+                "251962a97d3dd6566c104c7670017fdbc09e768e",
                 "2522559623bdbaf471d09b3c9d77bd378d70d6d2",
+                "291ebc50072746bc59ccab59115a298915218428",
                 "2bbe649a2139d0672e94bc69d78e815a290d2c8d",
+                "2bef0f260594b822f55c8c8f777d9c4c1ea8f76c",
                 "334072b0cad436c05f6bcecf8a1a59f2f0809b84",
                 "34561d6ebf5fa89ca1f93b981de96a75ff573562",
+                "348cbd7204645f99074bf7873af8b6ba6d34ceb0",
+                "34dd37008963ea59b8ce40aa89a3f3f07dd49a29",
+                "38d0943b4f47cade82990155032869b24e3a4ec1",
                 "3b019e40d6365af9456bea886da0476e5b7fdff4",
                 "3ce64a3d7da6702a4342bdfd0723b750fddeb35a",
                 "4df6dbe5e651e3c8a4f199e4752b12366d7eeef4",
+                "4fd857739cb328c7d06a17ba684370f7a37aa844",
+                "505f163f7cb48e917503e4a23fbff1227e08b263",
+                "50b88e76c37677b5d4acccce88717662c55d7a93",
+                "520e64977de7a87b2fd5be56e5c2e1a58d55bdad",
                 "59dc475ac538b63073d9fc1e9e6ca5d4e5ce0769",
                 "5cac62b6071c899d52553fcd417ca5faeeb507c1",
                 "62aefbb788baf5b73b2d704d66d9735a7ca56a69",
+                "673950efcb3540366692d8e53ec306cdc056acf4",
+                "6934accd88c29a73cae26d0c4def3323efc2119c",
                 "6d1aa6f5045c33d3723aba05e3e0dc1403b763c0",
+                "6d5396c2b4bc415ab9cb3d8212b87ecffd90a272",
+                "72c69f8659ce8823ce2dde9a4f758b0fa617ab5e",
+                "7479aa81bc3e4b51fba43da4f95cc8429488b74d",
                 "77a52b6125ce8cc8a88a8a399d80701254e43838",
+                "78fac0a6f75de695544992893181d4995c87c2dc",
                 "7e5da6090e6a48cebaee8789ca0fc396b34fd8a4",
                 "80c6f18f34b387d4b9ce89ddd2e3049093335f9d",
                 "882aea9351262d618c955322f4c9aafe9540b848",
                 "88df88c9278ec4ec31df818f3ae33d4f91c8cd64",
+                "900137bcd6c018e213d36033b55703e67f0928ef",
+                "95214adca76275849cf28e428c41e7a83f814fce",
                 "98fa859c8e7e9c0ee9a8873a09aed4d96aab4d3b",
+                "9e61a4f11091aaa8998525a2692b14148dc24ab5",
+                "9eadb603220ca6647e2f2183e67f5ae2c0e0d66a",
                 "a57f497ae9df6e6073b5eb7ddf253d0b2eb470c3",
                 "adc5a45ddafb57e3a600ee7d9e88dc81061d1410",
                 "adc76e6d5057b70318a1e36797c9dbe081258ce3",
                 "b001a15069bfd7cfec5edf5b441a2f0a9b4223eb",
+                "b039e21a7226b61ca2de7bd6c7a07fc77d4f64a9",
                 "bc7bdc44b03c558c9993f178d19ad989ed1c5f12",
                 "c01cf5378252dfd6b58cd03e12a0b2023f52dc91",
                 "c7f11603effa88ddacabfd555993f322fca8b3fe",
+                "c9621b92c738ec21a348cc2de032858276e9c774",
                 "d40067626b8c419e451897447e4dae74d25bcc37",
                 "d683b47abc407a3093c269f67ed4c66b98138d56",
+                "d6f6d44104f3307594b52a2cc9f9d8eb71730171",
+                "d79877d0764ce23ffea7055049f8da5dffce0308",
                 "ec2a4feee51961e9fbdd2bd94060cc8fc994c47e"
             ]
         },
@@ -778,6 +1348,11 @@
                 "cd3a9324f6483f313ba1f0f3ff382ea4e6982ef2"
             ]
         },
+        "https://dart.googlesource.com/external/github.com/google/file.dart/": {
+            "refs": [
+                "0e09370f581ab6388d46fda4cdab66638c0171a1"
+            ]
+        },
         "https://dart.googlesource.com/external/github.com/google/vector_math.dart.git": {
             "refs": [
                 "0c9f5d68c047813a6dcdeb88ba7a42daddf25025",
@@ -795,6 +1370,7 @@
                 "7bf60fb95e0fbbd7648944071de9ab5e32ce7387",
                 "7dec98433b3e016fbe49107ad4320b31f519eb70",
                 "7e705f734e94917e9a5347578e6e496f8db38ac6",
+                "90631fbb609f61d42f28621253c0ec9fc6a326d2",
                 "a7b7e9ccb931348dbfa669e0f8fea1bf97705b16",
                 "bd4b574b2a457a3955d223694f1a979a0c0f38c9",
                 "c14703830d47818a82ce8a9fcb70029e5e8e6a16",
@@ -818,6 +1394,7 @@
                 "336dd3d1208d0b390ac437a785a78760ca7cac7d",
                 "3a711ebb36871eac997c5d5d2429f7414873dc63",
                 "562aa06353d513586b806ce1c9655dac3971879f",
+                "5a8d6805d9cf8a3cbb4fcd64849b538b7491e50e",
                 "718e4c37d004fceb9856de980782c46bf9576df5",
                 "73a7ac8c0dcb0f84eae47e2133805295176aa972",
                 "9b6e829cfe4e6ca0cff7910e2ec58ed809dbc303",
@@ -843,6 +1420,7 @@
                 "5740cc91eaeb13a02007b77b128fccf4b056db6e",
                 "57522d6b29d94903b765c757079d906555d5a171",
                 "667c55e6f65638592768e0325b75420e39b01d2e",
+                "6b15729292d030f2e5c5861022da4c5a4c11961c",
                 "762115a971d1968bc940454ad1e88d506d8c5640",
                 "8401098ace995e4dcd9855a2741c2dacccaa780b",
                 "b459c427b74bf5e0919a083a97a167fb74d8bff1",
@@ -862,6 +1440,12 @@
                 "d511a1dc4f197a29bc06479f4614135abb168b6e"
             ]
         },
+        "https://dart.googlesource.com/external/github.com/xxgreg/mustache": {
+            "refs": [
+                "5e81b12215566dbe2473b2afd01a8a8aedd56ad9",
+                "664737ecad027e6b96d0d1e627257efa0e46fcb1"
+            ]
+        },
         "https://dart.googlesource.com/ffi.git": {
             "refs": [
                 "04fa38ab45cb2957f9059e03031b53906c2c4385",
@@ -869,32 +1453,56 @@
                 "18b2b549d55009ff594600b04705ff6161681e07",
                 "2a56c2a9a87122c057168874bde384debbb806b0",
                 "32f5eefea59d4461e8ab40e83f157e49d5abe0da",
+                "454ab0f9ea6bd06942a983238d8a6818b1357edb",
+                "4cc14129e81f8804e73321f0ccf5484397a5ddce",
                 "4dd32429880a57b64edaf54c9d5af8a9fa9a4ffb",
                 "7f4acbd7532d94a793452030ff96bfef8cd96b68",
+                "a5d4232cd38562c75a3ed847baa340e399538028",
+                "a90bd424116fb6f416337db67425171f2dc4c98f",
                 "c926657618443ff4821411ede01684096b503f84",
                 "d36e05af55293bcc511d6b3a99ea4b8cb69f6323",
+                "ea88d71b043ee14b268c3aedff14e9eb32e20959",
                 "f01dfca0b3c9a63155bfb86aae12be982571a860",
+                "f288e906c92e2ab378768dfa61a40814ede7a2a5",
+                "f3346299c55669cc0db48afae85b8110088bf8da",
                 "fb5f2667826c0900e551d19101052f84e35f41bf"
+            ]
+        },
+        "https://dart.googlesource.com/file.dart.git": {
+            "refs": [
+                "515ed1dd48740ab14b625de1be464cb2bca4fefd"
             ]
         },
         "https://dart.googlesource.com/fixnum.git": {
             "refs": [
                 "00fa1207768bd07d04c895cbe0f1fe99af14e727",
+                "06c55b8301df0f3e45e11363c4bb0ac46f11213c",
+                "13da5123989a5d91cb59e76793c3923dd8d06e90",
                 "164712f6547cdfb2709b752188186baf31fd1730",
                 "16d3890c6dc82ca629659da1934e412292508bba",
+                "2d95f7d21690be6f077128f6bd5c29d875f71fee",
+                "300c3f025e94a72b7b6770e15f76a4de15f77668",
                 "3e08c0d7ce1a0cd832a17391444898ec610b5f89",
                 "570b28adcfbfdd5b8a7230ea1d6ec0f9587493f1",
                 "6c19e60366ce3d5edfaed51a7c12c98e7977977e",
                 "71f0d4d16054e6be7d8e22bdb3b082b9f82061be",
+                "785d623441c2f0a54471b1bcfdd23de33d7912c2",
                 "83293b8ed86ccd574a94fcf4a2da43f31c1b43e0",
                 "848341f061359ef7ddc0cad472c2ecbb036b28ac",
                 "87ed0658f32f992dc7360b77513eadfa7056aa9d",
                 "92ec336bbd0d03e02be0208483bdfaf68b4b6b7c",
+                "9b38f49f6679654d66a363e69e48173cca07e882",
                 "a8157d87f17d5184e210403f2ed63d354b854132",
                 "bca3816daf641397f7b5ab9cf865a6d10d30c625",
                 "d9b9a2a288d5eb467fb1597e80beb063b05cd4f6",
                 "e0b17cc1f639c55a9c24947392c64b5a68992535",
+                "eb3748663dc979271ff6a3d014fbe522543b1d91",
                 "f8379d94436f3a73f71ea078f3207897c6700498"
+            ]
+        },
+        "https://dart.googlesource.com/func.git": {
+            "refs": [
+                "25eec48146a58967d75330075ab376b3838b18a8"
             ]
         },
         "https://dart.googlesource.com/glob.git": {
@@ -905,14 +1513,18 @@
                 "1d51fcc172e5adfbae6e82c3f8f119774cb2fca2",
                 "379d60c7cc5c0e9fe7d0d45549ad0b1ca51396c8",
                 "4579281741e59e2e4ad02a197e0b1f4d6558dede",
+                "523f48cce1041475b9885b0862b2d9cb5c4be8fd",
                 "5b243935154daf53c54981b98f625bace90b2112",
                 "6d3ba5ec02817e62d17ace040590bb81a3e1242f",
+                "7c0ef8d4fa086f6b185c4dd724b700e7d7ad8f79",
                 "7c9a121e92687b7ac6456ec0796eb1e5c0373d90",
                 "7f97bf5be6bfe8c90a92283e4c590dba2a676083",
                 "994191a107b99a1911a3ef52ca238cd9305c8d37",
                 "9c1996f9f9326d776fe151f292912113b8b64aa3",
                 "a62acf590598f458d3198d9f2930c1c9dd4b1379",
+                "a76e058a158003d8dc58d834c2e59045de68bb3e",
                 "da1f4595ee2f87982cbcc663d4cac244822d9227",
+                "e9f4e6b7ae8abe5071461cf8f47191bb19cf7ef6",
                 "eaa878b6af1ec7f7deeab0d2f9e830a7a7da2a8c",
                 "eaec6a448576048b748475d80bfac2795ad5a267",
                 "eee18d1a577d5f965f6afbbd251798e065dced43",
@@ -923,9 +1535,11 @@
             "refs": [
                 "00cd3c22dac0e68e6ed9e7e4945101aedb1b3109",
                 "06bc148600b1d1a70f2256bdf788c213f1f60f55",
+                "083a36cd801a4b787ba156b7c6e4c8b2e2daed4a",
                 "08643e9e2baac0f20ce4a3b8baed820107972270",
                 "0bf601959ac98e6cdf1925a1cdab70bd6a5ddc45",
                 "0da420ca1e196cda54ede476d0d8d3ecf55375ef",
+                "22f17e97fedeacaa1e945cf84d8016284eed33a6",
                 "28fb8b97acf471bedcfa4eaf38899a0f65d5e30d",
                 "327e37a6a4dd46599737ee982f280d73a8f646f7",
                 "3bc803d7e655491b243418f19300ef0c6112bcea",
@@ -933,10 +1547,15 @@
                 "4060496b0443451c38f8b789db2e44c0d7966171",
                 "57b747d7052aba08901adb366ffb2836facaa04d",
                 "6d3bc86cf2ab530ef3fa5f84b5980dc318a02af4",
+                "7b8af2ed6d52543d96f6ecd322934728f9d5aaae",
+                "7f31979303f916f2aabb9e2091950798abdd9ca1",
                 "8243e967caad9932c13971af3b2a7c8f028383d5",
+                "885d40c52364ddb6c43623a49cca0161511eb718",
                 "910f6d703ed0193318fb095be09e8ddf1bec3e05",
                 "92eacabadf40aa24c8f4289682ef2822c5d7e414",
                 "a1b193e95f13c995e7f7200ce0d363de5952e383",
+                "ad9747855ff97238632ecc30bfddbb683e495cd8",
+                "e0622ba6722f729df69d8cf1e8604915c08989d5",
                 "f108bce59d136c584969fd24a5006914796cf213"
             ]
         },
@@ -944,18 +1563,25 @@
             "refs": [
                 "047d6ed015d397be169a7fb892d75141d9bfd58f",
                 "092bb2d5ed1d522c55ef6781a469ba1e53cee2a8",
+                "1617b728fc48f64fb0ed7dc16078c03adcc64179",
+                "19eed19bc393ca9618896de3f00608238a6010dc",
                 "1b6e28d7e1c61f7b0f8561be7aee9c35b03de193",
                 "1e42ffa181b263f7790f276a5465832bff7ce615",
                 "2c53fa3c558ec5d1dd9fce4360d435113dba11e5",
                 "30013eb7bc9d7023c39efc18738cd46e00f47dc6",
+                "3845753a54624b070828cb3eff7a6c2a4e046cfb",
                 "4d8e7ef73d6135a8cc9b5e53db1beb43977d44b0",
                 "5d94ef52582867e077bf41c3fa20fb8b1d1d834e",
                 "5dfea721993fd22363a5800ab7a2f3aeecee25f5",
+                "5f0d5579d27501aa23e04a0f02d7f6d27b1098d0",
+                "615380db687d0649057ed8dba9d933d7d5f5051b",
                 "63390263e230bbd0aa2dae286fd7a64098e09029",
                 "6bfe07f26384637fad6d1713de9ba9d2bb5d8c88",
                 "6ecd13a88b82c2fdc8a555f218bafb0ad0370f51",
                 "74f9d3df83545f83338794d1decc28d10a94d290",
+                "778174bca2c13becd88ef3353309190b1e8b9479",
                 "79470d014b467f01b0e7c5b63ab6c86b22dec8db",
+                "7b55a2c62a5f6fb680ad7a4607bab7281a235563",
                 "7d2d87ebfba86035a9ca6b79160ccc2ac1253c0c",
                 "7fb6fd686f6ce60af300be71a84defcc336d272e",
                 "805a14742e293fb51c0b89004b51add50d825792",
@@ -963,9 +1589,13 @@
                 "8c325b9ca33d878a86d69c5048a8e6e18379663c",
                 "8d893851904d8cd292a66e39812b59aca2cc4d96",
                 "900da9fe7d576caa4882053cf26d3a70bd3106e0",
+                "a131e563c09349f624d5421237183a06fb10552d",
                 "a22386e9c390290c916d1c53a3d3c1447ec120ce",
+                "a8efbef05a58919dc7aa2dab42198334f2459ffb",
                 "c140dc012da1df74b0fb99230b8736438b8eba6a",
                 "c148a3acbef72a4a507be46c0e62894c616e8702",
+                "c78767ebc3442b172d1b129325b9b2087b96b68a",
+                "ca418355b5fc60cf981de3bd7364ec0dd943fa8f",
                 "d6dd5ec9a24e66b386cc38d52c6d4e8decb26902",
                 "dfec389ba5e5bad98d657ff0c7095b249ec89057",
                 "e4ddd3e3d3a3d0ba7c9e48506e9d2e8620af30a8",
@@ -973,13 +1603,17 @@
                 "f0a02f98f7c921e86ecc81c70f38bb6fbccc81b9",
                 "f35d1e1467092f6a5edb2abf7071c4a99e8c737a",
                 "f59cd79e1322c6272481e4f2ccfa9afcb37a6525",
+                "f93c76fabdb03963303762e3fe16cbdf60799cff",
                 "fa2d2c21cf6f8d9e72bb962d2cd5f613a7102a71",
                 "ffb44388762716f8d93aaa8541f8c5f2de159b71"
             ]
         },
         "https://dart.googlesource.com/http_io.git": {
             "refs": [
-                "2fa188caf7937e313026557713f7feffedd4978b"
+                "0b05781c273a040ef521b5f7771dbc0356305872",
+                "265e90afbffacb7b2988385d4a6aa2f14e970d44",
+                "2fa188caf7937e313026557713f7feffedd4978b",
+                "57da05a66f5bf7df3dd7aebe7b7efe0dfc477baa"
             ]
         },
         "https://dart.googlesource.com/http_multi_server.git": {
@@ -988,6 +1622,8 @@
                 "25941e260658efb324de857e6022f418faf9bdd1",
                 "34bf7f04b61cce561f47f7f275c2cc811534a05a",
                 "491f7c613198d38c489ee0010b9c5377ad29afde",
+                "674319375d555c04cd026ebb56b20a5f365dac5b",
+                "6bf4b6e5d4d890e6d54559b858ff229d79711171",
                 "7bd190c70288361ed01ad31668e93544bcc5cf2b",
                 "9d62ea396d7d282592edf994378f67fcde982ce8",
                 "a209cd59d99b52ff08b32ba37bdc9fc1a79bc9f2",
@@ -999,6 +1635,9 @@
                 "e0b5d357890eb09f0a7b3d26ddf643dee6977c4b",
                 "e31c6988e3869fb4019429254604066338f86095",
                 "e7515b5896b83d522189802a1e14e103e19426c0",
+                "e8c8be7f15b4fb50757ff5bf29766721fbe24fe4",
+                "ea269f79321d659208402088f3297e8920a88ee6",
+                "f1d1c9c024a293ab0a0e16f8b7632e87c708b448",
                 "f6a748819139b8cbf513d5fc36b10676b0cb066f"
             ]
         },
@@ -1008,16 +1647,27 @@
                 "202391286ddc13c4c3c284ac5b511f04697250ed",
                 "224c1a9d24b46c7a9da1f09147e0e1fbda78089d",
                 "23d775898ee90be9daf3297e298a8869bc755d84",
+                "5dd4d16693242049dfb43b5efa429fedbf932e98",
+                "6e63a97b5aaa2b4d1215fe01683e51fb73258e54",
                 "6f73e4a399df013ded8f4c81f151d122b36d361b",
                 "71b4c2c448b333397d5ff3235825d8cea773291c",
+                "7720bfd42a0c096734c5213478fdce92c62f0293",
+                "7eaeaae9b2fd82dcbfbb348f58a4a33ea4bf7202",
                 "84db8b029d9b51859a0bb4966859af009f9442e3",
                 "9bf7bd981a39137da1e5d7fe64f4652b078c7aa9",
                 "b3b283b9f139640b932d604e8815460bbd3ecab5",
                 "bbe37dd228ec59f58a73df4b328ef747757165c7",
                 "c14fbf6aa7ada5e8912eab4581eb26ff4d101452",
                 "c73967535ce31120e218120f70ef98cc22688c82",
+                "d0b3ea0b9b58d1fb1aa3e5d255855294d4b9b9d8",
                 "d2d03e7dfa3b7a99515b16f827650d6e210799b5",
                 "eaa63304c333316acd114e3be7ed701d7d7ba32c"
+            ]
+        },
+        "https://dart.googlesource.com/http_retry.git": {
+            "refs": [
+                "405395b1eb9398966ac784301b6fa5a382bb88c9",
+                "845771af7bb5ab38ab740ce4a31f3b0c7680302b"
             ]
         },
         "https://dart.googlesource.com/i18n.git": {
@@ -1038,10 +1688,13 @@
         "https://dart.googlesource.com/intl.git": {
             "refs": [
                 "5d65e3808ce40e6282e40881492607df4e35669f",
+                "5ebf8fa891918903bf28236277fb28d0d9e1a14a",
                 "946c34c155073c0c7dbbc6ce06f5d0c35570019d",
                 "9669926609e7efc17dfd74fbb44ec719a7e573cc",
                 "a127902594a964f2090239fb454adadf7c1a77ef",
                 "a958db01c90d041f0cd357d1732ae9813b620ee0",
+                "c0225f8e1f5821c6410da24b8c9f8d2c968db1df",
+                "ccdd1d8cad64d70c4768980d28a45c462648470f",
                 "dda8ade30e8865843c6650a20a18bbf94387adee",
                 "e9b573679de5e703d89a242b9dca331c772979ef",
                 "fca552f2ec5d682b5fa36f02bdd72a5a4e2edcee"
@@ -1060,9 +1713,14 @@
                 "73467f3651669af4870260fea4e99d7ba6ccb7ec",
                 "7e00f893440a72de0637970325e4ea44bd1e8c8e",
                 "805e6536dd961d66f6b8cd46d8f3e61774f957c9",
+                "8f189db8f0c299187a0e8fa959dba7e9b0254be5",
+                "995611cf006c927d51cc53cb28f1aa4356d5414f",
                 "ac1fabddd51fc90aa6fa4e1248f1a7141899eb4a",
+                "b8dfe403fd8528fd14399dee3a6527b55802dd4d",
                 "c9b616bded8cdb5bfdc836ba7648afa6aba40062",
-                "e73c4ad2f7b5cbf083569f00ac7fe6d7151afe22"
+                "d589e635d8ccb7cda6a804bd571f88abbabab146",
+                "e73c4ad2f7b5cbf083569f00ac7fe6d7151afe22",
+                "eec10819a40e7bf2e401f2b97368776a90cc5550"
             ]
         },
         "https://dart.googlesource.com/leak_tracker.git": {
@@ -1078,17 +1736,46 @@
         "https://dart.googlesource.com/linter.git": {
             "refs": [
                 "07c4d177bca9e3b670ab67a7c9a8cffeb90aa318",
+                "0d49daeeff8316d5bf7b6ed47ea29cbed14a17e9",
+                "11117753be65d3b8e5b3baded9688c7702e592f3",
                 "14c916a16e78315e212cf79e7ccf4c19159a1bda",
+                "1a82fbda97219d45bf201afd9192d879a4796171",
+                "1dce7fbce3832fe07c41c03cc36fbbb043d658a0",
                 "1ddc70948d94f2449fec69a95e3ceb7b6b6c8348",
+                "1de246705121845cabf7e7b9fbdba9284fe1fb60",
                 "27b46ce246204a2c0170a4bd5b23b94095e89a22",
                 "2fbca9ad2ae211682f35a03f28b4c47e37c7d3a8",
+                "3b8beb24ca2414221f416b3a6688a8d8a6aac8b2",
+                "4066d433ec3a82ca09b21c3d7140b641e175576f",
+                "412ce30860c7170c87110a39f5d82894207432bc",
+                "422981ffb2fbd4010aa52381676cf745e2844dd9",
+                "49d1ccfa7dccf1d5d2de4b3d2691e9d1ce28be41",
+                "5429442db8e6915c825bebad3eab47cd9ab09934",
+                "548cbd41ff068cd7a23af924175ae5b9d9ad4bdd",
+                "572130439fc8612a6725ec924c51ad9726a8ab03",
+                "58fe0b9c6813f1a6334b15163fcbd8ecffd3e7ea",
+                "5bcf81ceffee4ae295598af3e456653bcc1cd953",
+                "64d800bc37fefdbd7ccb9723f1eebdc09108d92e",
+                "6563f6b69c15053804ca1235615fbb8a75b48212",
+                "68c0dc559c0a91be999af705e82b9f355a036b03",
+                "7aa3a2e64ee0319a419d96a86f9cec564522b77d",
+                "7adeaf9fe084c674e8d4def311e47b1abc5c4f11",
                 "7c7db85d29b46af51e3f4a5e0a33440c4e3791fc",
                 "7fe671cdadb52139295bae0abf62c014369af93a",
+                "8b8c4ada3b8fab75fcbe7051425e9b450cf51561",
                 "8f7b75f8a3501ca2c4d5bbc1f003d90d66447544",
+                "b8fc39c4bb77fe7a176148108b480164a9fa2f2d",
+                "c6c9d8dbc552eec79f7a75953a5dce339e6c41ac",
+                "c7747b4f5882ab90635e842c6b79ac6ead0e7820",
                 "dcf3a079c573487b6ab64518604e5686be899601",
+                "e131cd5a1274f0eff500fc7fbb7d789eb8bbc0a3",
+                "e1433d17d95d66ffb4c1153acc1a5bb0695b1cb5",
                 "e36813b302817c7a4aaa39480d1654502c786b14",
+                "e55706a9e0e6874602e13c181640d5b4e5f91042",
+                "e70f4c7d61d62c5c6211b59a0d26d0d09cf602ba",
                 "e8c878360595c1d268d93f54c09bc843815a42d7",
-                "f2c55484e8ebda0aec8c2fea637b3bd5b17258ca"
+                "f2c55484e8ebda0aec8c2fea637b3bd5b17258ca",
+                "fa57d54282d558b50d25a8534e929b254e7737c4"
             ]
         },
         "https://dart.googlesource.com/lints.git": {
@@ -1111,6 +1798,7 @@
         },
         "https://dart.googlesource.com/logging.git": {
             "refs": [
+                "1590ba0b648a51e7eb3895c612e4b72f72623b6f",
                 "240ec33e23720091e0e5a029d569a3770ddccf1c",
                 "399100a2737e3924dbd4d6f916846366c0612a53",
                 "4d35a4e02b9237bd794378413e7ce3deb52ffcaf",
@@ -1119,13 +1807,18 @@
                 "6c3fb37fecb2e30415072f327b834a3e95517fa9",
                 "6fa056098ceca03d399bff64592822b2ae5dee6e",
                 "787030a2b3d0d5d53ce57f1c7dc74f27ecb07b0b",
+                "79978e5a668b4809d6cb1d34449d9425b7258ecd",
                 "7a7bd5e31ddfe23e34d37ded82d6d0cd5706862c",
                 "7ba155ac2cf09ab29d0bf41a5e67d03e12760cf0",
+                "9561ba016ae607747ae69b846c0e10958ca58ed4",
+                "9d2a7fdd05b09bc06474881152b5baaf38fd1329",
                 "abef3717d958158eb8b0ddb2871f4b15a9804cd4",
                 "bcaad0f781a889d6e5cf8fc564fd0722c446b96e",
+                "c2c77654bbc2cab7097e74a04e111a8aae2ab491",
                 "dbd682919708316e9a6d1e2fa472c9ad9225c2b4",
                 "dfbe88b890c3b4f7bc06da5a7b3b43e9e263b688",
                 "e04942dadc6ed9ed177ab0c6b8d0e80a789cd176",
+                "e2f633b543ef89c54688554b15ca3d7e425b86a2",
                 "f322480fb9d9e83e677c08db6d09067059f7ff74",
                 "f6979e3bc3b6e1847a08335b7eb6304e18986195"
             ]
@@ -1133,18 +1826,27 @@
         "https://dart.googlesource.com/markdown.git": {
             "refs": [
                 "19aaded4300d24bedcbf52ade792b203ddf030b0",
+                "384a4f637e159403efaacc14d382cf96f39d3ea8",
                 "3d8d7a8f14b74bb646bb6e4ae35e0bf2beb74154",
                 "4d5dbc659955973902f2585c54e94d453532db70",
+                "4f6738cd4d7da9e3ff59e2af4776f476012a1293",
                 "62424376d0b5fe35a2957b3caed4b75db010ba82",
                 "6cfd6f17651a8ba31b5a268f1139bb2c039dd4d4",
+                "6f89681d59541ddb1cf3a58efbdaa2304ffc3f51",
                 "7479783f0493f6717e1d7ae31cb37d39a91026b2",
+                "9c4beaac96d8f008078e00b027915f81b665d2de",
                 "9c6b1afc3721571af37eaaefe043a6ae7637bd09",
+                "9fcb831131d9ebbe9bf28cb2a6a1ca16626b7dfc",
                 "a8288ca3a3023228f1a8a832b78d00e11f0c4b30",
+                "acaddfe74217f62498b5cf0cf5429efa6a700be3",
                 "b4bdde2eb7de89d94e69f3bad37faba5ba95aaad",
                 "bd6ae8d741327e24319f3e036d57107f91229843",
                 "d2e790305d136b4eb39d329c884bb49d5a5f1411",
                 "d437c85188806fe2bfa4f3616159300ba9dc6d2a",
                 "d53feae0760a4f0aae5ffdfb12d8e6acccf14b40",
+                "dbeafd47759e7dd0a167602153bb9c49fb5e5fe7",
+                "dd150bb64c5f3b41d31f20f399ae2a855f7f8c00",
+                "e2612649f6b0a70fd8ad9abebab01fa164f83606",
                 "e3f4bd28c9e61b522f75f291d4d6cfcfeccd83ee",
                 "ecbffa9bf9109d490b9388e9cb1f2bb801aee63c",
                 "ee3f4e976efcfed87c6ec78364bc2dd3c6e717b9",
@@ -1157,11 +1859,19 @@
                 "0abd4054c47a923486a6c0c04b5c974ba13ad2da",
                 "15d4af21002ae9adee952110192a3face96307c7",
                 "1a7fcae0d7af1604781afabe61fd35d9b404d8ed",
+                "1f7b6f0cb15eb6659a1de0513571575a5c8a51d0",
                 "31f13583630e093731c8cf2b843c14196d748c5c",
+                "63f1110a657fb5e2dc378db8895fef7b0a13ab30",
                 "6a9b83bbd73e50df2058b3e8e4aa301df49569c6",
                 "6ba4a6d68bdfacff3d572c9ea98333dfc66fd6bf",
+                "79b1726f9d9bdb7a72117da9a19ca668f6719b37",
                 "7e1011772566a8d1817c725a71f091e2791721c8",
                 "80910d6698576ba486ace6e5fdf0e27324f138db",
+                "8a8521a251b69f6dbb5ed31d7fc0a4bea43b9763",
+                "8f8d965933c94a489b1a39e20d558a32841bfa5b",
+                "9cae8faa7868bf3a88a7ba45eb0bd128e66ac515",
+                "af4fe7daf8e94a46981e4f072872be550a6969e9",
+                "b411b22ec2437ba206c7a3006bbaeb519bd343d1",
                 "c1a07043de3da4968e1736fcde1c521802821859",
                 "cb6b68c603d2c57a51bbddfff08fa211bba7dcd3",
                 "ce8f40934c90e12992071172795b3bca29fac295",
@@ -1176,8 +1886,11 @@
         "https://dart.googlesource.com/mime.git": {
             "refs": [
                 "034471a60d5603a6988de6d9811bee1cb0657f70",
+                "07635f7774447503248fbc6afb3911e9000a477e",
                 "0a75a41445eb642674a0a271eecde78cb025ee60",
                 "11fec7d6df509a4efd554051cc27e3bf82df9c96",
+                "179b5e6a88f4b63f36dc1b8fcbc1e83e5e0cd3a7",
+                "18b7458f99e547535d385058b4f33f6bcd97a76c",
                 "1a51be02b3cbc742c79d83575bd096ae8c295c1f",
                 "24448401f621b9e154d165c900a3c8decd8a23f4",
                 "2d8496df6a6e851816610c3f99eae0d9663f54c4",
@@ -1185,11 +1898,13 @@
                 "4ca2f5edaafe21f462922d34db99486a44bb08b8",
                 "99fbdcc745e2f2cfb85be4a4c6c7b520cd25c2dd",
                 "9a168712d6db610c3822617c132daea72d4fd2b5",
+                "aac2d8d41f75775155a0e42b0a932d28ee5ee746",
                 "bdb66bdd354156280bddc30e2d322a4ad355f671",
                 "c0c4c47a3d7bf696f1aa1959fb83d598baadb33c",
                 "c2c5ffd594674f32dc277521369da1557a1622d3",
                 "c931f4bed87221beaece356494b43731445ce7b8",
                 "ca9f059d2334bb2657683e0a7f5949817cb4b0e6",
+                "d53cb048f2100cc717f814ba3fac8b885d61ac4c",
                 "d80f4d09067af87d84d9cb647acfa4d2d313d795"
             ]
         },
@@ -1244,23 +1959,37 @@
         "https://dart.googlesource.com/oauth2.git": {
             "refs": [
                 "199ebf15cbd5b07958438184f32e41c4447a57bf",
+                "1a537bd08d9384753a1b53b1aa8fdc32fb68ebfc",
+                "44fcae83907fd8393a3f41e2252a491c33107807",
                 "7cd3284049fe5badbec9f2bea2afc41d14c01057",
                 "ee5c9b1ef5bfcd282c0637f319155f89634385ed"
+            ]
+        },
+        "https://dart.googlesource.com/observatory_pub_packages.git": {
+            "refs": [
+                "0894122173b0f98eb08863a7712e78407d4477bc"
             ]
         },
         "https://dart.googlesource.com/package_config.git": {
             "refs": [
                 "07097d7ae60d40b34ce8daabdce318ecc168b7d1",
+                "0e208cb5a9482d780c47627368d3f5bdc409f37b",
                 "203de2022af26b3ab2bcec18cc49614d9e502897",
+                "233976c27843587b9520b43a122934d65022bb15",
+                "2453cd2e78c2db56ee2669ced17ce70dd00bf576",
                 "33dd24659147bd7ed2fa87aeacc52d199be766b4",
                 "3d90e6955ef19b7ce4f1b742a06a20ed4260700a",
                 "3fe81c4701d6c664fd817f0e4885bc763caec42c",
                 "5a0bc197fde3db2907d0e35e0470e601bee20845",
+                "6f836c3d5b4e43d0143bb90c3f9dec49bd4e84c6",
                 "74ac1cb90ad7f4f05bd92c952eaf9756c516fca3",
+                "74c0bbb8283556ad1208c778a20be3684d1c3a9e",
                 "76f2f6c245451da1fa24d7bbb00251b909e729a5",
                 "7e09db12e968482ef81e309de3ce233463b4cd7e",
                 "8731bf10b5375542792a32a0f7c8a6f370583d96",
                 "903a0e528f91aef90821c8f5eaafbc1ae27198ab",
+                "9c586d04bd26fef01215fd10e7ab96a3050cfa64",
+                "a84c0d45401f215fbe9384df923a38f4022a3c45",
                 "abb4aec904ab8c739b6dcec516d44f56d96c8115",
                 "ae7ad83de97aba507fd05e97cc372bc6695c1759",
                 "bafff8e90be25e1985f7e3ee40ea1d22571a93e6",
@@ -1269,32 +1998,60 @@
                 "fb736aa12316dd2d882b202a438a6946a4b4bea0"
             ]
         },
+        "https://dart.googlesource.com/package_resolver.git": {
+            "refs": [
+                "3cbc7cd48214f43fdd251b0140da41c93173b589",
+                "c61d7cfeed4d61b21924e5998c73c9a3c605a3e9",
+                "ce0f41eba9ba9e50500a7ffec373061cfc0edc76"
+            ]
+        },
         "https://dart.googlesource.com/path.git": {
             "refs": [
                 "04807b61c25f98f328b322ec511451f9f86f98bb",
+                "10c778c799b2fc06036cbd0aa0e399ad4eb1ff5b",
                 "12ce876fdd8873128671acfec54c8ad88da361fa",
                 "23e33194c4073c0fdd818a70dd944afd5ad206e6",
                 "24b58a2499440cc3d12d2b3c2f52b95f91ff1c0a",
                 "282dd18bd9ae2e265ea40a29b2c637194e9be8b7",
+                "407ab76187fade41c31e39c745b39661b710106c",
+                "4b8c83cd5ccfcc8101acd2940ffb5a44d24ec57e",
+                "4f3bb71843fe5493ba490828a1721821d7b33746",
                 "57a049cff2e2be7a302dd9683b2b194c6d06e2d4",
+                "62ecd5a78ffe5734d14ed0df76d20309084cd04a",
+                "792e905ad394caafd016fc45a6fb79549c8ac725",
                 "7a0ed40280345b1c11df4c700c71e590738f4257",
                 "96d9183ad4f9e48109fa8d4b8269cf75f13922dd",
                 "9768908ef81cf92fc77cb259c2cf01ca8725de88",
                 "9955b27b9bb98d87591208e19eb01c51d29fd467",
                 "a7b696071bd83d3ee0a0f1b57ac94d6b1f05cac4",
                 "baedce9d2ca11ea2cdf54395a74eb038087777a4",
+                "c20d73c3516d3a0061c90f14b761ff532b9bf707",
                 "e969f42ed112dd702a9453beb9df6c12ae2d3805",
+                "f1ed1dbae10ac3ce25d035694d7d2318ffa6d79c",
                 "f8d15c2775835fd61ea5e06bb0ab99232f5ec446"
             ]
         },
         "https://dart.googlesource.com/pedantic.git": {
             "refs": [
-                "66f2f6c27581c7936482e83be80b27be2719901c"
+                "24b38df72430d7e21cb4257828580becb9a39c72",
+                "2574dd14cabfe718a3bd4ef6651a9d6455e29fcb",
+                "66f2f6c27581c7936482e83be80b27be2719901c",
+                "70ad31d2f97cce1b6f7eedae40b769387ac7f924",
+                "a884ea2db943b8756cc94385990bd750aec06928",
+                "b7308d765abac4c595547e20206d7029be3e73f2"
             ]
         },
         "https://dart.googlesource.com/platform.dart.git": {
             "refs": [
-                "1ffad63428bbd1b3ecaa15926bacfb724023648c"
+                "1ffad63428bbd1b3ecaa15926bacfb724023648c",
+                "c20e6fa315e9f8820e51c0ae721f63aff33b8e17",
+                "c368ca95775a4ec8d0b60899ce51299a9fbda399"
+            ]
+        },
+        "https://dart.googlesource.com/plugin.git": {
+            "refs": [
+                "089ec37b21c0b991aa7fc5be5b4115afa0c81434",
+                "f5b4b0e32d1406d62daccea030ba6457d14b1c47"
             ]
         },
         "https://dart.googlesource.com/pool.git": {
@@ -1307,34 +2064,43 @@
                 "7abe634002a1ba8a0928eded086062f1307ccfae",
                 "7bfc71b39742753a88688e56e55a828a2f5dc0bf",
                 "832c5ab5eaee444354a8c796f7998bf744f169af",
+                "86fbb2cde9bbc66c8d159909d2f65a5981ea5b50",
                 "88e463600c636a0d8cdb5dc306524ebf04b06baf",
                 "924fb04353cec915d927f9f1aed88e2eda92b98a",
+                "97861d1e695ac0f37c472b8bc7f10359e4212cee",
                 "a10a0f918802f7b3856cb1f4c78f9073f28a0dd8",
                 "a5bee3540a2b5b3a3c34038667e7cd7bb514dc62",
                 "ad4e2a7fde6a2937b2f7f59af271b437376d8e3d",
                 "bf27900420ba382b6e5c0484ab3c79daad703dcd",
                 "c118f69d8a6441a8453bf7d455fd7c79d3ee1497",
+                "e9536fd000fff926b61da2ae55b94b60c4ce6cec",
+                "eedbd5fde84f9a1a8da643b475305a81841da599",
                 "f85209d83cb0aa3c5612ed80de32df51ba580abd",
                 "fa84ddd0e39f45bf3f09dcc5d6b9fbdda7820fef"
             ]
         },
         "https://dart.googlesource.com/process.dart.git": {
             "refs": [
-                "56ece43b53b64c63ae51ec184b76bd5360c28d0b"
+                "56ece43b53b64c63ae51ec184b76bd5360c28d0b",
+                "b8d73f0bad7be5ab5130baf10cd042aae4366d7c"
             ]
         },
         "https://dart.googlesource.com/protobuf.git": {
             "refs": [
                 "0a139358f56d2b3444e1fe4016bfb6166bfc5622",
                 "0bab78d9538e49d50023bab36159b15ff3c369eb",
+                "0c77167b16d00b561a6055bfe26690af7f26ae88",
+                "0d03fd588df69e9863e2a2efc0059dee8f18d5b2",
                 "14bbd0bd7ff9b7e322ff4e85bd243f6905170b92",
                 "1aaa332af75c61ff32739821f7ec52186ff18d4c",
                 "20ec6856b65b7fd6445219fdec24d90b414f7469",
                 "2d6c6037cee6c5f683e8f38e598443f9bec74b94",
+                "3746c8fd3f2b0147623a8e3db89c3ff4330de760",
                 "456e2ee704af27225e25ba092164f66dcbf63000",
                 "610943a3bed70c1c2079af5fca02462df10d223f",
                 "75bc380a6e9601565606a13dee16c5ab2bf5019c",
                 "7d2d29340e10b1e1d7d298dd5166dbe0da7f0be5",
+                "7d34c9e4e552a4f66acce32e4344ae27756a1949",
                 "84079e8b8531309e06ba7276b1c28bdca9210ad6",
                 "9e30258e0aa6a6430ee36c84b75308a9702fde42",
                 "a293fb9c866b1def3d3e7fffc5f6763a2ec59cc9",
@@ -1349,6 +2115,7 @@
                 "c1eb6cb51af39ccbaa1a8e19349546586a5c8e31",
                 "cc0f287fb6a8680e431eb9210225f1d0ac33c047",
                 "ccf104dbc36929c0f8708285d5f3a8fae206343e",
+                "cf7a731f8f5bf52406a96f891215d0429fb5c530",
                 "d5639f45b8468fba684b076b9403ccd5f2290056",
                 "da7279c56734cffed4deb1e3a6f93bdcefccf6b8"
             ]
@@ -1356,41 +2123,63 @@
         "https://dart.googlesource.com/pub.git": {
             "refs": [
                 "048e3ad2b5e1b4ebe6883addbc95722be6904a7b",
+                "04b054b62cc437cf23451785fdc50e49cd9de139",
+                "04e237f78b2302d7f20d0b362554425e8deb8add",
                 "078c7fea0be2656debc675646806da14fa94f853",
                 "0cbaf7a2fb8c8ca543c6f222bf25d5f5c63abbf3",
+                "0db3255b72db2957d50ea4f13c5c23835f42e5c6",
+                "0e657414a472e74ca5dd76ae0db50cc060251dec",
                 "1779628b386819675130f14326f1e8812901c48f",
                 "1efd3f5e274e153637d99698b0ee454f6f2550ab",
                 "21aa23f148a428ae4dd97a27ecc70b08c1328089",
+                "228e69e53862879c283c42b98086aa7536012a66",
                 "26c6985c742593d081f8b58450f463a584a4203a",
                 "27adcf41ab43023c45dafb4ef9b1e3ec0885f102",
                 "30bfc439fedba1ee3daadcf542f1483479bc4909",
+                "3606265962da4248d34d352aa3d170aae4496a90",
                 "3a7dc04eda4e7c359aed35176658bb2acc264f2e",
+                "3c060aae47985e9a248b850f1d0450304a5c97e3",
+                "3c14d86a67db7207bbc9f654ac49ee60e08e5240",
                 "42819a1e10f803eb7f6296692c5a976e1c647360",
                 "469eb6193c0a49495ea2ce7432cf749f077ad596",
                 "4bd757ce1dad04035fb0dbc6156879af23d8b3b8",
                 "52f512315bc886de487061091ef82056abf9dab8",
                 "58de642dc1d07601f6eb2b4ecd94555c0210106b",
+                "58fe996eab8d54f28f5109c407ff0ab62fbd835d",
+                "5b4df5a6f931c63622ac349602d6ef0367e8070f",
+                "6178cdf284baf2345d1ea578b7176a754aa576fe",
                 "639536aa78f7382b4a948669bfdc283f830b2ae9",
                 "6506cc01b1bd17aff782037817d86a88a1c312e8",
+                "70b1a4f9229a36bac6340ec7eae2b2068baac96c",
                 "74408212b5348003381bc63f3b59274aaa23cfa3",
                 "79952b99861109c526f8fc6c513d1ac297c690d9",
                 "8434b40d6a21dece68c4880e59dbdedfbd6bd7e5",
+                "8c363fe26f059c3063f1129adbb3c4e22a8ce954",
+                "9f00679ef47bc79cadc18e143720ade6c06c0100",
                 "a3689f03168c896dd1cb0db8a60c568b38ee16bf",
                 "a949b329b1b51f5f3973a790e0a0a45897d837de",
+                "ab109723d9eb782c2ea4cce68c044da40403a652",
                 "b21ac685bc64f6e81050ec0093aa83543d66e2fd",
                 "b2c03b448a47fdd52800609b9222cd737be3a934",
+                "b9edfa5e288ea3d1a57d1db054ef844ae7b27d99",
                 "be6868ba132c782d9835b1638a634ecb73428579",
+                "cd7a43f2109f7e5eb22e73c7f4e15d25fd57598e",
                 "dcb6abac2d7d43258c03b348be42bf4aab9529b1",
                 "ddc1c2fd2e2a7cd94a0b92ea033961a25f4ad517",
+                "df0f72daaa724e29ed6075e0fb5549a6d6dc5daf",
                 "ea4a1c854690d3abceb92c8cc2c6454470f9d5a7",
                 "ec276d10a7fa0f6c6ec005340fb9ad29f3b012d0",
-                "f7f1891e2de3d795532f45ec214f88ac912ffcd6"
+                "ecd5b413271f2699f8cd9e23aa4eebb5030c964f",
+                "f7f1891e2de3d795532f45ec214f88ac912ffcd6",
+                "ff5ad1eab1649a8eee6cc593302d3624d9853049"
             ]
         },
         "https://dart.googlesource.com/pub_semver.git": {
             "refs": [
                 "028b43506a3f7ec7f7b4673a78ba3da3d5fb138d",
+                "10569a1e867e909cf5db201f73118020453e5db8",
                 "17231113f98c80285881cc4452863bcfd085d1a8",
+                "21bb5c60e660a253d6ca9d4a9db35ad203a3f45e",
                 "28159b8c5b96fc2709d0904389d7932880f68659",
                 "3175ba0a58a96fb23f8d68b5f5c44d1a5b30cc16",
                 "3946e33446365aa6af84abc0b1f47ad3a6f3b490",
@@ -1402,35 +2191,69 @@
                 "960f91309e325ae037e5f1434acb77b83a12d91e",
                 "a43ad72fb6b7869607581b5fedcb186d1e74276a",
                 "a9025f3cc23ebb0f86c0af8759d95306b9133ce0",
+                "b750631bf8a4b723c48f9e5cf91b8fe8f0d9f1f4",
+                "bfab1e9f28f0878c0fe3f9f54b7841e3f75e12f2",
                 "c03435229a57d7b158df9feafdb5a2ccaef28d39",
                 "c0e6ea74ccfbfdb2ef54c7cd9ad31455ca8e481f",
                 "d9e5ee68a350fbf4319bd4dfcb895fc016337d3a",
                 "dfcad38866fb1e94e8ca91bff3dddd5189fb0794",
                 "ea6c54019948dc03042c595ce9413e17aaf7aa38",
-                "f0be74a446f971db478e68b59ea62e393d6df3bd"
+                "f0be74a446f971db478e68b59ea62e393d6df3bd",
+                "f50d80ef10c4b2fa5f4c8878036a4d9342c0cc82"
+            ]
+        },
+        "https://dart.googlesource.com/resource.git": {
+            "refs": [
+                "6b79867d0becf5395e5819a75720963b8298e9a7",
+                "70c759718b02e078b864ca46eb5dffcfa4bbcfc8",
+                "b786afa7567fc6b95c185edb01cc4e9d3dadbe30",
+                "f8e37558a1c4f54550aa463b88a6a831e3e33cd6"
             ]
         },
         "https://dart.googlesource.com/root_certificates.git": {
             "refs": [
-                "692f6d6488af68e0121317a9c2c9eb393eb0ee50"
+                "16ef64be64c7dfdff2b9f4b910726e635ccc519e",
+                "692f6d6488af68e0121317a9c2c9eb393eb0ee50",
+                "7e5ec82c99677a2e5b95ce296c4d68b0d3378ed8"
             ]
         },
         "https://dart.googlesource.com/sdk.git": {
             "refs": [
+                "0149367ba12effc5d923c7364fc1cc4f8518c7d5",
+                "09ed0b86dd038ed1e959b4d9bf23145c5ebbbebe",
+                "0b0b41ef25358dd77d63b4d02718287c26f8e408",
                 "0bf5d0bb49d7872a1a01e55dbea63ad7455d754e",
+                "1278bd5adb6a857580f137e47bc521976222f7b9",
+                "1a18fff9ad2ee79095f8b92d76f714cb666a3384",
                 "20d25283c9644bbfcfaba7ac2ef7988741a5a6ac",
+                "22eb4ef31aa3a317cf624a46ee07f81c751084f8",
+                "29c7116a233c524290575154c73a114dce872666",
+                "2abdf2f3da848783994a2827815695bf90d9aa1b",
                 "2d5dfe32cf2e6b3c3d6b396885502a5402b4fc72",
                 "2f5a888a5e6a7316074416822a9584d54e3f5ab5",
+                "3166bbf24b0c929eef33fd5d0f69e0f36a9009f3",
+                "345c4b6bd833e431ab2d5f41e45dcd3b14ad3d39",
+                "34788f79a31b9716c64fdcdcbdc7855f50a4be56",
+                "375a2d7c66c8eb5d40872bdb57dd664b5f850d94",
+                "3c2e14bec8784fa59b4e305af660838820f9016c",
                 "416e33b0ffaef062a60ec966bb8c82ed2b83f128",
+                "441cbde80edf4a431a3efc4c8423c924d2a6836d",
                 "45a360d262c259d1cb04973dca9c3377d59b6b7c",
+                "4689ecfb3d6a922d36835a852178c6dbf811faac",
                 "4a4ff9fba9ca67e9406743a24a3c47ad64d9e9c2",
                 "4bb26ad346b166d759773e01ffc8247893b9681e",
+                "4be56c9f5c8efacc5036e8b5aedf87464657beaa",
                 "51d6128b190eef58fc16e160937b069631776cce",
+                "52130c19ca593b185ea9cf72b26b1d02455551ef",
+                "54a1bd9624d81217d40160ddb699f05a16d87358",
                 "57061b644e84a8280ce535c5b39d95fe6a9644ef",
                 "5a8921e0042c662ea2adbac35ea051dec20a5341",
                 "5b42fc09c981093abd0475e3630b9448ba6aa188",
+                "625472323ec4b64c04567cbd6974159fba6eae55",
                 "63c2197b976931c6472d9dc9574f98ff2ae9408c",
+                "6eab35f49cbb7740f54162e1e57c864b3b0ea06b",
                 "6fbb9236c65a54c26830f047b88709ac11bdf2ae",
+                "72c1995001d1214138a8186032f2199f237bc505",
                 "782552bdddc112c62db28ec7e9b2763f4457a3ea",
                 "7a6514d1377175decd3a886fe4190fbbebddac3a",
                 "7aa128f98118c96009b820ae605ffd27d705707b",
@@ -1438,30 +2261,50 @@
                 "7d7fbb30e0ca19c76800b1ad388fa55d09037e66",
                 "7e6469bd51d404916395a47b011d907d2c905121",
                 "7fce3544047c41018b8c00b4453c0262f463dd74",
+                "83ca7b8d72d26fc493468ba6270e4a2531742ebb",
                 "8b57d23a7246566a82ab1463ac64e192a0ecd2b6",
+                "8f8ae9b8c60b9b31bec5d2c247d8ef81b3c6d369",
+                "92740985b5a8d8017965c8c2169fdae85973247f",
+                "950fba6c6de6d3b6dea9a31ed7251376ba20d947",
                 "9576691c37d84d3b66a9722e4fadacc764f04b21",
                 "963eac24852a989a1244586fea61b173e98677dd",
+                "9a61890b7e7ebe75d14ad829ef560b20db0413bf",
                 "9aa7097f2e3e80647d539b5575273257e1883633",
                 "9ac06cdd18015c83a25921e26912c96e3fbe22c2",
+                "9c334cdf3842c1c22fecefb9f9e25a1d118c071e",
                 "9f52c6d20d22cad84cb23348a014b0b52b64917f",
+                "a247d5279fba973a0c4c430e9ede8a03946fdb5e",
+                "a3815b659047cfc6b63d41d180aa1ca1b781ee68",
                 "a8bfb132c5f7b9555d13ea79eaf0eaa77825824d",
+                "ae01d698532bf29f49636751d9a414741eb761be",
                 "b1a587b650acd12239743dd1f9d88d6fe19ae442",
                 "bc20d999d68a261ae12c56bab7ba304bd0de5346",
+                "be01fbd4455555c2e636e36c52b4f4f52041f605",
                 "c766fffb626ecac3be237703d4c68178f308e5f3",
                 "c7e47c6c5df6ffa16d92704d5291b3387f974648",
+                "cbd08e5c567353709a0db3692caa984dbcd9aeb7",
                 "cf0d430bc6a507b3d54d4b5bfc91b308f0325178",
+                "d0c40adc987cfd25e5b0fe49a6873f1e73a124dd",
+                "d287c18a81630389772da5f5eaeac8ea85da1f9a",
                 "d684a576a6aa954ae107a03b2b4e1d61c3bebe93",
+                "d6fa0d686082ec9f2957bce7e2de30b222fee082",
                 "d7a812ba00162203f828480140fb9fa2f80927ea",
                 "d97d5ad9889378e70f9803f8bf1ba3e0781ab1b8",
-                "e0caea366989174c2835c52beae1717133d0a956"
+                "dd76895ee0c1a03341d132b242fa2dab93641eda",
+                "e0caea366989174c2835c52beae1717133d0a956",
+                "efcdca04aac66e37d579d179866189385e63cd9a",
+                "f75d40ee899024382b7ddf4b0ee6cc3b10fb8c95",
+                "fccdd5fb429002c6ba6a4f421a48f8465c287aec"
             ]
         },
         "https://dart.googlesource.com/shelf.git": {
             "refs": [
+                "00e50adfb776602c25942a99d89f8704cc20db9c",
                 "082d3ac2d13a98700d8148e8fad8f3e12a6fd0e1",
                 "1acbc673326e5b31280184744f2864a8f92c5b46",
                 "1c2104737973715426035c11ba840c7f23d8f186",
                 "2536c15a562cb183dabbc628824a215663830325",
+                "289309adc6c39aab0a63db676d550c517fc1cc2d",
                 "2926f76dc0f713b46ba5d9dbc391e29c6d1521a9",
                 "2af8529640d10a247ebfa4e17e629a2ff5273656",
                 "2b5b683e78f5cc84e479a43297fd7b5489d7db02",
@@ -1469,44 +2312,61 @@
                 "4c54af6b6baa9404826d234385c1bf69575dfd47",
                 "56919a10d8898ae9cceab7dea1fa2ff6272ae263",
                 "592656f9f5af6392509e9ff20a035fd30e5e5099",
+                "5a77d25861db91db4343b19dfe213b8992e0a837",
                 "71248e727317930f244c4b4535e9733bcfc66677",
                 "733588f90572801574f68d636338f61c12781cd1",
                 "74d58bc1499115f91f8120dbd08f77c83f7f343d",
                 "78ac724a7944700340a3cef28c84bccbe62e9367",
                 "823966f0cb4fa26d549d31ca07c5d7b19bb9f842",
+                "8f6aece45b5b535df57951f7c261b30081486f89",
                 "8f8f3703efd241f9cf6b18e36e0067ca74c47fd8",
                 "8fca9d96f0a30beb4fec394849e507b1900eaf25",
                 "900731b313dabf48927a82f2124e5a996c4a3d05",
                 "9a792b49f07bd9d310d83cd103035cc60a9956af",
                 "9f2dffecbe8f219146a077e401758602752d486a",
                 "b39e61196ce555dc1d3a0c3da695228fa6bdebb8",
+                "b505d89b95205f6a444f41bea33f99a7ca7046db",
                 "bd59ead508e55b1db354ab53d666715595b5bd79",
                 "c4b94d3879e627c0b1fe95d9e1ce5f93ebf122d3",
                 "dd830a0338b31bee92fe7ebc20b9bb963403b6b0",
                 "de91a5b8c1de05f622c0c6f1eab38d5f31e0113f",
                 "e3cfe796ad478cb4b61ad8e68ea29644c0bb1037",
                 "f30d65034a868530a9aa9ada7c3067d22fa01185",
-                "f5600534e3e49ebed02e1e14ec82553958d86f36"
+                "f5600534e3e49ebed02e1e14ec82553958d86f36",
+                "fa5afaa38bd51dedeeaa25b7bfd8822cabbcc57f"
             ]
         },
         "https://dart.googlesource.com/shelf_packages_handler.git": {
             "refs": [
-                "78302e67c035047e6348e692b0c1182131f0fe35"
+                "50cc47523fe589d5e9bfdb0d8202fe32a26cd5fc",
+                "78302e67c035047e6348e692b0c1182131f0fe35",
+                "91f10af97b49ab398ae862db0190b789a437580b",
+                "b565fafa00480b05a1096c7d1c0f526c40ae6bb7"
             ]
         },
         "https://dart.googlesource.com/shelf_proxy.git": {
             "refs": [
+                "019479852c43490069abecf1a13676846c9bd710",
                 "ccd311f64d8689e7a145d703ba267975d6df9e28"
             ]
         },
         "https://dart.googlesource.com/shelf_static.git": {
             "refs": [
-                "202ec1a53c9a830c17cf3b718d089cf7eba568ad"
+                "202ec1a53c9a830c17cf3b718d089cf7eba568ad",
+                "779a6e99b320ce9ed4ff6b88bd0cdc40ea5c62c4",
+                "a6168f162df88b0eef7e328629bf020122d5039e",
+                "fa30419055279a00c9e428439b1abe362d18f25d",
+                "fb4506e7485e4ff7a3b97dfae3f6e02215e64782",
+                "fb6b7d0ee4ad936a84e503ae6b3703cc99e61d52"
             ]
         },
         "https://dart.googlesource.com/shelf_web_socket.git": {
             "refs": [
-                "24fb8a04befa75a94ac63a27047b231d1a22aab4"
+                "0a85e41ab02d764cce74e04304c81ef005a673e6",
+                "24fb8a04befa75a94ac63a27047b231d1a22aab4",
+                "56338f7ce79c99d118ffaa12a6c27b5b0a507416",
+                "8050a55b16faa5052a3e5d7dcdc170c59b6644f2",
+                "abae6956e2f7d863a416c99aa031d7fa1a7160a7"
             ]
         },
         "https://dart.googlesource.com/source_map_stack_trace.git": {
@@ -1516,6 +2376,7 @@
                 "196d7bfa58ef307687907c323ab8e5fb1f382afa",
                 "1c3026f69d9771acf2f8c176a1ab750463309cce",
                 "220962658bf67304207aedc7eeedca6ef64a7c72",
+                "23bba37faf46e422c8c858422af8b75c9c2f6ba5",
                 "45ea3688b6bec1eb565c38c4e28f37b01f8a0fa9",
                 "72dbf21a33293b2b8434d0a9751e36f9463981ac",
                 "741b6ceb4b6cdb8ff620664337d7ecc63ca52cc1",
@@ -1524,7 +2385,9 @@
                 "96a8213dacf7cd42aefb1311491a4169826f98d2",
                 "adea3e51269f355514b59b66a4fcecabd1fa6e95",
                 "b83af01938225c1706bbc6c1f86bd4a394f91380",
-                "c75649651d01826236e3ab7093d277a70756905a"
+                "c75649651d01826236e3ab7093d277a70756905a",
+                "e96caa695d0405b1caa003caa1682166b6cd71ad",
+                "f4bbbda4b32fb704d7eeec1d43b1948c8ebeed26"
             ]
         },
         "https://dart.googlesource.com/source_maps.git": {
@@ -1532,9 +2395,12 @@
                 "0a4b030b381996c203f054f4f3f93cd256fec83a",
                 "17695e81d9ad129d20effd3d5c4f1cfa03f5add8",
                 "198d32bbde2f5736c04dfbab306a17096fd1648b",
+                "53eb92ccfe6e64924054f83038a534b959b12b3e",
                 "55e92a4b0a8560d5b2b3bb7255249afdb8186ea6",
                 "6499ee3adac8d469e2953e2e8ba4bdb4c2fbef90",
+                "87b4fd9027378bbd51b02e9d7df794eee8a82b7a",
                 "87dc58736b5bd334502005cdbd4d325aba9bc696",
+                "8af7cc1a1c3a193c1fba5993ce22a546a319c40e",
                 "97c4833100b1bd8ea7e4a2fa1808383007e2d1e8",
                 "a112e981a985a8af2047ee25a9cf56b0d5413b02",
                 "b031e2cdbef5675ab9a92025202d323a5e7cc526",
@@ -1543,7 +2409,8 @@
                 "dd5b5cd5704927d99b33065a24d7eb03c535034d",
                 "e5e9d343302acf7df2145316ae4e56026c550989",
                 "e93565b43a7b6b367789de8ffba969c4ebeeb317",
-                "eb3d40a6193adc63da958ed9451e3218bd6e95a0"
+                "eb3d40a6193adc63da958ed9451e3218bd6e95a0",
+                "f6015c304d2dff3a30ba9f16b7c33b077f7dd196"
             ]
         },
         "https://dart.googlesource.com/source_span.git": {
@@ -1555,12 +2422,19 @@
                 "37735aecc5d8c0fb75ed61691bae056510b357bb",
                 "3951ba50ec29b9870c3131c6ddcc88700d26f3ee",
                 "48d0f574ee0a92a241c865d47f461803a664b5ba",
+                "49ff31eabebed0da0ae6634124f8ba5c6fbf57f1",
                 "4dc78fb33d37153a3ac55aee201a9a7b62c40ce7",
                 "59a3903521dbf4c38c77df73669e73174a170327",
                 "72d5c55e455c3940c37fe768730f5922e7a1f309",
                 "89520f3009e332ce2b6675f71dca166521c36cc4",
                 "9398e2464e24d2f15cccfa1199381a6247403829",
+                "93ccb354955c6b8b3d0790151326879234b3dba8",
+                "94833d6cbf4552ebe5d2aa6714acecd93834e53a",
+                "9e498b0f3632e54fd5db6b394ccbc21ffa9a76c0",
+                "a2ad0b8aa09e56c87ff3e55268a9c645098a5346",
+                "b27ac98b63403edb04778a3c10a63965ec6984bd",
                 "b739fbf161e0b3058d6fda6f95953b359afdd0fb",
+                "cc7c4288a83f71ecef3414199947b52a8c112c65",
                 "d1d47e550b6f77ed9b4907339a8a5e430b9ca314",
                 "dc189b455d823e2919667f6c5dcb41ab7483bce0",
                 "e6a34591b7f7880c7ca0fcb95b858ccf7f8be304",
@@ -1574,17 +2448,21 @@
                 "2df072848a6090d3ed67f30c69e86ec4d6b96cd6",
                 "4e63b08cbe4974c834e43e30c52af632ad147cea",
                 "52d042ff9ab2d0e5bc26805d74a03077a67861e1",
+                "5da8fedcdc56f306933d202e2d204753eecefd36",
                 "7dcde164d5bfe707441f206379ef33e7509e2aac",
                 "8c03b73f90d951f5b33dd496593718107c79f97a",
                 "8d018dd606f1f8a957c51de16159d532ce664569",
                 "8d2e2f0d00a5b46f005c621a3b23465ce7348724",
                 "9084339389eb441d0c0518cddac211a097e78657",
+                "9a486d058a17e880afa9cc1c3c0dd8bad726bcbc",
                 "af2c5c572a8da6d2f7551b80d75121f2a38a4c79",
                 "b53ba14de4fe9823432ebfbb4ec04f23a620ec50",
                 "b573a1e9a61f5f3e2198becfa3f4f2e8decd1e90",
                 "b97dc3ad9a58a454dc5ffe5b3ec814dadc389e32",
                 "bfcbcd7a7320c74dfee154152419381c508a1fad",
+                "d505b383768889a1e3e90097684e929a9e6d6b8f",
                 "e24108561ec359a6f67c26e27e9f4ad7b8208180",
+                "e5cf68975e8e87171a3dc297577aa073454a91dc",
                 "eeb2588ce56a5b2f1e4bbd88c2b35c910c505b71"
             ]
         },
@@ -1594,28 +2472,43 @@
                 "115bcd9591d251dab7a5ad518655c2124a1cc525",
                 "155f12c51226d6372f6722f5e55c38ef39625006",
                 "17f09c2c6845bb31c7c385acecce5befb8527a13",
+                "45319bfd2a6da228d8c32b06e1da02ad199373c7",
                 "4ddd86d5d22aad9a8e8e9a06fd0a6a6271736135",
+                "4e2c2a34b50f689fd9c4fcdc3fbbd5366fd85de0",
                 "4fd3e2a2dc6611febf4cfb9197ebf9e60fc6a34d",
                 "5220580872625ddee41e9ca9a5f3364789b2f0f6",
+                "56811dbb2530d823b764fe167ec335879a4adb32",
                 "5fe4cfea7f0d8e67b7d5738d2e1c64a18b5ba450",
+                "6788afc61875079b71b3d1c3e65aeaa6a25cbc2f",
                 "6ceb191ace71c18ccf5648f6b2e8be52da39c56f",
+                "859015f86554bc3c57ee8985256a3188bfb7a67e",
                 "86f7e30912d3cac447a751dc0bf2bafd473492dd",
                 "9c1b1c506053e98602957b79f45930b31ffdba29",
+                "a958966148516dfa64e2b54c14492175da5cc8e1",
                 "ab09060b82c936c38c04eb49c1154b83f6648349",
                 "b660cfa444d46bcceb3a0eacbd6a2a7829da11de",
                 "bcf2a0b1b7d4abaeedcb8b18ff41e4994aea1b17",
                 "c08ee90b83380381a893d1e77a9a533d632f40e0",
+                "d3813ca0a77348e0faf0d6af0cc17913e36afa39",
                 "dce00134f6558086e8963e37d0b1ba0830862c01"
+            ]
+        },
+        "https://dart.googlesource.com/stagehand.git": {
+            "refs": [
+                "e64ac90cac508981011299c4ceb819149e71f1bd"
             ]
         },
         "https://dart.googlesource.com/stream_channel.git": {
             "refs": [
                 "0ce7ab69c3a2ab83cdeb9dc60e1bacbb83abc165",
+                "1196a6ac4b205b58b453515df34b9c2f9dd4124b",
                 "178104d0f1316b0120cf0031b8dbae0cbfec4c26",
                 "28a65331aa2d66a5e953205aa462bcdb1e240a5b",
                 "31a3aba8a78a78b266fbf7474f19cd4ba9ca562e",
                 "3b9926876dc06970b583c34d0cb359ef976c4350",
                 "3fa3e40c75c210d617b8b943b9b8f580e9866a89",
+                "5de8c93b03630797c71cfabbc02d228a96b49798",
+                "70433d577be02c48cb16d72d65654f3b4d82c6ed",
                 "71fe6dd315e7f451466da80f7af2661cd28aaaea",
                 "74646ea6d87cf3b3ef5b08656b2afd326e4e5beb",
                 "8e0d7ef1f4a3fb97fbd82e11cd539093f58511f3",
@@ -1624,13 +2517,17 @@
                 "a5129ca44322a7024074ca38fb98e343dcb638c7",
                 "b1d3384638064a4f25beacef3be770e2c4534408",
                 "b41ff7a25395ace8b23e454e3d1a3459a71306ca",
+                "c446774fd077c9bdbd6235a7aadc661ef60a9727",
+                "d7251e61253ec389ee6e045ee1042311bced8f1d",
                 "e02a5ddef804f0d546a405ab3917fb27788acaef",
                 "e54234f94da929153b012de2bba75c5246a52538",
+                "e7de9f45f05dde8ed6c13a1ced17c0931eff6c25",
                 "f4407168b275fcde9187baefd7dbce76d0992825"
             ]
         },
         "https://dart.googlesource.com/string_scanner.git": {
             "refs": [
+                "005fab6a6bc2a64ad96aa4b3d19a5ca9d7725efa",
                 "084b201c54b168aced178fff41fce71e3869ae42",
                 "0de03b5279a04aa05052ce306f90fca473c6fd1a",
                 "0e53bf9059e8e22a3b346aac7ec755a0f8314eb6",
@@ -1642,7 +2539,9 @@
                 "6bb314f2176598a5ecc4770a3bbd42626e18b576",
                 "77de235c061a09264cae920e52939787325c8cae",
                 "7b37c1b3d1ca6b581792e6ba385f651573af4a45",
+                "9166ca0ae61c1e49c9a41f6042e717269e69e4ad",
                 "a2bcdb575f6bb30b944b4f632ea95d8dc4f914bd",
+                "a918e7371af6b6e73bfd534ff9da6084741c1f99",
                 "c637deb8d998b72a5807afbd06aba8370db725c0",
                 "da9142cf9809e7e1364144b8193ec60d87f0a4b8",
                 "e1cab8f0538b50f6d7180598752cf5a7e07e74db",
@@ -1659,6 +2558,7 @@
                 "7622bdd07501f3f279212e355325b7c84a2b0a08",
                 "8233f74cd8a87707c13beceb59b56bca41b52966",
                 "91c0dd5ef9a008f0277aadcfd83036f82e572d09",
+                "a85d7ec764ea485cbbc49f3f3e7f1b43f87a1c74",
                 "b59c134f2e34d12acac110d4f17f83e5a7db4330",
                 "b849559fedc7c5d19a68950f255b6edde6eec6ef",
                 "c07f96f89a7eec7e3daac641fa6c587224fcfbaa",
@@ -1681,23 +2581,29 @@
                 "741efdedf9da62ee66a06c295d36fa28f8780e24",
                 "822cd5b3418615c6db715a796c2c9ba9acb63b0d",
                 "85a4aa6bf25cd6ecaa5c56a1b259b2d95264a439",
+                "8b0ec0a8165de583361b121ec560d4f8f2e71827",
                 "8cd931827bc3bfc1c62fd7ea44cbbc99b8a94f4d",
                 "9d8956f4a355cc8c7e4695438266852488e3bbd4",
                 "9ed8ed96fdd84cb7b72ee1be3e86010969fa95d4",
+                "b3da31e9684a99cfe5f192b89914492018b44da7",
                 "c86e8171ee7e9f6fc8e775e0be755a603dd0b72d",
                 "d275a8f7482b6a5e4f15d0da6feb66c24f52eb94",
                 "ec7cf7bb51ebb7d55760a1359f6697690dbc06ba",
-                "f6856e264f8f88309be36a7eed6defce2ab38b24"
+                "f6856e264f8f88309be36a7eed6defce2ab38b24",
+                "ff0503f09016aa92e326463e4ac70ff4acd05f99"
             ]
         },
         "https://dart.googlesource.com/test.git": {
             "refs": [
+                "030816c32b6fe78d5fb7653afbd9f63cca18bacf",
                 "099dcc4d052a30c6921489cfbefa1c8531d12975",
                 "0d5fe4dcb20b4b601b4350398d32e3c47321f841",
                 "14f99ecdcb74778654d936ce26c70798a3b6649f",
                 "173a36f2cd4fbf1b2309a87722664d802c74009b",
                 "20967732ea9dd30240a6429621ab2f82874bd9f0",
+                "22275c0606e14e33cd02b58c91b4fd051cb3912d",
                 "27dcae11f6630c0d980f521cf372e962d286e9d3",
+                "27de981fab4049fdf89b7a9c5df078483419c9cd",
                 "2be5ca067bdf09e999be2ad760ab8efab854e789",
                 "309596e4e8d0d26fe0fc61d825f10a7371c58257",
                 "3256c23cc753a184bb3bf27610a7c8410735e3ac",
@@ -1705,15 +2611,20 @@
                 "3429712b44b9c6222437312601044c44dc6f5e4e",
                 "3ba78f15538399073d0b5aba4ec19b1378af1625",
                 "43ff5bf9e25330aec1144bf14ef2a22fc95cda57",
+                "44e87cdeba4a72ceef79c75695fcbd0cc57f64a3",
                 "5aef9719ad9b598260c062b2a90a50d2f50a78f3",
                 "6700049d5de97906d033f4271f67f7599090bf4e",
                 "6a4e75a6283b1366ea21067f9ced0b6c87745d4a",
+                "6c6f4390a289db2cedd18a1eb159735b87e91e70",
+                "718fe6f93c4655208460f28e89d887c5ef4144c5",
                 "8083c8f24ffbca58cc0385add03c296b70636e7a",
                 "84eba115521b74e848f096572a2d3e4d3607e8fa",
+                "8529cf4241041fd90bc5dfd8455ad600d565dfe2",
                 "8643fbf375330cd1099cdc7434306532b4bcaaf1",
                 "8bbb8474e3ff85aa9450c2b00f9476b34ebdd679",
                 "8e8a83607d90a7a6813fa378b2d1962a2fc0d44b",
                 "8ea42987b0fee4a31ec97c101d0c66a461bf18f3",
+                "988e38ff3051f24607ad0aaf4e780835785f2ab5",
                 "9e349d0e9f6c477584ea320f7ba2f49f761d84ac",
                 "a833663e56b6182f8372180f5c95d1c01b531150",
                 "b25dac9936c2ea9605b54a3418e0c956937da48f",
@@ -1721,8 +2632,11 @@
                 "b99d556ec6096965eb177111299c0783678200f6",
                 "bcc5228370ba909e5774441398b8585ba9874423",
                 "bd92e633e7f05edc3301865bdc00d1ae181cb1f1",
+                "c6b3fe63eda87da1687580071cad1eefd575f851",
                 "cc0598b2c3bf3a7439f10f9542a8d01ff50b69e9",
                 "cec47c1c3f7a5d80f1e8d02ead05faaad88cca00",
+                "e37a93bbeae23b215972d1659ac865d71287ff6a",
+                "e673623f45d75ccec750d35271b0b4d1423e9fac",
                 "f364fc8291d668d85c702a5b9f9a4f2e5c1ade0e",
                 "f95c0f5c10fa9af35014117cb00ec17d2a117265",
                 "fb4ccaf6c68fcc1d208c5c53a52d8e0e718bdffe"
@@ -1740,6 +2654,8 @@
                 "59ce97fae49709fa1f479efa808c031a576e617e",
                 "5ed5d7f6bf1191592995dcb8eedbbc17df69d386",
                 "66f14ce9159f425da000ad105e0b890fe396c2b7",
+                "75af36716d85e552eec1944d3a399bb0e3bebcf3",
+                "768aaf79f7063e9f52f37225baeed0fd6e498bb1",
                 "90743bc16bc00526a1b9a64f813614be9b2479d9",
                 "92fa0c551267b38e4b27c9f74976ae4cd96d8b1e",
                 "a3db1efe3dc725dcae9ee61647d3bfc19b3231ac",
@@ -1764,8 +2680,10 @@
                 "7fe39afbb6c444f256c1ec0eef008edebcd44644",
                 "862eaf3b825f5e97b278d84a2afbe81b3e8a1683",
                 "946bc27abd9726c4dadb9afae7c56f55df5945ed",
+                "9e89438ab7319f91c00803eb5c2d91e066622a15",
                 "a7ca20b73f28d220e6478254082ea2b52f46dc97",
                 "b360784a9149b15888aed8d7cf167bb46fe733d5",
+                "c7416f1b3883ccbff4cae7ce0e5ffef863a3a6d5",
                 "d68de5bc53bf33a12334d06748af9db4844d66f0",
                 "f76d0b8fcf078d629cb57f859db79be93d6323d5"
             ]
@@ -1776,19 +2694,30 @@
                 "40d61b16647cd61b02d806fea46362ef07e7c502",
                 "45c57d62fb08471681cd0b0a1c3b131bf0122929",
                 "52b6753852661787208e003f9716b079026c7ac7",
+                "54e930a11c372683792e22bddad79197728c91ce",
                 "598af2f503955020af0eaa82558d574a03934078",
                 "6e648863b39aab8d0204e769d25805eea9db0ac4",
                 "6edf5358b53bfda487840bad1a03d089326fa08c",
+                "7cfb2dab941a78dc922f852a85063e9407c08106",
                 "816942eaeeac30cc59d8699f1e94ad779cc53c06",
                 "8d0de01bbe852fea1f8e33aba907abcba50a8a1e",
                 "9862703a3d14848376c8efde271c88022fba91eb",
                 "9e35c9e00b8b6299e9295c0f29617af39276717d",
                 "a85a930ad3736f93b96f6cc104d3576c1ae19e0e",
+                "b76ae201ab9c6f3b90643958965e7cc215a38e9b",
                 "c4c2d5c3f94a96f3fc79e9e28944fba391bc544c",
                 "cf58259b91c4d3cccc90abd4c0b44273e6421646",
+                "e5b4d4ae136bcf796feab787e33925463bd044eb",
                 "ef934b7a894d78601ba67d8f6207bd4505690456",
+                "f940644630bb8482b31dfd9e0e0ba459fedbd1d6",
                 "faade6299d1823f0d062eb5e98f3b440ddcea7c6",
                 "fcfce37666672edac849d2af6dffc0f8df236a94"
+            ]
+        },
+        "https://dart.googlesource.com/tflite_native.git": {
+            "refs": [
+                "06e533a9747306d1114c53427cc67eda080f51f9",
+                "3c777c40608a2a9f1427bfe0028ab48e7116b4c1"
             ]
         },
         "https://dart.googlesource.com/tools.git": {
@@ -1824,12 +2753,19 @@
                 "fd7cc89aaac774fb34502502803a3bcf62cb83cd"
             ]
         },
+        "https://dart.googlesource.com/tuple.git": {
+            "refs": [
+                "a9ef1cdd99a7f4475418bcaff29dab09a31ddead"
+            ]
+        },
         "https://dart.googlesource.com/typed_data.git": {
             "refs": [
+                "0c369b73a9b7ebf042c06512951bfe5b52b84a5f",
                 "1e838b8ec85699b5b99e793d004ae315e72fcbc0",
                 "29ce5a92b03326d0b8035916ac04f528874994bd",
                 "365468a74251c930a463daf5b8f13227e269111a",
                 "375efaa02a13dad0785cfbd9bdcb9f09aa8ef529",
+                "52440c839001f81bd255027ab37b579af7edc7b8",
                 "6369490ede1c87a4a5758304a606a6e4eee364b9",
                 "693f48e3d1d528f6f26d7069a2ad29b460650455",
                 "6abfafdcf661cd8a814619d7e2a3e99edb3a3862",
@@ -1838,22 +2774,29 @@
                 "85299290551297a28202b6e7a177bb787f790ffd",
                 "9c209b9c99ca7528a45c23d5d09579788b3ea81b",
                 "a20be901e11eddcbd6e5735fb01b64d28c94c49d",
+                "b6cbc7391399f184a12a05ef49c7f85a686c124e",
                 "bb10b64f9a56b8fb49307d4465474bf1c1309f6d",
                 "d14f9654f7a5d6baa7dcc27691bd0fa56769fb67",
                 "d85363d2efb333afce07ec409a529ec32986e1a2",
-                "f858046fb420cf644e7d8cb86b7893f2830d8a6c"
+                "f858046fb420cf644e7d8cb86b7893f2830d8a6c",
+                "f94fc57b8e8c0e4fe4ff6cfd8290b94af52d3719"
             ]
         },
         "https://dart.googlesource.com/usage.git": {
             "refs": [
                 "0698711985b332432ce9a901bbbd3b1ed227b090",
                 "09bb8472fdafff2c48a19aabbcf57b3af0f43934",
+                "16fbfd90c58f16e016a295a880bc722d2547d2c9",
                 "1d3c31e780af665fb796a27898a441fcb7d263db",
                 "2773c7d334db9a902582feb8c5f38899c83d7b54",
                 "399770f45ed2d384d79395c0341a04fb25609a4d",
+                "5b7317ba89166f3cf1af98cb280a4cc8e78f25f9",
+                "5d29895633c256beb122e20f22ef876c48bd9fde",
                 "67ecd7d1328347ec15cbf8d8a46918df75a66af8",
+                "6c64d9e7b6b3758d06d030efcb5afe20bfc04dde",
                 "6ee09084596f9829371bb836f9d1ca05820f29ea",
                 "7b12d510b5abde8a216437b8430ccfd02273625c",
+                "e0780cd8b2f8af69a28dc52678ffe8492da27d06",
                 "e99690ae6d5fa9ec24ac5218bcd3621e8e3ae8a9",
                 "f0cb8f7cce8b675255c81488dbab8cf9f2f56404",
                 "fee1d9d9c295362f6edebfeebb9f8187711c55ab"
@@ -1863,6 +2806,7 @@
             "refs": [
                 "00aa79b0ff5562c9dafb0525891e2e69c51be06d",
                 "0484625589d8512b36a7ad898a6cc6351d24c556",
+                "14706140b3670ca1dfeca73480bdd3091b728ce9",
                 "1aed03e2a8005f45083fdb38cbd4b684cd23082f",
                 "21858a41da1482922e03ee65cdf2169d01d59a67",
                 "32591071a83f632478e702f67e29de6e54428ce9",
@@ -1870,14 +2814,22 @@
                 "3b49c7ea087cc158bdcba19fe8919283fdc1cd86",
                 "3b850778ad0b62db3aa2cfe48832870c2461db30",
                 "3f17faa2d09dca3e23bc07a01f2045ec0cd2837d",
+                "45391613f0e3ce3eb330651f0d68faeef1720435",
                 "5968409e1d73e21e75fc22a6481d5efaef7f3558",
+                "64e254eba16f56d41f10d72c0b1cb24e130e1f8b",
+                "66be7a229c88aeeef684d675c4144edbf9f7ea73",
                 "66cd694ffb7ee6e09ff0cde6c9f788aa47ee1a23",
+                "7168052b4b7cc0b69a7516d3c02d7920f3eb9d35",
                 "7457413060ed7403b90b01533a61bd959932122e",
                 "7f3b3a3ea49ba7e21fff240ce8ee616d62d32956",
+                "7f8a378b57bcd723bb2cbde9f8be73a80a71c57c",
+                "908d74c6ed0889fa9bd7939c72bcc287e4f581fd",
                 "bc44e6f6b85972e516c44b9ae6c042b4cbd7c72b",
                 "c00fc2a6cd869cdebbc52e00af3d912d25745729",
                 "e00c0ea769e32821d91c0880da8eb736839a6e6d",
-                "f76997ab0c857dc5537ac0975a9ada92b54ef949"
+                "f3b63aa87d3ebf9ab493809f736992141cb5209b",
+                "f76997ab0c857dc5537ac0975a9ada92b54ef949",
+                "fc3c9aae5d31d707b3013b42634dde8d8a1161b4"
             ]
         },
         "https://dart.googlesource.com/web-components.git": {
@@ -1913,19 +2865,26 @@
         "https://dart.googlesource.com/web_socket_channel.git": {
             "refs": [
                 "1b0561cfec8ff7e9465896eb340ea3c382b59393",
+                "24382b6c90d94862bd2ffdc04882d3a062558839",
                 "28d7b82986cf931e6d977d973a7849cfc7c0bab9",
                 "3db86bc0a09e1038a0fa418262c8a92211c5de69",
                 "40aa29f1d2167467f5934d755891a8beb62a1239",
                 "40eb2360e10595c2eab33cf61439c45708eb8d29",
+                "490061ef0e22d3c8460ad2802f9948219365ad6b",
                 "5241175e7c66271850d6e75fb9ec90068f9dd3c4",
+                "58403a118312e60123a562cf8f0863c0c44a2f6f",
                 "6448ce532445a8a458fa191d9346df071ae0acad",
+                "680358915e331fda823908234f80beba1ed4ec83",
                 "7a2039fd7c4c656ab27850926f89103b5f188dab",
                 "7ae4d0f31f700747bfe9fbfc0b7ec860d46f7755",
                 "8e95ea75302180af075295f7dd7ffe922e26f789",
+                "9196951a2560b3f7742d0b0b75f9b2095d1ddc0e",
                 "99dbdc5769e19b9eeaf69449a59079153c6a8b1f",
                 "a937243563e8ee75d11fb23610297d4f6e5cb2b9",
                 "af945f1ad3ac4193ed70b4ebfbdcba3b9f0198bc",
+                "ba2bae63841b0d3fb53112776ce98825c4c13052",
                 "bf69990738f173c07e67cf6945551194bc8c2d92",
+                "d3e100de8feb0283a04732366bb591ebd2282d7d",
                 "e2fe7f665997ab8e28aa76a8b26483f9903221a8",
                 "eae225866551ea7b51a380064521186a232bc0a4",
                 "eba15419e51836a67fee18d1b7fd1b875d890bc3"
@@ -1933,7 +2892,8 @@
         },
         "https://dart.googlesource.com/webcore.git": {
             "refs": [
-                "bcb10901266c884e7b3740abc597ab95373ab55c"
+                "bcb10901266c884e7b3740abc597ab95373ab55c",
+                "fb11e887f77919450e497344da570d780e078bc8"
             ]
         },
         "https://dart.googlesource.com/webdev.git": {
@@ -1956,6 +2916,7 @@
                 "832b096c0c24798d3df46faa7b7661fe930573c2",
                 "9487a4595f84891b1a01eb6fe998a7b1277dd2d4",
                 "9c4428472b04f50748ea4871829897cff43455a3",
+                "b0aae7b6944d484722e6af164abedd864a2a0afa",
                 "b2405cba63064e655f1276a319ada842a8fb53bf",
                 "bf7b1e59d75381189bc593f4658a9bc1ff4d142e",
                 "c2c8b17c9a1adc19ee3efd847ed2dd6cd7025aec",
@@ -1980,13 +2941,20 @@
                 "30fd9e0cd49b2e04f74769f9b24a0300e400403e",
                 "4cf24ca3bbcb2cd8cbea32fdd355ee5d0a597247",
                 "509fd72c0910746bf25db9c7d890b4c47c286a8c",
+                "513702674a95e4d6afb51db364473fb1de94dd4a",
                 "56dfaf4fb021ac1c0f1a469e7c8e71ea4f7add2f",
+                "62e9f6b3a933b1f76dd3007d1a5ce0be8e429b2d",
+                "70bede610892f5f94f0ebd340fb4cfc69bc34585",
                 "7873b3fb9f16ec83bc7778fed58615fa91f1f042",
                 "7930148a3d03d7985ce2b53bc5eb2be9c878dab8",
                 "ad0779d1baa25c6b10a192d080efc45de02b6a32",
                 "ae001879aa377afee2e70cf11b8716d6cc3e2658",
+                "b0067c40f8ad8fe4f6ef93deed8246e52490187c",
                 "b2fce6cb8f07f091967b849d5434ed495cbb305f",
+                "b4c4411631bda556ce9a45af1ab0eecaf9f3ac53",
+                "cca02c9e4f6826d62644901ed65c6d72b90a0713",
                 "e5984433a2803d5c67ed0abac5891a55040381ee",
+                "e5de429147a6b0fcb7e8ddb3c8e4674dc5dd0ecc",
                 "e773005ab84e1b4d24132b0a687be7f9a3bfda15",
                 "f6992752da8883a4bd9b036063371dca552848cc",
                 "fda5b15692ccfa0feb7793a27fe3829b3d0f77fa"
@@ -2009,6 +2977,12 @@
                 "df1452bfe1653286277a1a8f34dddf3e4fbedd9e",
                 "fbc5cb3ced4b9862b8acfd646389d4fbbd4074d1",
                 "fbdc70acc164af187772e013a2e1364cd05b88dc"
+            ]
+        },
+        "https://fuchsia.googlesource.com/buildtools": {
+            "refs": [
+                "057ef89874e3c622248cf99259434fdc683c4e30",
+                "446d5b1019dcbe7835236dc85261e91cf29a9239"
             ]
         },
         "https://fuchsia.googlesource.com/protobuf-gn": {
@@ -2645,6 +3619,41 @@
                 "e02f7c887d666afbdd11763f3a6ba22e68f53f15"
             ]
         },
+        "https://github.com/dart-lang/json_rpc_2.git": {
+            "refs": [
+                "7e00f893440a72de0637970325e4ea44bd1e8c8e",
+                "8f189db8f0c299187a0e8fa959dba7e9b0254be5",
+                "995611cf006c927d51cc53cb28f1aa4356d5414f",
+                "b8dfe403fd8528fd14399dee3a6527b55802dd4d",
+                "d589e635d8ccb7cda6a804bd571f88abbabab146",
+                "eec10819a40e7bf2e401f2b97368776a90cc5550"
+            ]
+        },
+        "https://github.com/dart-lang/protobuf.git": {
+            "refs": [
+                "8f06b65f53b5cb13b2e6321883ccf1a95b15b25f"
+            ]
+        },
+        "https://github.com/dart-lang/stagehand.git": {
+            "refs": [
+                "d8e46792abe5b383729a57777b06234c939b11ba",
+                "e58e5dccd38e81aa16ec11a26367ead871ca5624",
+                "e64ac90cac508981011299c4ceb819149e71f1bd",
+                "e6b2febaf54ced058e7fbb0156215f9839398754"
+            ]
+        },
+        "https://github.com/dart-lang/tflite_native.git": {
+            "refs": [
+                "06e533a9747306d1114c53427cc67eda080f51f9",
+                "3c777c40608a2a9f1427bfe0028ab48e7116b4c1",
+                "bae3e9d5a873d70044c0c75450322155a536d12b"
+            ]
+        },
+        "https://github.com/dart-lang/webcore.git": {
+            "refs": [
+                "3c45690813c112373757bbef53de1602a62af609"
+            ]
+        },
         "https://github.com/diffplug/durian-swt.git": {
             "refs": [
                 "e956245cc1f4d445cb1f14ba8ea2536da6351d95"
@@ -2715,6 +3724,9 @@
                 "013958fbd45351e5975068756b7b9114465a7f98",
                 "026f0adf03725fbab24d601ac74c811808f258e5",
                 "23444af89d716818f099974df3e4fffac87fd886",
+                "2b47d9ed486479153ca2fd038000950674ed1beb",
+                "3a2f570813200e6dee141f3e7a9edcae5f31c2e8",
+                "64cffbed6366329ad05e44d48fa2298367643bb6",
                 "8c525828ba33029ed664bf8ea2829b6e5370535f",
                 "95d292626da26505b02417735f77e8922783b477",
                 "bf15e7348d53dc83531d503be94e0c035b604984",
@@ -3252,7 +4264,10 @@
         },
         "https://gn.googlesource.com/gn.git": {
             "refs": [
-                "07d3c6f4dc290fae5ca6152ebcb37d6815c411ab"
+                "07d3c6f4dc290fae5ca6152ebcb37d6815c411ab",
+                "1e3fd10c5df6b704fc764ee388149e4f32862823",
+                "239533d2d91a04b3317ca9101cf7189f4e651e4d",
+                "bdb0fd02324b120cacde634a9235405061c8ea06"
             ]
         },
         "https://https.git.savannah.gnu.org/git/config.git": {
@@ -8913,6 +9928,11 @@
             "kind": "tar.xz",
             "url": "https://static.mrcyjanek.net/bootstrap/clang21-aarch64-apple-darwin.tar.xz",
             "sha256": "735e9433e8961ab960b9a7c68a1f4ded5d0a6eecf8de58cd7bad80550ae184f1"
+        },
+        {
+            "kind": "tar.xz",
+            "url": "https://www.python.org/ftp/python/2.7.18/Python-2.7.18.tar.xz",
+            "sha256": "b62c0e7937551d0cc02b8fd5cb0f544f9405bafc9a54d3808ed4594812edef43"
         },
         {
             "kind": "tar.xz",

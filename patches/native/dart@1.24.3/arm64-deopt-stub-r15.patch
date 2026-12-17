@@ -1,0 +1,36 @@
+From 15dabc6f667c1f4be53d07a901e9b88387915fc5 Mon Sep 17 00:00:00 2001
+From: Robert Malikowski <malikowskirobert@gmail.com>
+Date: Mon, 14 Dec 2026 14:46:53 +0100
+Subject: [PATCH] arm64: don't store R15 through an R15 writeback address
+
+The deoptimization stub pushes every CPU register with
+'str xN, [x15, #-8]!'. For x15 itself that stores the base register of a
+writeback addressing mode, which ARMv8 leaves CONSTRAINED UNPREDICTABLE;
+Apple cores raise SIGILL. Copy R15 to IP0 first, as later Dart releases do.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ runtime/vm/stub_code_arm64.cc | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/runtime/vm/stub_code_arm64.cc b/runtime/vm/stub_code_arm64.cc
+index 71ebe70d2f6..e9885b561b2 100644
+--- a/runtime/vm/stub_code_arm64.cc
++++ b/runtime/vm/stub_code_arm64.cc
+@@ -488,6 +488,13 @@ static void GenerateDeoptimizationSequence(Assembler* assembler,
+       COMPILE_ASSERT(R25 > CODE_REG);
+       __ ldr(R25, Address(FP, 2 * kWordSize));
+       __ str(R25, Address(SP, -1 * kWordSize, Address::PreIndex));
++    } else if (r == R15) {
++      // Bootstrap patch: "str x15, [x15, #-8]!" stores the base register of a
++      // writeback address, which ARMv8 leaves CONSTRAINED UNPREDICTABLE and
++      // Apple cores reject with SIGILL. IP0 (R16) is already saved.
++      COMPILE_ASSERT(IP0 == R16);
++      __ mov(IP0, R15);
++      __ str(IP0, Address(SP, -1 * kWordSize, Address::PreIndex));
+     } else {
+       __ str(r, Address(SP, -1 * kWordSize, Address::PreIndex));
+     }
+-- 
+2.54.0 (Apple Git-157)
+
