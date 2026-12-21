@@ -25,7 +25,7 @@ build:
         - '*:*:config_opts=$config_opts -DTAPI_REPOSITORY_STRING=1300.6.5'
         - '*:*:config_opts=$config_opts -DTAPI_FULL_VERSION=1300.6.5'
         - darwin_arm64:*:config_opts=$config_opts -DLLVM_HOST_TRIPLE=aarch64-apple-darwin
-        - darwin_arm64:*:config_opts=$config_opts -DCMAKE_OSX_SYSROOT=$NATIVEPREFIX/_/SDK/MacOSX26.1.sdk
+        - darwin_arm64:*:config_opts=$config_opts -DCMAKE_OSX_SYSROOT=$NATIVEPREFIX/_/SDK/MacOSX27.3.sdk
         - darwin_arm64:*:config_opts=$config_opts -DCMAKE_OSX_DEPLOYMENT_TARGET=$OSX_MIN_VERSION
         - darwin_arm64:*:config_opts=$config_opts -DCMAKE_INSTALL_NAME_DIR=$NATIVEPREFIX/lib
         - darwin_arm64:*:config_opts=$config_opts -DCMAKE_CXX_FLAGS=-stdlib=libc++

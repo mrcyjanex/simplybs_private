@@ -104,7 +104,7 @@ Copy the previous package’s `build` block.
 - Keep the `runtime/BUILD.gn` sed while that file still lists
   `-Wno-dangling-reference`.
 - Keep the `build/mac/find_sdk.py` stand-in on Darwin. It prints the
-  simplybs `MacOSX26.1.sdk` path and `26.1`.
+  simplybs `MacOSX27.3.sdk` path and `27.3`.
 - The bootstrap `dart` on `PATH` is the dependency. The symlink into
   `tools/sdks/dart-sdk/bin/dart` replaces the cipd SDK.
 - On Darwin, `dart compile exe` re-signs Mach-O output when

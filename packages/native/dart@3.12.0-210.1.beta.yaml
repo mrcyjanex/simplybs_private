@@ -234,7 +234,7 @@ build:
         - '*:*:echo 3.12.0-210.1.beta > sdk/version'
         - '*:*:mkdir -p third_party/devtools/web'
         - '*:*:echo ''no devtools :('' > third_party/devtools/web/index.html'
-        - darwin_*:*:printf 'print("%s")\nprint("26.1")\n' "$NATIVEPREFIX/_/SDK/MacOSX26.1.sdk" > build/mac/find_sdk.py
+        - darwin_*:*:printf 'print("%s")\nprint("27.3")\n' "$NATIVEPREFIX/_/SDK/MacOSX27.3.sdk" > build/mac/find_sdk.py
         - '*:*:sed -i.bak ''s/"asan",//; s/"msan",//; s/"tsan",//'' sdk/BUILD.gn'
         - '*:*:python3 ./tools/build.py --mode=product create_sdk'
         - '*:*:mkdir -p $STAGING_DIR$NATIVEPREFIX'

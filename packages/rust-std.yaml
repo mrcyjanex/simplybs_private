@@ -62,9 +62,9 @@ build:
         - linux_amd64:*:BUILD_TRIPLET=x86_64-unknown-linux-gnu
         - linux_arm64:*:BUILD_TRIPLET=aarch64-unknown-linux-gnu
         - darwin_arm64:*:BUILD_TRIPLET=aarch64-apple-darwin
-        - darwin_arm64:*:SDK_PATH=$NATIVEPREFIX/_/SDK/MacOSX26.1.sdk
-        - darwin_arm64:*:SDKROOT=$NATIVEPREFIX/_/SDK/MacOSX26.1.sdk
-        - darwin_arm64:*:SDK_VERSION=26.1
+        - darwin_arm64:*:SDK_PATH=$NATIVEPREFIX/_/SDK/MacOSX27.3.sdk
+        - darwin_arm64:*:SDKROOT=$NATIVEPREFIX/_/SDK/MacOSX27.3.sdk
+        - darwin_arm64:*:SDK_VERSION=27.3
         - darwin_arm64:*:MACOSX_DEPLOYMENT_TARGET=13.0
         - darwin_arm64:*:CARGO_BUILD_WARNINGS=allow
         - '*:aarch64-linux-gnu:CFLAGS_aarch64_unknown_linux_gnu=$RUST_CFLAGS'
@@ -123,9 +123,9 @@ build:
                 - linux_*:*:LDFLAGS=-L$NATIVEPREFIX/_/sysroot/lib
                 - linux_amd64:aarch64-linux-gnu:HOST=x86_64-linux-gnu
                 - linux_arm64:x86_64-linux-gnu:HOST=aarch64-linux-gnu
-                - darwin_arm64:*:SDK_PATH=$NATIVEPREFIX/_/SDK/MacOSX26.1.sdk
-                - darwin_arm64:*:SDKROOT=$NATIVEPREFIX/_/SDK/MacOSX26.1.sdk
-                - darwin_arm64:*:SDK_VERSION=26.1
+                - darwin_arm64:*:SDK_PATH=$NATIVEPREFIX/_/SDK/MacOSX27.3.sdk
+                - darwin_arm64:*:SDKROOT=$NATIVEPREFIX/_/SDK/MacOSX27.3.sdk
+                - darwin_arm64:*:SDK_VERSION=27.3
                 - darwin_arm64:*:MACOSX_DEPLOYMENT_TARGET=13.0
                 - darwin_arm64:*:CARGO_BUILD_WARNINGS=allow
                 - '*:*:ARFLAGS='
@@ -199,9 +199,9 @@ build:
                 - linux_arm64:*:CXXFLAGS_aarch64_unknown_linux_gnu=-fPIC -I$NATIVEPREFIX/include
                 - linux_amd64:*:CFLAGS_x86_64_unknown_linux_gnu=-fPIC -I$NATIVEPREFIX/include
                 - linux_amd64:*:CXXFLAGS_x86_64_unknown_linux_gnu=-fPIC -I$NATIVEPREFIX/include
-                - darwin_arm64:*:SDK_PATH=$NATIVEPREFIX/_/SDK/MacOSX26.1.sdk
-                - darwin_arm64:*:SDKROOT=$NATIVEPREFIX/_/SDK/MacOSX26.1.sdk
-                - darwin_arm64:*:SDK_VERSION=26.1
+                - darwin_arm64:*:SDK_PATH=$NATIVEPREFIX/_/SDK/MacOSX27.3.sdk
+                - darwin_arm64:*:SDKROOT=$NATIVEPREFIX/_/SDK/MacOSX27.3.sdk
+                - darwin_arm64:*:SDK_VERSION=27.3
                 - darwin_arm64:*:MACOSX_DEPLOYMENT_TARGET=13.0
                 - darwin_arm64:*:CARGO_BUILD_WARNINGS=allow
                 - '*:*:ARFLAGS='
@@ -235,9 +235,9 @@ build:
                 - '*:*:CC=$NATIVEPREFIX/bin/clang'
                 - '*:*:CXX=$NATIVEPREFIX/bin/clang++'
                 - '*:*:MACOSX_DEPLOYMENT_TARGET=$OSX_MIN_VERSION'
-                - darwin_arm64:*:SDK_PATH=$NATIVEPREFIX/_/SDK/MacOSX26.1.sdk
-                - darwin_arm64:*:SDKROOT=$NATIVEPREFIX/_/SDK/MacOSX26.1.sdk
-                - darwin_arm64:*:SDK_VERSION=26.1
+                - darwin_arm64:*:SDK_PATH=$NATIVEPREFIX/_/SDK/MacOSX27.3.sdk
+                - darwin_arm64:*:SDKROOT=$NATIVEPREFIX/_/SDK/MacOSX27.3.sdk
+                - darwin_arm64:*:SDK_VERSION=27.3
                 - darwin_arm64:*:CARGO_BUILD_WARNINGS=allow
                 - '*:*:CFLAGS=-fPIC -I$NATIVEPREFIX/include'
                 - '*:*:CXXFLAGS=-fPIC -I$NATIVEPREFIX/include'
@@ -312,9 +312,9 @@ build:
                 - '*:*:CXXFLAGS=-fPIC -I$NATIVEPREFIX/include'
                 - linux_amd64:aarch64-linux-gnu:HOST=x86_64-linux-gnu
                 - linux_arm64:x86_64-linux-gnu:HOST=aarch64-linux-gnu
-                - darwin_arm64:*:SDK_PATH=$NATIVEPREFIX/_/SDK/MacOSX26.1.sdk
-                - darwin_arm64:*:SDKROOT=$NATIVEPREFIX/_/SDK/MacOSX26.1.sdk
-                - darwin_arm64:*:SDK_VERSION=26.1
+                - darwin_arm64:*:SDK_PATH=$NATIVEPREFIX/_/SDK/MacOSX27.3.sdk
+                - darwin_arm64:*:SDKROOT=$NATIVEPREFIX/_/SDK/MacOSX27.3.sdk
+                - darwin_arm64:*:SDK_VERSION=27.3
                 - darwin_arm64:*:CARGO_BUILD_WARNINGS=allow
                 - darwin_arm64:*:CXXFLAGS=-fPIC -stdlib=libc++
                 - darwin_*:x86_64-linux-gnu:CFLAGS_x86_64_unknown_linux_gnu=--sysroot=$PREFIX/sysroot -I$PREFIX/include -I$PREFIX/usr/include
@@ -427,7 +427,7 @@ build:
         - linux_arm64:aarch64-linux-gnu:printf '#!/bin/sh\nexec "$NATIVEPREFIX/bin/aarch64-linux-gnu-gcc" --sysroot="$PREFIX/sysroot" "$@"\n' > $STAGING_DIR$NATIVEPREFIX/bin/cargo-linker-clang
         - linux_arm64:aarch64-linux-gnu:chmod +x $STAGING_DIR$NATIVEPREFIX/bin/cargo-linker-clang
         - linux_arm64:aarch64-linux-gnu:cp -a $NATIVEPREFIX/lib/rustlib/$RUST_TRIPLET $STAGING_DIR$NATIVEPREFIX/lib/rustlib/
-        - darwin_arm64:aarch64-apple-darwin:printf '#!/bin/sh\nexec "$NATIVEPREFIX/bin/aarch64-apple-darwin-clang" -mmacosx-version-min=13.0 -isysroot "$NATIVEPREFIX/SDK/MacOSX26.1.sdk" -L"$PREFIX/lib" -lc++ -lc++abi "$@"\n' > $STAGING_DIR$NATIVEPREFIX/bin/cargo-linker-clang
+        - darwin_arm64:aarch64-apple-darwin:printf '#!/bin/sh\nexec "$NATIVEPREFIX/bin/aarch64-apple-darwin-clang" -mmacosx-version-min=13.0 -isysroot "$NATIVEPREFIX/SDK/MacOSX27.3.sdk" -L"$PREFIX/lib" -lc++ -lc++abi "$@"\n' > $STAGING_DIR$NATIVEPREFIX/bin/cargo-linker-clang
         - darwin_arm64:aarch64-apple-darwin:chmod +x $STAGING_DIR$NATIVEPREFIX/bin/cargo-linker-clang
         - darwin_arm64:aarch64-apple-darwin:cp -a $NATIVEPREFIX/lib/rustlib/$RUST_TRIPLET $STAGING_DIR$NATIVEPREFIX/lib/rustlib/
         - '*:*:@$RUST_STD_PROFILE $NATIVEPREFIX/bin/rm -rf $STAGING_DIR$NATIVEPREFIX/lib/rustlib/$RUST_TRIPLET'

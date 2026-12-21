@@ -106,7 +106,7 @@ if [ -n "$toolchain_tool" ]; then
 fi
 
 if [ "$xcodebuild" -eq 1 ]; then
-	ver=${SDK_VERSION:-26.1}
+	ver=${SDK_VERSION:-27.3}
 	printf 'Xcode %s\nBuild version 17B55\n' "$ver"
 	exit 0
 fi

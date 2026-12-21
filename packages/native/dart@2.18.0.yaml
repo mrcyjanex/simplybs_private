@@ -374,7 +374,7 @@ build:
         - '*:*:mkdir -p third_party/devtools/web'
         - '*:*:echo ''no devtools :('' > third_party/devtools/web/index.html'
         - '*:*:sed -i.bak ''s/-std=c++14/-std=c++17/g'' ./third_party/boringssl/BUILD.gn'
-        - darwin_*:*:printf 'print("%s")\nprint("26.1")\n' "$NATIVEPREFIX/_/SDK/MacOSX26.1.sdk" > build/mac/find_sdk.py
+        - darwin_*:*:printf 'print("%s")\nprint("27.3")\n' "$NATIVEPREFIX/_/SDK/MacOSX27.3.sdk" > build/mac/find_sdk.py
         - |-
           darwin_*:*:python3 -c "
           from pathlib import Path

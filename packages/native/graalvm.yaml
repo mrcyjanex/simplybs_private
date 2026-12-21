@@ -83,9 +83,9 @@ build:
         - darwin_arm64:*:PATH=$NATIVEPREFIX/bin:$NATIVEPREFIX/_/bin:./mx
         - darwin_arm64:*:CC=$NATIVEPREFIX/bin/gcc
         - darwin_arm64:*:CXX=$NATIVEPREFIX/bin/g++
-        - darwin_arm64:*:SDK_PATH=$NATIVEPREFIX/_/SDK/MacOSX26.1.sdk
-        - darwin_arm64:*:SDKROOT=$NATIVEPREFIX/_/SDK/MacOSX26.1.sdk
-        - darwin_arm64:*:SDK_VERSION=26.1
+        - darwin_arm64:*:SDK_PATH=$NATIVEPREFIX/_/SDK/MacOSX27.3.sdk
+        - darwin_arm64:*:SDKROOT=$NATIVEPREFIX/_/SDK/MacOSX27.3.sdk
+        - darwin_arm64:*:SDK_VERSION=27.3
         - darwin_arm64:*:MACOSX_DEPLOYMENT_TARGET=13.0
     steps:
         - linux_amd64:*:mkdir -p .graal-tools
@@ -143,8 +143,8 @@ build:
         - darwin_arm64:*:chmod +x .graal-tools/xcrun
         - darwin_arm64:*:printf '#!/bin/sh\ncase "$1" in\n  -productVersion) echo %s ;;\n  *) echo %s ;;\nesac\n' "$SDK_VERSION" "$SDK_VERSION" > .graal-tools/sw_vers
         - darwin_arm64:*:chmod +x .graal-tools/sw_vers
-        - darwin_arm64:*:sed -e "s#@CLANG21@#$NATIVEPREFIX/_/bin/clang-21#g" -e "s#@DRV@##g" -e "s#@SYSROOT@#$NATIVEPREFIX/_/SDK/MacOSX26.1.sdk#g" -e "s#@DUMPMACHINE@#arm64-apple-darwin#g" $PATCH_DIR/graalvm/cc > .graal-tools/gcc
-        - darwin_arm64:*:sed -e "s#@CLANG21@#$NATIVEPREFIX/_/bin/clang-21#g" -e "s#@DRV@#--driver-mode=g++#g" -e "s#@SYSROOT@#$NATIVEPREFIX/_/SDK/MacOSX26.1.sdk#g" -e "s#@DUMPMACHINE@#arm64-apple-darwin#g" $PATCH_DIR/graalvm/cc > .graal-tools/g++
+        - darwin_arm64:*:sed -e "s#@CLANG21@#$NATIVEPREFIX/_/bin/clang-21#g" -e "s#@DRV@##g" -e "s#@SYSROOT@#$NATIVEPREFIX/_/SDK/MacOSX27.3.sdk#g" -e "s#@DUMPMACHINE@#arm64-apple-darwin#g" $PATCH_DIR/graalvm/cc > .graal-tools/gcc
+        - darwin_arm64:*:sed -e "s#@CLANG21@#$NATIVEPREFIX/_/bin/clang-21#g" -e "s#@DRV@#--driver-mode=g++#g" -e "s#@SYSROOT@#$NATIVEPREFIX/_/SDK/MacOSX27.3.sdk#g" -e "s#@DUMPMACHINE@#arm64-apple-darwin#g" $PATCH_DIR/graalvm/cc > .graal-tools/g++
         - darwin_arm64:*:chmod +x .graal-tools/gcc .graal-tools/g++
         - darwin_arm64:*:cp .graal-tools/gcc $NATIVEPREFIX/bin/gcc
         - darwin_arm64:*:cp .graal-tools/g++ $NATIVEPREFIX/bin/g++

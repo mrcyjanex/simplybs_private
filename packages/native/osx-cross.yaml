@@ -52,7 +52,7 @@ build:
         - '*:*-apple-*:PORTABLE=1'
         - '*:*-apple-*:TARGET_DIR=$NATIVEPREFIX/'
         - '*:*-apple-*:UNATTENDED=1'
-        - '*:*-apple-*:SDK_VERSION=26.1'
+        - '*:*-apple-*:SDK_VERSION=27.3'
         - '*:*-apple-*:COMPRESSLEVEL=6'
         - darwin_arm64:*-apple-*:LDFLAGS=-fuse-ld=$NATIVEPREFIX/_/bin/ld
         - '{linux_*,windows_*}:*-apple-*:LDFLAGS=$LDFLAGS -fuse-ld=lld -L$NATIVEPREFIX/_/sysroot/lib'

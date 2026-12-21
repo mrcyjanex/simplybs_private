@@ -3571,6 +3571,12 @@
         },
         {
             "kind": "blob",
+            "url": "https://download.developer.apple.com/Developer_Tools/Xcode_27.3/Xcode_27.3.xip",
+            "sha256": "7307a3ab8971f034b243b66acec488dfa7d783c64338aed7f85bbd4236ee93b0",
+            "path": "Xcode_27.3.xip"
+        },
+        {
+            "kind": "blob",
             "url": "https://downloads.sourceforge.net/project/aopalliance/aopalliance/1.0/aopalliance.zip",
             "sha256": "be86084c1e10e9b911acc4eb322d836e452801f73ce3e2aecd56cacb43076b4b",
             "path": "./aopalliance.zip"

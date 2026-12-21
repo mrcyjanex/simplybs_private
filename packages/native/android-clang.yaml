@@ -38,9 +38,9 @@ build:
         - linux_arm64:*-android*:config_opts=$config_opts -DLLVM_HOST_TRIPLE=aarch64-linux-gnu
         - darwin_arm64:*-android*:config_opts=$config_opts -DLLVM_HOST_TRIPLE=aarch64-apple-darwin
         - darwin_*:*-android*:MACOSX_DEPLOYMENT_TARGET=13.0
-        - darwin_arm64:*-android*:SDK_VERSION=26.1
-        - darwin_arm64:*-android*:SDK_PATH=$NATIVEPREFIX/_/SDK/MacOSX26.1.sdk
-        - darwin_arm64:*-android*:SDKROOT=$NATIVEPREFIX/_/SDK/MacOSX26.1.sdk
+        - darwin_arm64:*-android*:SDK_VERSION=27.3
+        - darwin_arm64:*-android*:SDK_PATH=$NATIVEPREFIX/_/SDK/MacOSX27.3.sdk
+        - darwin_arm64:*-android*:SDKROOT=$NATIVEPREFIX/_/SDK/MacOSX27.3.sdk
         - darwin_*:*-android*:config_opts=$config_opts -DCMAKE_OSX_SYSROOT=$SDK_PATH
         - darwin_*:*-android*:config_opts=$config_opts -DCMAKE_OSX_DEPLOYMENT_TARGET=13.0
         - darwin_*:*-android*:config_opts=$config_opts -DCMAKE_LIBTOOL=$NATIVEPREFIX/_/bin/llvm-libtool-darwin

@@ -6,9 +6,9 @@ download:
       sha256: ea17212e41970b9f602fb30898b5a4013a1fb7af
       url: https://github.com/MrCyjaneK/osxcross.git
     - kind: blob
-      path: Xcode_26.1.xip
-      sha256: 434287e1e4c6ecbd6d5ea07e9f408fffcad2b82916b0a3fdfefa7fe60db4de93
-      url: https://download.developer.apple.com/Developer_Tools/Xcode_26.1/XcodeXIP_26.1_Universal.xip
+      path: Xcode_27.3.xip
+      sha256: 7307a3ab8971f034b243b66acec488dfa7d783c64338aed7f85bbd4236ee93b0
+      url: https://download.developer.apple.com/Developer_Tools/Xcode_27.3/Xcode_27.3.xip
 dependencies:
     - '*:*-apple-*:native/_/_'
     - '*:*-apple-*:native/bash'
@@ -42,7 +42,7 @@ build:
         - '*:aarch64-apple-*:ENABLE_ARCHS=arm64'
         - '*:x86_64-apple-*:ENABLE_ARCHS=x86_64'
         - '*:*-apple-*:UNATTENDED=1'
-        - '*:*-apple-*:SDK_VERSION=26.1'
+        - '*:*-apple-*:SDK_VERSION=27.3'
         - '*:*-apple-*:COMPRESSLEVEL=6'
         - '*:*-apple-darwin:SDKNAME=MacOSX'
         - '*:*-apple-ios:SDKNAME=iPhoneOS'

@@ -229,7 +229,7 @@ build:
         - '*:*:echo 3.13.7 > sdk/version'
         - '*:*:mkdir -p third_party/devtools/web'
         - '*:*:echo ''no devtools :('' > third_party/devtools/web/index.html'
-        - darwin_*:*:printf 'print("%s")\nprint("26.1")\n' "$NATIVEPREFIX/_/SDK/MacOSX26.1.sdk" > build/mac/find_sdk.py
+        - darwin_*:*:printf 'print("%s")\nprint("27.3")\n' "$NATIVEPREFIX/_/SDK/MacOSX27.3.sdk" > build/mac/find_sdk.py
         - '*:*:sed -i.bak -e ''/sanitizers += \[ "asan" \]/d'' -e ''/sanitizers += \[ "msan" \]/d'' -e ''/sanitizers += \[ "tsan" \]/d'' -e ''s/"asan",//'' -e ''s/"msan",//'' -e ''s/"tsan",//'' sdk/BUILD.gn'
         - |-
           darwin_*:*:ln -sf /usr/bin/codesign "$NATIVEPREFIX/bin/codesign"
