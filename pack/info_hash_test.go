@@ -33,6 +33,7 @@ func TestAllDependentsWalksTheFullReverseChain(t *testing.T) {
 func TestTransitivePackageChangeRebuildsAncestors(t *testing.T) {
 	// Copy the package tree so this mutation cannot race other packages'
 	// tests, which read the shared checkout while `go test ./...` runs.
+	t.Cleanup(ResetPackageInfoHashCache)
 	root := copyPackagesTree(t)
 	t.Chdir(root)
 

@@ -297,15 +297,21 @@ jobs:
             ref="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
             stale=0
             if [ -n "$PR" ]; then
-              head=$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR}" --jq .head.sha)
-              if [ "$head" != "$SHA" ]; then
+              if head=$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR}" --jq .head.sha); then
+                if [ "$head" != "$SHA" ]; then
+                  stale=1
+                  desc="macos package queue hit slot cap; pull request head moved"
+                fi
+              else
                 stale=1
-                desc="macos package queue hit slot cap; pull request head moved"
+                desc="macos package queue hit slot cap; could not read pull request head"
               fi
             fi
             if [ "$stale" = 0 ]; then
-              gh workflow run packages-macos.yml --ref "$ref" \
-                -f sha="$SHA" -f base="$BASE" -f pr="$PR" -f package="$EXTRA"
+              if ! gh workflow run packages-macos.yml --ref "$ref" \
+                -f sha="$SHA" -f base="$BASE" -f pr="$PR" -f package="$EXTRA"; then
+                desc="macos package queue hit slot cap; continuation dispatch failed"
+              fi
             fi
           else
             state=success

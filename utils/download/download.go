@@ -447,8 +447,18 @@ func (r *idleTimeoutReader) Read(p []byte) (int, error) {
 	case got := <-ch:
 		return got.n, got.err
 	case <-timer.C:
+		// The read may finish in the same moment the timer fires. Keep those
+		// bytes or EOF so a complete temp file is hashed instead of resumed.
+		select {
+		case got := <-ch:
+			return got.n, got.err
+		default:
+		}
 		_ = r.closer.Close()
-		<-ch
+		got := <-ch
+		if got.n > 0 || got.err == nil || errors.Is(got.err, io.EOF) {
+			return got.n, got.err
+		}
 		return 0, fmt.Errorf("download stalled for %s", r.timeout)
 	}
 }

@@ -4,6 +4,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"fmt"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -122,6 +123,24 @@ func TestDownloadFileReadsBody(t *testing.T) {
 	}
 	if string(got) != string(body) {
 		t.Fatalf("got %q", got)
+	}
+}
+
+func TestIdleTimeoutReaderKeepsCompletedRead(t *testing.T) {
+	for i := 0; i < 300; i++ {
+		r := &idleTimeoutReader{
+			r:       strings.NewReader("payload"),
+			closer:  io.NopCloser(strings.NewReader("")),
+			timeout: time.Nanosecond,
+		}
+		buf := make([]byte, 16)
+		n, err := r.Read(buf)
+		if n == 0 && err != nil && strings.Contains(err.Error(), "stalled") {
+			t.Fatalf("completed read discarded on attempt %d: %v", i, err)
+		}
+		if n > 0 && string(buf[:n]) != "payload" {
+			t.Fatalf("got %q", buf[:n])
+		}
 	}
 }
 
