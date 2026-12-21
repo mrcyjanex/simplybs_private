@@ -21,7 +21,9 @@ jobs:
           - os: macos-latest
             host: aarch64-apple-darwin
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 15
+    # Queue time counts against this limit. Package rebuilds can hold the
+    # macOS runner for a long slot, so the test job needs room to wait.
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
