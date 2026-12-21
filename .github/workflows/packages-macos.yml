@@ -271,7 +271,7 @@ jobs:
     steps:
       - name: Set commit status
         env:
-          SHA: ${{ needs.meta.outputs.sha }}
+          SHA: ${{ needs.meta.outputs.sha || inputs.sha || github.event.pull_request.head.sha || github.sha }}
           C1: ${{ needs.batch1.outputs.continue }}
           C2: ${{ needs.batch2.outputs.continue }}
           C3: ${{ needs.batch3.outputs.continue }}
@@ -293,11 +293,11 @@ jobs:
           R9: ${{ needs.batch9.result }}
           R10: ${{ needs.batch10.result }}
           META: ${{ needs.meta.result }}
-          BASE: ${{ needs.meta.outputs.base }}
-          PR: ${{ needs.meta.outputs.pr }}
-          EXTRA: ${{ needs.meta.outputs.extra_package }}
-          RETRY: ${{ needs.meta.outputs.retry }}
-          WAVE: ${{ needs.meta.outputs.wave }}
+          BASE: ${{ needs.meta.outputs.base || inputs.base || github.event.pull_request.base.sha || github.event.before }}
+          PR: ${{ needs.meta.outputs.pr || inputs.pr || github.event.pull_request.number }}
+          EXTRA: ${{ needs.meta.outputs.extra_package || inputs.package }}
+          RETRY: ${{ needs.meta.outputs.retry || inputs.retry }}
+          WAVE: ${{ needs.meta.outputs.wave || inputs.wave }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           failed=0
@@ -315,7 +315,10 @@ jobs:
           url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           retry="${RETRY:-0}"
           wave="${WAVE:-0}"
-          if [ "$failed" = 1 ]; then
+          if [ -z "$SHA" ]; then
+            state=failure
+            desc="macos package queue stopped before the commit was resolved"
+          elif [ "$failed" = 1 ]; then
             state=failure
             desc="macos package queue failed"
           elif [ "$last" = "true" ] || [ "$stopped" = 1 ]; then

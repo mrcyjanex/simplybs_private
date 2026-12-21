@@ -314,7 +314,7 @@ jobs:
     steps:
       - name: Set commit status
         env:
-          SHA: ${{ needs.image.outputs.sha }}
+          SHA: ${{ needs.image.outputs.sha || inputs.sha || github.event.pull_request.head.sha || github.sha }}
           C1: ${{ needs.batch1.outputs.continue }}
           C2: ${{ needs.batch2.outputs.continue }}
           C3: ${{ needs.batch3.outputs.continue }}
@@ -336,11 +336,11 @@ jobs:
           R9: ${{ needs.batch9.result }}
           R10: ${{ needs.batch10.result }}
           IMG: ${{ needs.image.result }}
-          BASE: ${{ needs.image.outputs.base }}
-          PR: ${{ needs.image.outputs.pr }}
-          EXTRA: ${{ needs.image.outputs.extra_package }}
-          RETRY: ${{ needs.image.outputs.retry }}
-          WAVE: ${{ needs.image.outputs.wave }}
+          BASE: ${{ needs.image.outputs.base || inputs.base || github.event.pull_request.base.sha || github.event.before }}
+          PR: ${{ needs.image.outputs.pr || inputs.pr || github.event.pull_request.number }}
+          EXTRA: ${{ needs.image.outputs.extra_package || inputs.package }}
+          RETRY: ${{ needs.image.outputs.retry || inputs.retry }}
+          WAVE: ${{ needs.image.outputs.wave || inputs.wave }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           failed=0
@@ -358,7 +358,10 @@ jobs:
           url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           retry="${RETRY:-0}"
           wave="${WAVE:-0}"
-          if [ "$failed" = 1 ]; then
+          if [ -z "$SHA" ]; then
+            state=failure
+            desc="package queue stopped before the commit was resolved"
+          elif [ "$failed" = 1 ]; then
             state=failure
             desc="package queue failed"
           elif [ "$last" = "true" ] || [ "$stopped" = 1 ]; then
