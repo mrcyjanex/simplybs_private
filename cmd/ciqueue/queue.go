@@ -112,12 +112,12 @@ func nextQueue(opts queueOpts) (Result, error) {
 
 	for _, h := range hosts {
 		ht := host.SupportedHosts[h]
-		// CollectNeededPackages walks dependencies. Packages that list a
-		// changed package directly embed that package in their cache hash, so
-		// they are roots as well (native/_ export-env → zlib, openssl, …).
+		// CollectNeededPackages walks dependencies. A change anywhere in the
+		// chain changes every dependent's cache hash, so every reverse
+		// dependent is a root as well (apple-sdk → osx-cross → native/_ → zlib).
 		hostRoots := make([]*pack.Package, 0, len(roots)+8)
 		hostRoots = append(hostRoots, roots...)
-		dependents := pack.DirectDependents(allPkgs, changed, ht)
+		dependents := pack.AllDependents(allPkgs, changed, ht)
 		hostRoots = append(hostRoots, dependents...)
 		if len(hostRoots) == 0 {
 			continue

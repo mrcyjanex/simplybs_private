@@ -111,6 +111,30 @@ func TestNextQueueEmptyDiffIsDone(t *testing.T) {
 	}
 }
 
+func TestNextQueueAppleSdkRebuildsTransitiveDependents(t *testing.T) {
+	chdirRepoRoot(t)
+	res, err := nextQueue(queueOpts{
+		changedFiles: []string{"packages/native/apple-sdk.yaml"},
+		hosts:        []string{"aarch64-apple-darwin"},
+		cached:       missCache(t),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if res.Status != "next" {
+		t.Fatalf("status=%s msg=%s", res.Status, res.Message)
+	}
+	queued := map[string]bool{res.Package: true}
+	for _, it := range res.Remaining {
+		queued[it.Package] = true
+	}
+	for _, want := range []string{"native/apple-sdk", "native/osx-cross", "native/_", "zlib"} {
+		if !queued[want] {
+			t.Fatalf("expected %s in apple-sdk rebuild queue, pick=%s needed=%d", want, res.Package, res.Needed)
+		}
+	}
+}
+
 func TestNextQueueNativeToolchainRebuildsDirectDependents(t *testing.T) {
 	chdirRepoRoot(t)
 	res, err := nextQueue(queueOpts{

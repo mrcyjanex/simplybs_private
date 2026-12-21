@@ -172,6 +172,39 @@ func DirectDependents(all []*Package, names map[string]bool, h *host.Host) []*Pa
 	return out
 }
 
+// AllDependents returns every package that depends on a name from names,
+// directly or through other packages, on host h. Packages named in names
+// are omitted.
+func AllDependents(all []*Package, names map[string]bool, h *host.Host) []*Package {
+	if len(names) == 0 || h == nil {
+		return nil
+	}
+	changed := make(map[string]bool, len(names))
+	for name, ok := range names {
+		if ok {
+			changed[name] = true
+		}
+	}
+	var out []*Package
+	seen := map[string]bool{}
+	for {
+		direct := DirectDependents(all, changed, h)
+		added := false
+		for _, p := range direct {
+			if p == nil || seen[p.Package] {
+				continue
+			}
+			seen[p.Package] = true
+			changed[p.Package] = true
+			out = append(out, p)
+			added = true
+		}
+		if !added {
+			return out
+		}
+	}
+}
+
 func wipeDirContents(dir string) {
 	if entries, err := os.ReadDir(dir); err == nil {
 		for _, entry := range entries {

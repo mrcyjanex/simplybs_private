@@ -20,8 +20,9 @@ import (
 )
 
 var (
-	infoHashMu    sync.Mutex
-	infoHashCache = map[string]string{}
+	infoHashMu       sync.Mutex
+	infoHashCache    = map[string]string{}
+	infoHashVisiting = map[string]bool{}
 )
 
 func (p *Package) prefixPath(h *host.Host) string {
@@ -55,6 +56,7 @@ func (p *Package) FilterForHost(h *host.Host) *Package {
 func (p *Package) GeneratePackageInfo(h *host.Host) string {
 	pkgs := map[string]interface{}{}
 	pkgs["_target"] = p.FilterForHost(h)
+	depHashes := map[string]string{}
 	for _, dep := range p.Dependencies {
 		is := ifstring.ParseIfString(dep)
 		dep := is.Content
@@ -63,12 +65,17 @@ func (p *Package) GeneratePackageInfo(h *host.Host) string {
 			log.Fatalf("Package %s not found in info", dep)
 		}
 		pkgs[dep] = pkg.FilterForHost(h)
+		// Direct YAML is not enough: a grandchild change leaves this
+		// package's YAML unchanged. Embedding each dependency's hash
+		// makes any change further down the chain rebuild this package.
+		depHashes[dep] = pkg.GeneratePackageInfoHash(h)
 	}
 	env := p.GetEnvForLogs(h)
 	delete(env, "PATH")
 	delete(env, "PREFIX")
 	pkgs["_env"] = env
 	pkgs["_prefix"] = p.prefixPath(h)
+	pkgs["_dep_hashes"] = depHashes
 	info, err := json.MarshalIndent(pkgs, "", "  ")
 	crash.Handle(err)
 	return string(info)
@@ -81,6 +88,11 @@ func (p *Package) GeneratePackageInfoHash(h *host.Host) string {
 		infoHashMu.Unlock()
 		return s
 	}
+	if infoHashVisiting[key] {
+		infoHashMu.Unlock()
+		log.Fatalf("cyclic package hash for %s on %s", p.Package, h.Triplet)
+	}
+	infoHashVisiting[key] = true
 	infoHashMu.Unlock()
 
 	info := p.GeneratePackageInfo(h)
@@ -89,6 +101,7 @@ func (p *Package) GeneratePackageInfoHash(h *host.Host) string {
 
 	infoHashMu.Lock()
 	infoHashCache[key] = s
+	delete(infoHashVisiting, key)
 	infoHashMu.Unlock()
 	return s
 }
@@ -98,6 +111,7 @@ func (p *Package) GeneratePackageInfoHash(h *host.Host) string {
 func ResetPackageInfoHashCache() {
 	infoHashMu.Lock()
 	infoHashCache = map[string]string{}
+	infoHashVisiting = map[string]bool{}
 	infoHashMu.Unlock()
 }
 
