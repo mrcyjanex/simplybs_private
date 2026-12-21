@@ -57,8 +57,15 @@ func (p *Package) GeneratePackageInfo(h *host.Host) string {
 	pkgs := map[string]interface{}{}
 	pkgs["_target"] = p.FilterForHost(h)
 	depHashes := map[string]string{}
+	builderName := builder.GetName()
 	for _, dep := range p.Dependencies {
 		is := ifstring.ParseIfString(dep)
+		// Hash the same edges the build uses. An Apple-only dependency
+		// must not change this package's ID on Linux, and AllDependents
+		// already skips those inactive edges when queueing rebuilds.
+		if !is.Matches(h.Triplet, builderName) {
+			continue
+		}
 		dep := is.Content
 		pkg, err := FindPackage(dep)
 		if err != nil {

@@ -35,7 +35,7 @@ permissions:
   pull-requests: write
   issues: write
   statuses: write
-  actions: read
+  actions: write
 
 jobs:
   meta:
@@ -273,6 +273,9 @@ jobs:
           R9: ${{ needs.batch9.result }}
           R10: ${{ needs.batch10.result }}
           META: ${{ needs.meta.result }}
+          BASE: ${{ needs.meta.outputs.base }}
+          PR: ${{ needs.meta.outputs.pr }}
+          EXTRA: ${{ needs.meta.outputs.extra_package }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           failed=0
@@ -290,7 +293,20 @@ jobs:
             desc="macos package queue failed"
           elif [ "$last" = "true" ]; then
             state=failure
-            desc="macos package queue hit slot cap; re-run workflow"
+            desc="macos package queue hit slot cap; continuing on a new run"
+            ref="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
+            stale=0
+            if [ -n "$PR" ]; then
+              head=$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR}" --jq .head.sha)
+              if [ "$head" != "$SHA" ]; then
+                stale=1
+                desc="macos package queue hit slot cap; pull request head moved"
+              fi
+            fi
+            if [ "$stale" = 0 ]; then
+              gh workflow run packages-macos.yml --ref "$ref" \
+                -f sha="$SHA" -f base="$BASE" -f pr="$PR" -f package="$EXTRA"
+            fi
           else
             state=success
             desc="macos package queue complete"

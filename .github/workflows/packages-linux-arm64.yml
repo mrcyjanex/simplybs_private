@@ -35,7 +35,7 @@ permissions:
   pull-requests: write
   issues: write
   statuses: write
-  actions: read
+  actions: write
 
 jobs:
   image:
@@ -317,6 +317,9 @@ jobs:
           R9: ${{ needs.batch9.result }}
           R10: ${{ needs.batch10.result }}
           IMG: ${{ needs.image.result }}
+          BASE: ${{ needs.image.outputs.base }}
+          PR: ${{ needs.image.outputs.pr }}
+          EXTRA: ${{ needs.image.outputs.extra_package }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           failed=0
@@ -334,7 +337,20 @@ jobs:
             desc="linux-arm64 package queue failed"
           elif [ "$last" = "true" ]; then
             state=failure
-            desc="linux-arm64 package queue hit slot cap; re-run workflow"
+            desc="linux-arm64 package queue hit slot cap; continuing on a new run"
+            ref="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
+            stale=0
+            if [ -n "$PR" ]; then
+              head=$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR}" --jq .head.sha)
+              if [ "$head" != "$SHA" ]; then
+                stale=1
+                desc="linux-arm64 package queue hit slot cap; pull request head moved"
+              fi
+            fi
+            if [ "$stale" = 0 ]; then
+              gh workflow run packages-linux-arm64.yml --ref "$ref" \
+                -f sha="$SHA" -f base="$BASE" -f pr="$PR" -f package="$EXTRA"
+            fi
           else
             state=success
             desc="linux-arm64 package queue complete"
