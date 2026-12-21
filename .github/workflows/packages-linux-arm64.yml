@@ -22,6 +22,14 @@ on:
         description: extra dirty package root (e.g. zlib)
         required: false
         type: string
+      retry:
+        description: restarts after a cancelled or abandoned batch
+        required: false
+        type: string
+      wave:
+        description: slot-cap continuations already dispatched
+        required: false
+        type: string
 
 # Linux arm64 package queue, parallel with packages.yml (linux amd64) and
 # packages-macos.yml. Builds every SupportedHosts triplet.
@@ -48,6 +56,8 @@ jobs:
       pr: ${{ steps.meta.outputs.pr }}
       extra_package: ${{ steps.meta.outputs.extra_package }}
       cache_tag: ${{ steps.meta.outputs.cache_tag }}
+      retry: ${{ steps.meta.outputs.retry }}
+      wave: ${{ steps.meta.outputs.wave }}
     steps:
       - name: Require sbscache
         env:
@@ -70,21 +80,29 @@ jobs:
               base="${{ inputs.base }}"
               pr="${{ inputs.pr }}"
               extra="${{ inputs.package }}"
+              retry="${{ inputs.retry }}"
+              wave="${{ inputs.wave }}"
               ;;
             pull_request)
               sha="${{ github.event.pull_request.head.sha }}"
               base="${{ github.event.pull_request.base.sha }}"
               pr="${{ github.event.pull_request.number }}"
               extra=""
+              retry=0
+              wave=0
               ;;
             *)
               sha="${{ github.sha }}"
               base="${{ github.event.before }}"
               pr=""
               extra=""
+              retry=0
+              wave=0
               ;;
           esac
           sha="${sha:-${{ github.sha }}}"
+          retry="${retry:-0}"
+          wave="${wave:-0}"
           if [ -z "$base" ] || [ "$base" = "0000000000000000000000000000000000000000" ]; then
             base="${{ github.event.pull_request.base.sha || github.sha }}"
           fi
@@ -92,8 +110,10 @@ jobs:
           echo "base=$base" >> "$GITHUB_OUTPUT"
           echo "pr=$pr" >> "$GITHUB_OUTPUT"
           echo "extra_package=$extra" >> "$GITHUB_OUTPUT"
+          echo "retry=$retry" >> "$GITHUB_OUTPUT"
+          echo "wave=$wave" >> "$GITHUB_OUTPUT"
           echo "cache_tag=v0-sbs-ci-linux-arm64" >> "$GITHUB_OUTPUT"
-          echo "Resolved sha=$sha base=$base pr=$pr extra=$extra cache_tag=v0-sbs-ci-linux-arm64"
+          echo "Resolved sha=$sha base=$base pr=$pr extra=$extra retry=$retry wave=$wave cache_tag=v0-sbs-ci-linux-arm64"
 
       - uses: actions/checkout@v4
         with:
@@ -320,41 +340,64 @@ jobs:
           BASE: ${{ needs.image.outputs.base }}
           PR: ${{ needs.image.outputs.pr }}
           EXTRA: ${{ needs.image.outputs.extra_package }}
+          RETRY: ${{ needs.image.outputs.retry }}
+          WAVE: ${{ needs.image.outputs.wave }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           failed=0
+          stopped=0
           if [ "$IMG" = "failure" ]; then failed=1; fi
+          if [ "$IMG" = "cancelled" ] || [ "$IMG" = "abandoned" ]; then stopped=1; fi
           for r in "$R1" "$R2" "$R3" "$R4" "$R5" "$R6" "$R7" "$R8" "$R9" "$R10"; do
             if [ "$r" = "failure" ]; then failed=1; fi
+            if [ "$r" = "cancelled" ] || [ "$r" = "abandoned" ]; then stopped=1; fi
           done
           last=""
           for v in "$C10" "$C9" "$C8" "$C7" "$C6" "$C5" "$C4" "$C3" "$C2" "$C1"; do
             if [ -n "$v" ]; then last=$v; break; fi
           done
           url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          retry="${RETRY:-0}"
+          wave="${WAVE:-0}"
           if [ "$failed" = 1 ]; then
             state=failure
             desc="linux-arm64 package queue failed"
-          elif [ "$last" = "true" ]; then
-            state=failure
-            desc="linux-arm64 package queue hit slot cap; continuing on a new run"
+          elif [ "$last" = "true" ] || [ "$stopped" = 1 ]; then
             ref="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
             stale=0
             if [ -n "$PR" ]; then
               if head=$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR}" --jq .head.sha); then
                 if [ "$head" != "$SHA" ]; then
                   stale=1
-                  desc="linux-arm64 package queue hit slot cap; pull request head moved"
+                  desc="linux-arm64 package queue left unfinished; pull request head moved"
                 fi
               else
                 stale=1
-                desc="linux-arm64 package queue hit slot cap; could not read pull request head"
+                desc="linux-arm64 package queue left unfinished; could not read pull request head"
               fi
             fi
-            if [ "$stale" = 0 ]; then
-              if ! gh workflow run packages-linux-arm64.yml --ref "$ref" \
-                -f sha="$SHA" -f base="$BASE" -f pr="$PR" -f package="$EXTRA"; then
-                desc="linux-arm64 package queue hit slot cap; continuation dispatch failed"
+            if [ "$stale" = 1 ]; then
+              state=failure
+            elif [ "$stopped" = 1 ] && [ "$retry" -ge 3 ]; then
+              state=failure
+              desc="linux-arm64 package queue stopped before it finished"
+            elif [ "$stopped" != 1 ] && [ "$wave" -ge 20 ]; then
+              state=failure
+              desc="linux-arm64 package queue continuation limit reached"
+            else
+              if [ "$stopped" = 1 ]; then
+                retry=$((retry + 1))
+              fi
+              if [ "$last" = "true" ]; then
+                wave=$((wave + 1))
+              fi
+              state=pending
+              desc="linux-arm64 package queue continuing on a new run"
+              if ! gh workflow run packages-linux-arm64.yml --repo "$GITHUB_REPOSITORY" --ref "$ref" \
+                -f sha="$SHA" -f base="$BASE" -f pr="$PR" -f package="$EXTRA" \
+                -f retry="$retry" -f wave="$wave"; then
+                state=failure
+                desc="linux-arm64 package queue continuation dispatch failed"
               fi
             fi
           else
@@ -366,6 +409,6 @@ jobs:
             -f context=simplybs-packages-linux-arm64 \
             -f description="$desc" \
             -f target_url="$url"
-          if [ "$state" != "success" ]; then
+          if [ "$state" = "failure" ]; then
             exit 1
           fi
