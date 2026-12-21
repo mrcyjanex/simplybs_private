@@ -21,13 +21,27 @@ import (
 const maxDownloadRetries = 15
 const downloadRetryDelay = 5 * time.Second
 
+// downloadHeaderTimeout and downloadIdleTimeout are vars so tests can shorten them.
+// A mirror that accepts the connection and then sends nothing must fail over
+// instead of blocking the build forever. The client itself has no overall
+// Timeout: large SDK archives can take longer than any single deadline.
+var (
+	downloadHeaderTimeout = 45 * time.Second
+	downloadIdleTimeout   = 60 * time.Second
+)
+
 var ErrHashMismatch = errors.New("sha256 hash mismatch")
 
-var defaultHTTPClient = &http.Client{
-	Transport: &http.Transport{
-		// Avoid HTTP/2 stream errors on large mirror downloads.
-		TLSNextProto: make(map[string]func(string, *tls.Conn) http.RoundTripper),
-	},
+var defaultHTTPClient = newDownloadHTTPClient()
+
+func newDownloadHTTPClient() *http.Client {
+	return &http.Client{
+		Transport: &http.Transport{
+			// Avoid HTTP/2 stream errors on large mirror downloads.
+			TLSNextProto:          make(map[string]func(string, *tls.Conn) http.RoundTripper),
+			ResponseHeaderTimeout: downloadHeaderTimeout,
+		},
+	}
 }
 
 func downloadTempPath(path string) string {
@@ -139,7 +153,7 @@ func downloadToFileWithResume(destPath, url string) (int64, error) {
 	if err != nil {
 		return 0, fmt.Errorf("failed to create request: %v", err)
 	}
-	// req.Header.Set("User-Agent", "simplybs/1.0 (+https://github.com/mrcyjanek/simplybs)")
+	req.Header.Set("User-Agent", "simplybs/1.0 (+https://github.com/mrcyjanek/simplybs)")
 
 	if fileSize > 0 {
 		req.Header.Set("Range", fmt.Sprintf("bytes=%d-", fileSize))
@@ -170,7 +184,7 @@ func downloadToFileWithResume(destPath, url string) (int64, error) {
 	if strings.HasSuffix(filename, ".download.tmp") {
 		filename = strings.TrimSuffix(filename, ".download.tmp")
 	}
-	bytesRead, err := copyWithProgress(out, resp.Body, contentLengthTotal(resp, fileSize), fileSize, filename)
+	bytesRead, err := copyWithProgress(out, &idleTimeoutReader{r: resp.Body, closer: resp.Body, timeout: downloadIdleTimeout}, contentLengthTotal(resp, fileSize), fileSize, filename)
 	if err != nil {
 		return fileSize + bytesRead, fmt.Errorf("failed to write file: %v", err)
 	}
@@ -407,6 +421,36 @@ func copyFile(src, dst string) error {
 		return err
 	}
 	return out.Close()
+}
+
+// idleTimeoutReader fails a download that stops delivering bytes. Closing the
+// body unblocks the in-flight Read so the caller can retry or try another URL.
+type idleTimeoutReader struct {
+	r       io.Reader
+	closer  io.Closer
+	timeout time.Duration
+}
+
+func (r *idleTimeoutReader) Read(p []byte) (int, error) {
+	type result struct {
+		n   int
+		err error
+	}
+	ch := make(chan result, 1)
+	go func() {
+		n, err := r.r.Read(p)
+		ch <- result{n: n, err: err}
+	}()
+	timer := time.NewTimer(r.timeout)
+	defer timer.Stop()
+	select {
+	case got := <-ch:
+		return got.n, got.err
+	case <-timer.C:
+		_ = r.closer.Close()
+		<-ch
+		return 0, fmt.Errorf("download stalled for %s", r.timeout)
+	}
 }
 
 func FileSHA256(path string) (string, error) {
