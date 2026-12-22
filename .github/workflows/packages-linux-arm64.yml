@@ -126,15 +126,30 @@ jobs:
         if: github.event_name != 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SHA: ${{ steps.meta.outputs.sha }}
+          PR: ${{ steps.meta.outputs.pr }}
         run: |
           branch="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
-          echo "Cancelling older packages-linux-arm64.yml runs on ${branch}"
+          started=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" --jq .run_started_at)
+          echo "Cancelling older packages-linux-arm64.yml runs for ${SHA} on ${branch}"
           for status in queued in_progress waiting pending requested; do
             gh api --paginate "repos/${GITHUB_REPOSITORY}/actions/workflows/packages-linux-arm64.yml/runs?branch=${branch}&status=${status}&per_page=100" \
-              --jq '.workflow_runs[].id' || exit 1
-          done | sort -u | while read -r id; do
+              --jq '.workflow_runs[] | [.id, .run_started_at, .head_sha, ((.pull_requests[0].number // "")|tostring)] | @tsv' || exit 1
+          done | sort -u | while IFS=$'\t' read -r id started_at head_sha other_pr; do
             [ -n "$id" ] || continue
             if [ "$id" = "$GITHUB_RUN_ID" ]; then
+              continue
+            fi
+            if [ -z "$started_at" ] || [ ! "$started_at" \< "$started" ]; then
+              continue
+            fi
+            if [ -n "$PR" ]; then
+              if [ -n "$other_pr" ]; then
+                [ "$other_pr" = "$PR" ] || continue
+              elif [ "$head_sha" != "$SHA" ]; then
+                continue
+              fi
+            elif [ -n "$other_pr" ]; then
               continue
             fi
             echo "Cancelling run ${id}"
@@ -390,14 +405,19 @@ jobs:
           started=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" --jq .run_started_at || true)
           if [ -n "$started" ] && other_ids=$(
             for status in queued in_progress waiting pending requested; do
-              gh api --paginate "repos/${GITHUB_REPOSITORY}/actions/workflows/packages-linux-arm64.yml/runs?branch=${branch}&status=${status}&per_page=100" --jq '.workflow_runs[] | [.id, .run_started_at] | @tsv' || exit 1
+              gh api --paginate "repos/${GITHUB_REPOSITORY}/actions/workflows/packages-linux-arm64.yml/runs?branch=${branch}&status=${status}&per_page=100" --jq '.workflow_runs[] | [.id, .run_started_at, .head_sha, ((.pull_requests[0].number // "")|tostring)] | @tsv' || exit 1
             done
           ); then
-            while IFS=$'\t' read -r id started_at; do
-              if [ -n "$id" ] && [ "$id" != "$GITHUB_RUN_ID" ] && [ "$started_at" \> "$started" ]; then
-                superseded=1
-                echo "Run ${id} started later and is still active on ${branch}"
+            while IFS=$'\t' read -r id started_at head_sha other_pr; do
+              [ -n "$id" ] || continue
+              [ "$id" != "$GITHUB_RUN_ID" ] || continue
+              [ "$started_at" \> "$started" ] || continue
+              [ "$head_sha" = "$SHA" ] || continue
+              if [ -n "$PR" ] && [ -n "$other_pr" ] && [ "$other_pr" != "$PR" ]; then
+                continue
               fi
+              superseded=1
+              echo "Run ${id} started later for ${SHA} and is still active"
             done <<< "$other_ids"
           else
             echo "Could not list active packages-linux-arm64.yml runs; continuing with this run"
