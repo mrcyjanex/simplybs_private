@@ -360,14 +360,21 @@ jobs:
           wave="${WAVE:-0}"
           runner_miss=0
           started_cancel=0
-          if slot_rows=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/jobs?per_page=100" --jq '.jobs[] | select(.name=="meta" or .name=="image" or (.name|endswith(" / slot"))) | select(.conclusion=="cancelled" or .conclusion=="timed_out") | [(.conclusion), ((.runner_id // 0)|tostring), ((.steps|length)|tostring)] | join(" ")'); then
-            while read -r conclusion runner steps; do
+          if slot_rows=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/jobs?per_page=100" --jq '.jobs[] | select(.name=="meta" or .name=="image" or (.name|endswith(" / summarize")) or (.name|endswith(" / slot"))) | select(.conclusion=="cancelled" or .conclusion=="timed_out") | [.name, .conclusion, ((.runner_id // 0)|tostring), ((.steps|length)|tostring)] | @tsv'); then
+            while IFS=$'\t' read -r name conclusion runner steps; do
               [ -n "$conclusion" ] || continue
-              if [ "$conclusion" = "timed_out" ] || [ "$runner" != "0" ] || [ "$steps" != "0" ]; then
-                started_cancel=1
-              else
-                runner_miss=1
-              fi
+              case "$name" in
+                meta|image|*" / summarize")
+                  runner_miss=1
+                  ;;
+                *)
+                  if [ "$conclusion" = "timed_out" ] || [ "$runner" != "0" ] || [ "$steps" != "0" ]; then
+                    started_cancel=1
+                  else
+                    runner_miss=1
+                  fi
+                  ;;
+              esac
             done <<< "$slot_rows"
           elif [ "$stopped" = 1 ]; then
             started_cancel=1
