@@ -358,11 +358,19 @@ jobs:
           url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           retry="${RETRY:-0}"
           wave="${WAVE:-0}"
-          progress=0
-          if slot_names=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/jobs?per_page=100" --jq '.jobs[] | select(.conclusion=="success") | .name'); then
-            if printf '%s\n' "$slot_names" | grep -q ' / slot$'; then
-              progress=1
-            fi
+          runner_miss=0
+          started_cancel=0
+          if slot_rows=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/jobs?per_page=100" --jq '.jobs[] | select(.name=="meta" or .name=="image" or (.name|endswith(" / slot"))) | select(.conclusion=="cancelled" or .conclusion=="timed_out") | [(.conclusion), ((.runner_id // 0)|tostring), ((.steps|length)|tostring)] | join(" ")'); then
+            while read -r conclusion runner steps; do
+              [ -n "$conclusion" ] || continue
+              if [ "$conclusion" = "timed_out" ] || [ "$runner" != "0" ] || [ "$steps" != "0" ]; then
+                started_cancel=1
+              else
+                runner_miss=1
+              fi
+            done <<< "$slot_rows"
+          elif [ "$stopped" = 1 ]; then
+            started_cancel=1
           fi
           if [ -z "$SHA" ]; then
             state=failure
@@ -370,7 +378,13 @@ jobs:
           elif [ "$failed" = 1 ]; then
             state=failure
             desc="package queue failed"
-          elif [ "$last" = "true" ] || [ "$stopped" = 1 ]; then
+          elif [ "$started_cancel" = 1 ]; then
+            state=failure
+            desc="package queue cancelled during a build"
+          elif [ "$stopped" = 1 ] && [ "$runner_miss" != 1 ]; then
+            state=failure
+            desc="package queue stopped before it finished"
+          elif [ "$last" = "true" ] || [ "$runner_miss" = 1 ]; then
             ref="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
             stale=0
             if [ -n "$PR" ]; then
@@ -386,19 +400,15 @@ jobs:
             fi
             if [ "$stale" = 1 ]; then
               state=failure
-            elif [ "$stopped" = 1 ] && [ "$progress" != 1 ] && [ "$retry" -ge 12 ]; then
+            elif [ "$runner_miss" = 1 ] && [ "$retry" -ge 40 ]; then
               state=failure
               desc="package queue stopped before it finished"
-            elif [ "$stopped" != 1 ] && [ "$wave" -ge 20 ]; then
+            elif [ "$runner_miss" != 1 ] && [ "$wave" -ge 20 ]; then
               state=failure
               desc="package queue continuation limit reached"
             else
-              if [ "$stopped" = 1 ]; then
-                if [ "$progress" = 1 ]; then
-                  retry=0
-                else
-                  retry=$((retry + 1))
-                fi
+              if [ "$runner_miss" = 1 ]; then
+                retry=$((retry + 1))
               fi
               if [ "$last" = "true" ]; then
                 wave=$((wave + 1))
