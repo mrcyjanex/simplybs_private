@@ -358,6 +358,12 @@ jobs:
           url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           retry="${RETRY:-0}"
           wave="${WAVE:-0}"
+          progress=0
+          if slot_names=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/jobs?per_page=100" --jq '.jobs[] | select(.conclusion=="success") | .name'); then
+            if printf '%s\n' "$slot_names" | grep -q ' / slot$'; then
+              progress=1
+            fi
+          fi
           if [ -z "$SHA" ]; then
             state=failure
             desc="package queue stopped before the commit was resolved"
@@ -380,7 +386,7 @@ jobs:
             fi
             if [ "$stale" = 1 ]; then
               state=failure
-            elif [ "$stopped" = 1 ] && [ "$retry" -ge 3 ]; then
+            elif [ "$stopped" = 1 ] && [ "$progress" != 1 ] && [ "$retry" -ge 12 ]; then
               state=failure
               desc="package queue stopped before it finished"
             elif [ "$stopped" != 1 ] && [ "$wave" -ge 20 ]; then
@@ -388,7 +394,11 @@ jobs:
               desc="package queue continuation limit reached"
             else
               if [ "$stopped" = 1 ]; then
-                retry=$((retry + 1))
+                if [ "$progress" = 1 ]; then
+                  retry=0
+                else
+                  retry=$((retry + 1))
+                fi
               fi
               if [ "$last" = "true" ]; then
                 wave=$((wave + 1))
