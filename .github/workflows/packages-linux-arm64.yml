@@ -346,10 +346,10 @@ jobs:
         run: |
           failed=0
           stopped=0
-          if [ "$IMG" = "failure" ]; then failed=1; fi
+          if [ "$IMG" = "failure" ] || [ "$IMG" = "timed_out" ]; then failed=1; fi
           if [ "$IMG" = "cancelled" ] || [ "$IMG" = "abandoned" ]; then stopped=1; fi
           for r in "$R1" "$R2" "$R3" "$R4" "$R5" "$R6" "$R7" "$R8" "$R9" "$R10"; do
-            if [ "$r" = "failure" ]; then failed=1; fi
+            if [ "$r" = "failure" ] || [ "$r" = "timed_out" ]; then failed=1; fi
             if [ "$r" = "cancelled" ] || [ "$r" = "abandoned" ]; then stopped=1; fi
           done
           last=""
@@ -366,7 +366,11 @@ jobs:
               [ -n "$conclusion" ] || continue
               case "$name" in
                 meta|image|*" / summarize")
-                  runner_miss=1
+                  if [ "$conclusion" = "timed_out" ]; then
+                    started_cancel=1
+                  else
+                    runner_miss=1
+                  fi
                   ;;
                 *)
                   if [ "$conclusion" = "timed_out" ] || [ "$runner" != "0" ] || [ "$steps" != "0" ]; then
