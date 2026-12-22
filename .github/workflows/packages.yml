@@ -37,6 +37,13 @@ on:
 # GraalVM/maven tree fits without failing the finish job on the old 72-slot cap.
 # sbscache tag is CI-only (v0-sbs-ci-linux-amd64). Do not use the
 # human/cloud-agent tag (v0-sbs-ubuntu-linux-amd64).
+# One queue per pull request or branch. A new commit cancels the run in
+# progress. A continuation is workflow_dispatch, so it waits for the run
+# that dispatched it instead of cancelling that run.
+concurrency:
+  group: packages-${{ github.event.pull_request.number || inputs.pr || github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
+
 permissions:
   contents: write
   packages: write
@@ -114,6 +121,25 @@ jobs:
           echo "wave=$wave" >> "$GITHUB_OUTPUT"
           echo "cache_tag=v0-sbs-ci-linux-amd64" >> "$GITHUB_OUTPUT"
           echo "Resolved sha=$sha base=$base pr=$pr extra=$extra retry=$retry wave=$wave cache_tag=v0-sbs-ci-linux-amd64"
+
+      - name: Cancel older runs
+        if: github.event_name != 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          branch="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
+          echo "Cancelling older packages.yml runs on ${branch}"
+          for status in queued in_progress waiting pending requested; do
+            gh api --paginate "repos/${GITHUB_REPOSITORY}/actions/workflows/packages.yml/runs?branch=${branch}&status=${status}&per_page=100" \
+              --jq '.workflow_runs[].id' || exit 1
+          done | sort -u | while read -r id; do
+            [ -n "$id" ] || continue
+            if [ "$id" = "$GITHUB_RUN_ID" ]; then
+              continue
+            fi
+            echo "Cancelling run ${id}"
+            gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/runs/${id}/cancel" >/dev/null || true
+          done
 
       - uses: actions/checkout@v4
         with:
@@ -358,6 +384,27 @@ jobs:
           url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           retry="${RETRY:-0}"
           wave="${WAVE:-0}"
+          branch="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
+          superseded=0
+          started=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" --jq .run_started_at || true)
+          if [ -n "$started" ] && other_ids=$(
+            for status in queued in_progress waiting pending requested; do
+              gh api --paginate "repos/${GITHUB_REPOSITORY}/actions/workflows/packages.yml/runs?branch=${branch}&status=${status}&per_page=100" --jq '.workflow_runs[] | [.id, .run_started_at] | @tsv' || exit 1
+            done
+          ); then
+            while IFS=$'\t' read -r id started_at; do
+              if [ -n "$id" ] && [ "$id" != "$GITHUB_RUN_ID" ] && [ "$started_at" \> "$started" ]; then
+                superseded=1
+                echo "Run ${id} started later and is still active on ${branch}"
+              fi
+            done <<< "$other_ids"
+          else
+            echo "Could not list active packages.yml runs; continuing with this run"
+          fi
+          if [ "$superseded" = 1 ]; then
+            echo "Another packages.yml run is active; leaving the queue to that run"
+            exit 0
+          fi
           runner_miss=0
           started_cancel=0
           if slot_rows=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/jobs?per_page=100" --jq '.jobs[] | select(.name=="meta" or .name=="image" or (.name|endswith(" / summarize")) or (.name|endswith(" / slot"))) | select(.conclusion=="cancelled" or .conclusion=="timed_out") | [.name, .conclusion, ((.runner_id // 0)|tostring), ((.steps|length)|tostring)] | @tsv'); then

@@ -5,6 +5,12 @@ on:
   push:
     branches: [main]
 
+# One CI run per pull request or branch. A newer commit cancels the run
+# still waiting for a runner, including the macOS test job.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
