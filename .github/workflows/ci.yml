@@ -4,12 +4,27 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Pull request number for a macOS runner-miss retry
+        required: false
+        default: ""
+      retry:
+        description: macOS runner-miss retry count
+        required: false
+        default: "0"
+      sha:
+        description: Commit this retry is testing
+        required: false
+        default: ""
 
 # One CI run per pull request or branch. A newer commit cancels the run
-# still waiting for a runner, including the macOS test job.
+# still waiting for a runner, including the macOS test job. A retry waits
+# for the run that dispatched it.
 concurrency:
-  group: ci-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  group: ci-${{ github.event.pull_request.number || inputs.pr || github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
 
 permissions:
   contents: read
@@ -48,3 +63,57 @@ jobs:
           : > /tmp/changed
           go run ./cmd/ciqueue next -changed-files /tmp/changed | tee /tmp/ciqueue.json
           python3 -c 'import json,sys; s=json.load(open("/tmp/ciqueue.json")); assert s["status"]=="done", s'
+
+  retry-macos:
+    needs: test
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Retry a macOS test that never received a runner
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RETRY: ${{ inputs.retry || '0' }}
+          PR: ${{ github.event.pull_request.number || inputs.pr }}
+          EXPECT_SHA: ${{ github.event.pull_request.head.sha || inputs.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          jobs=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/jobs?per_page=100" --jq '.jobs[]' | jq -s '{jobs: .}')
+          macos=$(printf '%s' "$jobs" | jq -c '[.jobs[] | select(.name | startswith("test (") and contains("macos-latest"))] | last')
+          if [ -z "$macos" ] || [ "$macos" = "null" ]; then
+            echo "macOS test job was not found"
+            exit 1
+          fi
+          conclusion=$(printf '%s' "$macos" | jq -r '.conclusion // empty')
+          runner=$(printf '%s' "$macos" | jq -r '.runner_id // 0')
+          steps=$(printf '%s' "$macos" | jq -r '.steps | length')
+          echo "macOS test conclusion=$conclusion runner_id=$runner steps=$steps retry=$RETRY"
+          if [ "$conclusion" = "success" ]; then
+            exit 0
+          fi
+          other_failed=$(printf '%s' "$jobs" | jq '[.jobs[] | select(.name | startswith("test (")) | select(.name | contains("macos-latest") | not) | select(.conclusion != "success" and .conclusion != "skipped")] | length')
+          if [ "$other_failed" != "0" ]; then
+            echo "another CI job failed; leaving the macOS result alone"
+            exit 0
+          fi
+          if [ "$conclusion" != "cancelled" ] || [ "$runner" != "0" ] || [ "$steps" != "0" ]; then
+            echo "macOS test failed after it started"
+            exit 0
+          fi
+          if [ "$RETRY" -ge 40 ]; then
+            echo "macOS test never received a runner"
+            exit 1
+          fi
+          if [ -n "$PR" ]; then
+            head=$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR}" --jq .head.sha)
+            if [ "$head" != "$EXPECT_SHA" ]; then
+              echo "pull request head moved; not retrying $EXPECT_SHA"
+              exit 0
+            fi
+          fi
+          ref="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
+          next=$((RETRY + 1))
+          gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref "$ref" \
+            -f pr="$PR" -f retry="$next" -f sha="$EXPECT_SHA"

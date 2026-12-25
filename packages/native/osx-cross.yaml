@@ -77,3 +77,5 @@ build:
         - '*:*-apple-*:sed -i.bak ''/\*) echo "Unsupported SDK"/i\  27.3*) TARGET=darwin26.3; SUPPORTED_ARCHS="arm64 arm64e x86_64 x86_64h"; NEED_TAPI_SUPPORT=1; OSX_VERSION_MIN_INT=10.13 ;;'' build.sh'
         - '*:*-apple-*:export PATH=$PWD/wrapper/bin:$PATH && OCDEBUG=1 TARGET_DIR=$STAGING_DIR$NATIVEPREFIX bash -x ./build.sh'
         - '*:*-apple-*:rm $STAGING_DIR$NATIVEPREFIX/bin/*pkg-config'
+        - '*:*-apple-*:test -n "$(find $STAGING_DIR$NATIVEPREFIX -name float.h -print -quit)"'
+        - '*:*-apple-*:find $STAGING_DIR$NATIVEPREFIX -name float.h -print | while read -r header; do { printf "%s\n" "#if defined(__need_infinity_nan)" "#undef __need_infinity_nan" "#ifndef INFINITY" "#define INFINITY (__builtin_inff())" "#endif" "#ifndef NAN" "#define NAN (__builtin_nanf(\"\"))" "#endif" "#else"; cat "$header"; printf "%s\n" "#endif"; } > "$header.infinity" && mv "$header.infinity" "$header"; done'

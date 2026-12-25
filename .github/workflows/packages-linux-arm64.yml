@@ -483,7 +483,7 @@ jobs:
             fi
             if [ "$stale" = 1 ]; then
               state=failure
-            elif [ "$runner_miss" = 1 ] && [ "$retry" -ge 40 ]; then
+            elif [ "$runner_miss" = 1 ] && [ "$retry" -ge 200 ]; then
               state=failure
               desc="linux-arm64 package queue stopped before it finished"
             elif [ "$runner_miss" != 1 ] && [ "$wave" -ge 20 ]; then
