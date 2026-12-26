@@ -6,6 +6,7 @@ download:
       sha256: b226aef375ffbe9fbe2b85fde996b50716d59d55268e240d052396534b75e929
       url: http://static.rust-lang.org/dist/rustc-1.98.0-src.tar.gz
 dependencies:
+    - darwin_arm64:*:native/apple-sdk
     - '*:*:native/_/_'
     - '*:*:native/bash'
     - '*:*:native/cmake'

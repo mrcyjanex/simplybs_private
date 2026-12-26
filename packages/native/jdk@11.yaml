@@ -6,6 +6,7 @@ download:
       sha256: 30abc58ea74716e0d260bad1e5d6f3545f9a9332
       url: https://git.openjdk.org/jdk11u
 dependencies:
+    - darwin_arm64:*:native/apple-sdk
     - '*:*:native/_/_'
     - darwin_*:*:native/mig
     - '*:*:native/7zip'

@@ -6,6 +6,7 @@ download:
       sha256: 9ced461a4d8cb2ecfe2d6a74ec218ec589dcd617
       url: https://git.openjdk.org/jdk20u
 dependencies:
+    - darwin_arm64:*:native/apple-sdk
     - '*:*:native/_/_'
     - darwin_*:*:native/mig
     - '*:*:native/7zip'

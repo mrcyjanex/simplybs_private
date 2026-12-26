@@ -338,6 +338,7 @@ download:
       sha256: 72369878105eccd563547afbad97407a2431b96bd4c04a1d6da75cb068437f50
       url: https://pub.dev/api/archives/devtools_shared-10.0.2.tar.gz
 dependencies:
+    - darwin_arm64:*:native/apple-sdk
     - '*:*:native/_/_'
     - darwin_*:*:native/sysctl
     - '*:*:native/dart@3.4.0-247.0.dev'

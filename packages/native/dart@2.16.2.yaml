@@ -350,6 +350,7 @@ download:
       sha256: 013958fbd45351e5975068756b7b9114465a7f98
       url: https://github.com/flutter/devtools.git
 dependencies:
+    - darwin_arm64:*:native/apple-sdk
     - '*:*:native/_/_'
     - darwin_*:*:native/sysctl
     - '*:*:native/dart-bin@2.16.2'

@@ -82,6 +82,7 @@ download:
       sha256: eb33e51f49a15e023950cd7825ca74a4a2b43db8354825ac24fc1b7ee09e6fa3
       url: https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz
 dependencies:
+    - darwin_arm64:*:native/apple-sdk
     - '*:*:native/_/_'
     - '*:{*-linux-gnu,*-linux-musl,*-w64-mingw32}:native/autoconf'
     - '*:{*-linux-gnu,*-linux-musl,*-w64-mingw32}:native/automake'

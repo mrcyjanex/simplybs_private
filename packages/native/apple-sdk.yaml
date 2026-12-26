@@ -10,40 +10,65 @@ download:
       sha256: 7307a3ab8971f034b243b66acec488dfa7d783c64338aed7f85bbd4236ee93b0
       url: https://download.developer.apple.com/Developer_Tools/Xcode_27.3/Xcode_27.3.xip
 dependencies:
-    - '*:*-apple-*:native/_/_'
-    - '*:*-apple-*:native/bash'
-    - '*:*-apple-*:native/bzip2'
-    - '*:*-apple-*:native/cctools-port'
-    - '*:*-apple-*:native/cmake'
-    - '*:*-apple-*:native/coreutils'
-    - '*:*-apple-*:native/cpio'
-    - '*:*-apple-*:native/gettext'
-    - '*:*-apple-*:native/git'
-    - '*:*-apple-*:native/libtapi'
-    - '*:*-apple-*:native/libxml2'
-    - '*:*-apple-*:native/make'
-    - '*:*-apple-*:native/openssl'
-    - '*:*-apple-*:native/patch'
-    - '*:*-apple-*:native/pbzx'
-    - '*:*-apple-*:native/perl'
-    - '*:*-apple-*:native/pkgconf'
-    - '*:*-apple-*:native/python@3.11'
-    - '*:*-apple-*:native/xar'
-    - '*:*-apple-*:native/xz'
+    - '{linux_*,windows_*}:*-apple-*:native/_/_'
+    - darwin_arm64:*:native/_/_
+    - '{linux_*,windows_*}:*-apple-*:native/bash'
+    - darwin_arm64:*:native/bash
+    - '{linux_*,windows_*}:*-apple-*:native/bzip2'
+    - darwin_arm64:*:native/bzip2
+    - '{linux_*,windows_*}:*-apple-*:native/cmake'
+    - darwin_arm64:*:native/cmake
+    - '{linux_*,windows_*}:*-apple-*:native/coreutils'
+    - darwin_arm64:*:native/coreutils
+    - '{linux_*,windows_*}:*-apple-*:native/cpio'
+    - darwin_arm64:*:native/cpio
+    - '{linux_*,windows_*}:*-apple-*:native/gettext'
+    - darwin_arm64:*:native/gettext
+    - '{linux_*,windows_*}:*-apple-*:native/git'
+    - darwin_arm64:*:native/git
+    - '{linux_*,windows_*}:*-apple-*:native/libxml2'
+    - darwin_arm64:*:native/libxml2
+    - '{linux_*,windows_*}:*-apple-*:native/make'
+    - darwin_arm64:*:native/make
+    - '{linux_*,windows_*}:*-apple-*:native/openssl'
+    - darwin_arm64:*:native/openssl
+    - '{linux_*,windows_*}:*-apple-*:native/patch'
+    - darwin_arm64:*:native/patch
+    - '{linux_*,windows_*}:*-apple-*:native/pbzx'
+    - darwin_arm64:*:native/pbzx
+    - '{linux_*,windows_*}:*-apple-*:native/perl'
+    - darwin_arm64:*:native/perl
+    - '{linux_*,windows_*}:*-apple-*:native/pkgconf'
+    - darwin_arm64:*:native/pkgconf
+    - '{linux_*,windows_*}:*-apple-*:native/python@3.11'
+    - darwin_arm64:*:native/python@3.11
+    - '{linux_*,windows_*}:*-apple-*:native/xar'
+    - darwin_arm64:*:native/xar
+    - '{linux_*,windows_*}:*-apple-*:native/xz'
+    - darwin_arm64:*:native/xz
     - '*:*:native/_/_'
 build:
     env:
-        - '*:*-apple-*:SKIP_BUILD_XAR=yes'
-        - '*:*-apple-*:SKIP_GIT=yes'
-        - '*:*-apple-*:SKIP_BUILD_PBXZ=yes'
-        - '*:*-apple-*:JOBS=$NUM_CORES'
-        - '*:*-apple-*:PORTABLE=1'
-        - '*:*-apple-*:TARGET_DIR=$NATIVEPREFIX/'
+        - '{linux_*,windows_*}:*-apple-*:SKIP_BUILD_XAR=yes'
+        - darwin_arm64:*:SKIP_BUILD_XAR=yes
+        - '{linux_*,windows_*}:*-apple-*:SKIP_GIT=yes'
+        - darwin_arm64:*:SKIP_GIT=yes
+        - '{linux_*,windows_*}:*-apple-*:SKIP_BUILD_PBXZ=yes'
+        - darwin_arm64:*:SKIP_BUILD_PBXZ=yes
+        - '{linux_*,windows_*}:*-apple-*:JOBS=$NUM_CORES'
+        - darwin_arm64:*:JOBS=$NUM_CORES
+        - '{linux_*,windows_*}:*-apple-*:PORTABLE=1'
+        - darwin_arm64:*:PORTABLE=1
+        - '{linux_*,windows_*}:*-apple-*:TARGET_DIR=$NATIVEPREFIX/'
+        - darwin_arm64:*:TARGET_DIR=$NATIVEPREFIX/
         - '*:aarch64-apple-*:ENABLE_ARCHS=arm64'
         - '*:x86_64-apple-*:ENABLE_ARCHS=x86_64'
-        - '*:*-apple-*:UNATTENDED=1'
-        - '*:*-apple-*:SDK_VERSION=27.3'
-        - '*:*-apple-*:COMPRESSLEVEL=6'
+        - '{linux_*,windows_*}:*-apple-*:UNATTENDED=1'
+        - darwin_arm64:*:UNATTENDED=1
+        - '{linux_*,windows_*}:*-apple-*:SDK_VERSION=27.3'
+        - darwin_arm64:*:SDK_VERSION=27.3
+        - '{linux_*,windows_*}:*-apple-*:COMPRESSLEVEL=6'
+        - darwin_arm64:*:COMPRESSLEVEL=6
         - '*:*-apple-darwin:SDKNAME=MacOSX'
         - '*:*-apple-ios:SDKNAME=iPhoneOS'
         - '*:*-apple-ios-simulator:SDKNAME=iPhoneSimulator'
@@ -55,8 +80,16 @@ build:
         - '*:*-apple-xros-simulator:SDKNAME=XRSimulator'
         - '*:*-apple-driverkit:SDKNAME=DriverKit'
     steps:
-        - '*:*-apple-*:sed -i.bak ''s/$TARGET_DIR\/bin\///g'' tools/gen_sdk_package_pbzx.sh'
-        - '*:*-apple-*:sed -i.bak ''s/$TARGET_DIR\/SDK\/tools\/bin\///g'' tools/gen_sdk_package_pbzx.sh'
-        - '*:*-apple-*:bash -x ./tools/gen_sdk_package_pbzx.sh ./Xcode_*.xip'
-        - '*:*-apple-*:mkdir -p $STAGING_DIR$NATIVEPREFIX/share/xcode-sdk'
-        - '*:*-apple-*:mv *.sdk.tar.xz $STAGING_DIR$NATIVEPREFIX/share/xcode-sdk'
+        - '{linux_*,windows_*}:*-apple-*:sed -i.bak ''s/$TARGET_DIR\/bin\///g'' tools/gen_sdk_package_pbzx.sh'
+        - darwin_arm64:*:sed -i.bak 's/$TARGET_DIR\/bin\///g' tools/gen_sdk_package_pbzx.sh
+        - '{linux_*,windows_*}:*-apple-*:sed -i.bak ''s/$TARGET_DIR\/SDK\/tools\/bin\///g'' tools/gen_sdk_package_pbzx.sh'
+        - darwin_arm64:*:sed -i.bak 's/$TARGET_DIR\/SDK\/tools\/bin\///g' tools/gen_sdk_package_pbzx.sh
+        - '{linux_*,windows_*}:*-apple-*:bash -x ./tools/gen_sdk_package_pbzx.sh ./Xcode_*.xip'
+        - darwin_arm64:*:bash -x ./tools/gen_sdk_package_pbzx.sh ./Xcode_*.xip
+        - darwin_arm64:*:mkdir -p $STAGING_DIR$NATIVEPREFIX/_/SDK
+        - darwin_arm64:*:tar -xf MacOSX$SDK_VERSION.sdk.tar.xz -C $STAGING_DIR$NATIVEPREFIX/_/SDK
+        - darwin_arm64:*:test -f $STAGING_DIR$NATIVEPREFIX/_/SDK/MacOSX$SDK_VERSION.sdk/System/Library/Frameworks/Foundation.framework/Headers/Foundation.h
+        - '{linux_*,windows_*}:*-apple-*:mkdir -p $STAGING_DIR$NATIVEPREFIX/share/xcode-sdk'
+        - darwin_arm64:*:mkdir -p $STAGING_DIR$NATIVEPREFIX/share/xcode-sdk
+        - '{linux_*,windows_*}:*-apple-*:mv *.sdk.tar.xz $STAGING_DIR$NATIVEPREFIX/share/xcode-sdk'
+        - darwin_arm64:*:mv *.sdk.tar.xz $STAGING_DIR$NATIVEPREFIX/share/xcode-sdk

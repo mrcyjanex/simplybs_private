@@ -6,6 +6,7 @@ download:
       sha256: 8153097cea2076988d8ad355d35ff08b04a89875
       url: https://git.openjdk.org/jdk22u
 dependencies:
+    - darwin_arm64:*:native/apple-sdk
     - '*:*:native/_/_'
     - darwin_*:*:native/mig
     - '*:*:native/7zip'

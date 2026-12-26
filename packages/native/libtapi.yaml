@@ -6,6 +6,7 @@ download:
       sha256: 640b4623929c923c0468143ff2a363a48665fa54
       url: https://github.com/tpoechtrager/apple-libtapi.git
 dependencies:
+    - darwin_arm64:*:native/apple-sdk
     - '*:*:native/_/_'
     - '*:*:native/bash'
     - '*:*:native/cmake'

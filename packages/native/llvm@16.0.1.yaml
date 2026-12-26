@@ -6,6 +6,7 @@ download:
       sha256: cd89023f797900e4492da58b7bed36f702120011
       url: https://github.com/llvm/llvm-project
 dependencies:
+    - darwin_arm64:*:native/apple-sdk
     - '*:*:native/_/_'
     - '*:*:native/bash'
     - '*:*:native/cmake'
